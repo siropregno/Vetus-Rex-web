@@ -83,7 +83,7 @@ export const AuthProvider = ({ children }) => {
       
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
+        .select('id, username, avatar_url, role')
         .eq('id', userId)
         .single()
 
