@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuthContext } from '../../hooks/useAuthContext';
-import { SUPPORTED_LANGS, langPath } from '../../utils/helpers';
+import { SUPPORTED_LANGS, langPath, wikiUrl } from '../../utils/helpers';
 import NotificationBell from '../NotificationBell/NotificationBell';
 import logger from '../../utils/logger';
 import './Navbar.css';
@@ -129,6 +129,7 @@ const Navbar = () => {
               <a href={langPath('/ranking')} className={`nav-link${currentPath.startsWith('/ranking') ? ' active' : ''}`}>{t('nav.ranking')}</a>
               <a href={langPath('/gallery')} className={`nav-link${currentPath.startsWith('/gallery') ? ' active' : ''}`}>{t('nav.gallery')}</a>
               <a href={langPath('/forum')} className={`nav-link${currentPath.startsWith('/forum') ? ' active' : ''}`}>{t('nav.forum')}</a>
+              <a href={wikiUrl(currentLang)} className="nav-link" target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
               {import.meta.env.VITE_DOWNLOAD_URL && (
                 <a href={import.meta.env.VITE_DOWNLOAD_URL} className="nav-link" target="_blank" rel="noopener noreferrer">{t('nav.download')}</a>
               )}

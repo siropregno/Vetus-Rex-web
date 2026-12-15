@@ -30,7 +30,7 @@ import Support from './pages/Support/Support'
 import SupportCreate from './pages/Support/SupportCreate'
 import SupportDetail from './pages/Support/SupportDetail'
 import NotFound from './pages/NotFound/NotFound'
-import { SUPPORTED_LANGS, getLang } from './utils/helpers'
+import { SUPPORTED_LANGS, getLang, wikiUrl } from './utils/helpers'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons'
@@ -132,6 +132,7 @@ function AppContent() {
                   <a href={`/${getLang()}/ranking`}>{t('nav.ranking')}</a>
                   <a href={`/${getLang()}/gallery`}>{t('nav.gallery')}</a>
                   <a href={`/${getLang()}/forum`}>{t('nav.forum')}</a>
+                  <a href={wikiUrl()} target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
                   <a href={`/${getLang()}/support`}>{t('nav.support')}</a>
                 </nav>
               </div>

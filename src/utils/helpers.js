@@ -13,6 +13,13 @@ export const getLang = () => {
 export const langPath = (path) => `/${getLang()}${path}`
 
 /**
+ * The game wiki lives on its own site: Spanish at the root, English under /en/
+ * (no German yet, so German goes to English).
+ */
+export const WIKI_URL = 'https://wiki.vetusrex.online'
+export const wikiUrl = (lang = getLang()) => (lang === 'es' ? `${WIKI_URL}/` : `${WIKI_URL}/en/`)
+
+/**
  * Strip HTML tags from a string and return plain text
  */
 export const stripHtml = (html) => {
