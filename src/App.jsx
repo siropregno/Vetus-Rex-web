@@ -52,6 +52,12 @@ function LangLayout() {
   return <Outlet />
 }
 
+// Enlace corto a la lista de amigos (la misma del juego): la pestaña Amigos del perfil.
+function FriendsRedirect() {
+  const { lang } = useParams()
+  return <Navigate to={`/${lang}/profile?tab=friends`} replace />
+}
+
 function ContentZoneLayout() {
   return (
     <div className="content-zone">
@@ -83,6 +89,7 @@ function AppContent() {
               <Route element={<ContentZoneLayout />}>
                 <Route index element={<Home />} />
                 <Route path="profile" element={<Profile />} />
+                <Route path="friends" element={<FriendsRedirect />} />
                 <Route path="login" element={<Login />} />
                 <Route path="register" element={<Register />} />
                 <Route path="news" element={<News />} />

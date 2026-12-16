@@ -175,6 +175,9 @@ const Navbar = () => {
                     <button onClick={handleProfile} className="dropdown-item">
                       {t('nav.myProfile')}
                     </button>
+                    <button onClick={() => { navigate(langPath('/profile?tab=friends')); setIsMenuOpen(false); }} className="dropdown-item">
+                      {t('nav.friends')}
+                    </button>
                     <div className="dropdown-divider"></div>
                     <button onClick={() => { navigate(langPath('/support')); setIsMenuOpen(false); }} className="dropdown-item">
                       {t('nav.support')}

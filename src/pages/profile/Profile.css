@@ -19,3 +19,11 @@
     margin-top: 0.5rem;
   }
 }
+
+/* Cuatro pestañas (Info, Personajes, Amigos, Opciones): más juntas en el teléfono para que entren */
+@media (max-width: 480px) {
+  .bar-options ul li {
+    padding-inline: 4px;
+    letter-spacing: 0.05em;
+  }
+}

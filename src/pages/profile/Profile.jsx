@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { langPath } from '../../utils/helpers'
@@ -7,13 +7,14 @@ import logger from '../../utils/logger'
 import Info from '../../Components/Info/Info'
 import Chars from '../../Components/Chars/Chars'
 import Options from '../../Components/Options/Options'
+import Friends from '../../Components/Friends/Friends'
 import './Profile.css'
 
 const Profile = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { user, loading } = useAuthContext()
-  const [activeTab, setActiveTab] = useState('info')
+  const [searchParams, setSearchParams] = useSearchParams()
 
   useEffect(() => { document.title = t('profile.pageTitle') }, [t])
 
@@ -25,7 +26,14 @@ const Profile = () => {
     }
   }, [loading, user, navigate])
 
-  const tabs = ['info', 'chars', 'options']
+  const tabs = ['info', 'chars', 'friends', 'options']
+
+  // La pestaña va en la URL (?tab=friends) para poder enlazarla, por ejemplo desde /friends.
+  const requestedTab = searchParams.get('tab')
+  const activeTab = tabs.includes(requestedTab) ? requestedTab : 'info'
+  const setActiveTab = (tabName) => {
+    setSearchParams(tabName === 'info' ? {} : { tab: tabName }, { replace: true })
+  }
 
   const handleTabClick = (tabName) => {
     setActiveTab(tabName)
@@ -48,6 +56,8 @@ const Profile = () => {
         return <Info />
       case 'chars':
         return <Chars />
+      case 'friends':
+        return <Friends />
       case 'options':
         return <Options />
       default:
@@ -83,6 +93,9 @@ const Profile = () => {
             </li>
             <li role="tab" aria-selected={activeTab === 'chars'} tabIndex={activeTab === 'chars' ? 0 : -1} className={activeTab === 'chars' ? 'active' : ''} onClick={() => handleTabClick('chars')} onKeyDown={(e) => handleTabKeyDown(e, 'chars')}>
               {t('profile.tabChars')}
+            </li>
+            <li role="tab" aria-selected={activeTab === 'friends'} tabIndex={activeTab === 'friends' ? 0 : -1} className={activeTab === 'friends' ? 'active' : ''} onClick={() => handleTabClick('friends')} onKeyDown={(e) => handleTabKeyDown(e, 'friends')}>
+              {t('profile.tabFriends')}
             </li>
             <li role="tab" aria-selected={activeTab === 'options'} tabIndex={activeTab === 'options' ? 0 : -1} className={activeTab === 'options' ? 'active' : ''} onClick={() => handleTabClick('options')} onKeyDown={(e) => handleTabKeyDown(e, 'options')}>
               {t('profile.tabOptions')}

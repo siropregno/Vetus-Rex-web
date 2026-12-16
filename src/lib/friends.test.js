@@ -1,0 +1,276 @@
+import { describe, it, expect } from 'vitest'
+import {
+  MAX_USERNAME,
+  cleanUsername,
+  isMissingFunction,
+  rpcText,
+  parseFriendsState,
+  friendStatus,
+  isPlaying,
+  resultMessage,
+  createFriendsApi,
+} from './friends'
+import en from '../i18n/en.json'
+import es from '../i18n/es.json'
+import de from '../i18n/de.json'
+
+// Un cliente de Supabase falso: anota cada rpc y responde lo que diga `responses` (un valor o
+// una función de los parámetros).
+const fakeClient = (responses = {}) => {
+  const calls = []
+  return {
+    calls,
+    rpc: async (fn, params) => {
+      calls.push([fn, params])
+      const r = responses[fn]
+      if (r instanceof Error) throw r
+      const out = typeof r === 'function' ? r(params) : r
+      return out ?? { data: null, error: null, status: 200 }
+    },
+  }
+}
+
+const ok = (data) => ({ data, error: null, status: 200 })
+
+describe('parseFriendsState', () => {
+  const state = {
+    me: 'Tomas',
+    friends: [
+      { username: 'zeta', kind: 'friend', online: false, activity: '', character_name: '', level: 0, address: '', port: 0, needs_password: false },
+      { username: 'Beto', kind: 'outgoing', online: false },
+      { username: 'ana', kind: 'friend', online: true, activity: 'solo', character_name: 'Elanor', level: 7, address: '1.2.3.4', port: 7777 },
+      { username: 'Carla', kind: 'incoming', online: false },
+      { username: 'Dario', kind: 'friend', online: true, activity: 'menu' },
+    ],
+    invites: [{ username: 'ana', created_at: '2026-12-16T10:00:00Z' }],
+  }
+
+  it('orders like the game: incoming, online friends, offline friends, outgoing', () => {
+    const { friends } = parseFriendsState(state)
+    expect(friends.map((f) => f.username)).toEqual(['Carla', 'ana', 'Dario', 'zeta', 'Beto'])
+  })
+
+  it('keeps my username and the invites', () => {
+    const parsed = parseFriendsState(state)
+    expect(parsed.me).toBe('Tomas')
+    expect(parsed.invites).toEqual([{ username: 'ana', createdAt: '2026-12-16T10:00:00Z' }])
+  })
+
+  it('does not keep the join address or port', () => {
+    const ana = parseFriendsState(state).friends.find((f) => f.username === 'ana')
+    expect(ana).toEqual({ username: 'ana', kind: 'friend', online: true, activity: 'solo', characterName: 'Elanor', level: 7 })
+  })
+
+  it('accepts the state as a JSON string', () => {
+    expect(parseFriendsState(JSON.stringify(state)).friends).toHaveLength(5)
+  })
+
+  it('drops broken entries and treats an unknown kind as a friend', () => {
+    const parsed = parseFriendsState({
+      me: null,
+      friends: [null, 'x', { username: '' }, { kind: 'friend' }, { username: 'ok', kind: 'weird', online: 'yes' }],
+      invites: [{ username: '' }, { created_at: 'x' }],
+    })
+    expect(parsed.me).toBe('')
+    expect(parsed.friends).toEqual([{ username: 'ok', kind: 'friend', online: false, activity: '', characterName: '', level: 0 }])
+    expect(parsed.invites).toEqual([])
+  })
+
+  it('returns an empty state for garbage', () => {
+    for (const bad of [null, undefined, 'not json', [], 42]) {
+      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [] })
+    }
+  })
+})
+
+describe('friendStatus', () => {
+  const friend = (extra) => ({ username: 'a', kind: 'friend', online: true, activity: 'menu', characterName: '', level: 0, ...extra })
+
+  it('covers requests and offline friends', () => {
+    expect(friendStatus(friend({ kind: 'incoming' })).key).toBe('friends.status.incoming')
+    expect(friendStatus(friend({ kind: 'outgoing' })).key).toBe('friends.status.outgoing')
+    expect(friendStatus(friend({ online: false, activity: 'solo' })).key).toBe('friends.status.offline')
+  })
+
+  it('names the character when the game sent one', () => {
+    expect(friendStatus(friend({ activity: 'solo', characterName: 'Elanor', level: 7 }))).toEqual({
+      key: 'friends.status.soloWho',
+      params: { name: 'Elanor', level: 7 },
+    })
+    expect(friendStatus(friend({ activity: 'host' })).key).toBe('friends.status.host')
+    expect(friendStatus(friend({ activity: 'client', characterName: 'Bo', level: 2 })).key).toBe('friends.status.clientWho')
+  })
+
+  it('falls back to the menu', () => {
+    expect(friendStatus(friend({ activity: '' })).key).toBe('friends.status.menu')
+    expect(friendStatus(friend({ activity: 'something-new' })).key).toBe('friends.status.menu')
+  })
+
+  it('isPlaying is only for online friends in the world', () => {
+    expect(isPlaying(friend({ activity: 'solo' }))).toBe(true)
+    expect(isPlaying(friend({ activity: 'menu' }))).toBe(false)
+    expect(isPlaying(friend({ activity: 'host', online: false }))).toBe(false)
+  })
+})
+
+describe('resultMessage', () => {
+  it('maps every friend_request answer of 0005_friends.sql', () => {
+    for (const code of ['sent', 'accepted', 'pending', 'already', 'not_found', 'self', 'too_many', 'blocked']) {
+      expect(resultMessage('friend_request', code, 'ana').key).toBe(`friends.result.request.${code}`)
+    }
+    expect(resultMessage('friend_request', 'sent', 'ana')).toEqual({ key: 'friends.result.request.sent', params: { name: 'ana' }, tone: 'success' })
+    expect(resultMessage('friend_request', 'not_found', 'x').tone).toBe('error')
+  })
+
+  it('maps respond and remove answers', () => {
+    expect(resultMessage('friend_respond', 'accepted', 'ana').key).toBe('friends.result.respond.accepted')
+    expect(resultMessage('friend_respond', 'declined', 'ana', false).key).toBe('friends.result.respond.declined')
+    expect(resultMessage('friend_respond', 'no_request', 'ana', true).key).toBe('friends.result.respond.no_request')
+    expect(resultMessage('friend_remove', 'removed', 'ana').key).toBe('friends.result.remove.removed')
+    expect(resultMessage('friend_remove', 'not_friends', 'ana').key).toBe('friends.result.remove.not_friends')
+  })
+
+  it('says nothing when declining a request that is already gone (like the game)', () => {
+    expect(resultMessage('friend_respond', 'no_request', 'ana', false)).toBeNull()
+  })
+
+  it('denied and unknown answers', () => {
+    expect(resultMessage('friend_remove', 'denied', 'ana').key).toBe('friends.result.denied')
+    expect(resultMessage('friend_request', 'what', 'ana').key).toBe('friends.result.network')
+    expect(resultMessage('friend_request', '', 'ana').tone).toBe('error')
+  })
+})
+
+describe('helpers', () => {
+  it('cleanUsername trims and cuts to 32 like the game', () => {
+    expect(cleanUsername('  ana  ')).toBe('ana')
+    expect(cleanUsername('x'.repeat(40))).toHaveLength(MAX_USERNAME)
+    expect(cleanUsername(null)).toBe('')
+  })
+
+  it('rpcText reads plain and JSON-quoted text', () => {
+    expect(rpcText('sent')).toBe('sent')
+    expect(rpcText('"accepted"')).toBe('accepted')
+    expect(rpcText(null)).toBe('')
+    expect(rpcText({ code: 'x' })).toBe('')
+  })
+
+  it('isMissingFunction knows PostgREST and Postgres codes', () => {
+    expect(isMissingFunction({ code: 'PGRST202' })).toBe(true)
+    expect(isMissingFunction({ code: '42883' })).toBe(true)
+    expect(isMissingFunction({ code: '' }, 404)).toBe(true)
+    expect(isMissingFunction({ code: '500' }, 500)).toBe(false)
+    expect(isMissingFunction(null, 404)).toBe(false)
+  })
+})
+
+describe('createFriendsApi', () => {
+  it('getState calls friends_state with no parameters and parses it', async () => {
+    const client = fakeClient({ friends_state: ok({ me: 'Tomas', friends: [{ username: 'ana', kind: 'friend', online: true }], invites: [] }) })
+    const res = await createFriendsApi(client).getState()
+    expect(client.calls).toEqual([['friends_state', {}]])
+    expect(res.error).toBeNull()
+    expect(res.state.me).toBe('Tomas')
+    expect(res.state.friends[0].username).toBe('ana')
+  })
+
+  it('getState marks the feature unavailable when the migration is missing', async () => {
+    const client = fakeClient({ friends_state: { data: null, error: { code: 'PGRST202', message: 'not found' }, status: 404 } })
+    const res = await createFriendsApi(client).getState()
+    expect(res).toMatchObject({ state: null, unavailable: true })
+  })
+
+  it('getState never throws on a network error', async () => {
+    const client = fakeClient({ friends_state: new Error('offline') })
+    const res = await createFriendsApi(client).getState()
+    expect(res.state).toBeNull()
+    expect(res.unavailable).toBe(false)
+    expect(res.error.message).toBe('offline')
+  })
+
+  it('sendRequest sends the cleaned name as p_username', async () => {
+    const client = fakeClient({ friend_request: ok('sent') })
+    const res = await createFriendsApi(client).sendRequest('  ana  ')
+    expect(client.calls).toEqual([['friend_request', { p_username: 'ana' }]])
+    expect(res.code).toBe('sent')
+    expect(res.message).toEqual({ key: 'friends.result.request.sent', params: { name: 'ana' }, tone: 'success' })
+  })
+
+  it('sendRequest with an empty name does not call the server', async () => {
+    const client = fakeClient()
+    const res = await createFriendsApi(client).sendRequest('   ')
+    expect(client.calls).toEqual([])
+    expect(res.code).toBe('empty')
+    expect(res.message.key).toBe('friends.result.empty')
+  })
+
+  it('accept and decline use friend_respond with p_accept', async () => {
+    const client = fakeClient({ friend_respond: ({ p_accept }) => ok(p_accept ? 'accepted' : 'declined') })
+    const api = createFriendsApi(client)
+    expect((await api.accept('ana')).code).toBe('accepted')
+    expect((await api.decline('beto')).code).toBe('declined')
+    expect(client.calls).toEqual([
+      ['friend_respond', { p_username: 'ana', p_accept: true }],
+      ['friend_respond', { p_username: 'beto', p_accept: false }],
+    ])
+  })
+
+  it('remove uses friend_remove and dismissInvite uses invite_dismiss', async () => {
+    const client = fakeClient({ friend_remove: ok('removed') })
+    const api = createFriendsApi(client)
+    expect((await api.remove('ana')).message.key).toBe('friends.result.remove.removed')
+    await api.dismissInvite('ana')
+    expect(client.calls).toEqual([
+      ['friend_remove', { p_username: 'ana' }],
+      ['invite_dismiss', { p_username: 'ana' }],
+    ])
+  })
+
+  it('an action that fails says why', async () => {
+    const missing = fakeClient({ friend_remove: { data: null, error: { code: '42883' }, status: 404 } })
+    expect((await createFriendsApi(missing).remove('ana')).message.key).toBe('friends.result.unavailable')
+    const down = fakeClient({ friend_request: new Error('offline') })
+    const res = await createFriendsApi(down).sendRequest('ana')
+    expect(res.unavailable).toBe(false)
+    expect(res.message.key).toBe('friends.result.network')
+  })
+})
+
+describe('translations', () => {
+  const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj)
+  const shape = (obj) =>
+    Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? shape(v).map((s) => `${k}.${s}`) : [k])).sort()
+
+  it('en, es and de have the same friends keys', () => {
+    expect(shape(es.friends)).toEqual(shape(en.friends))
+    expect(shape(de.friends)).toEqual(shape(en.friends))
+    for (const lang of [en, es, de]) {
+      expect(typeof lang.nav.friends).toBe('string')
+      expect(typeof lang.profile.tabFriends).toBe('string')
+    }
+  })
+
+  it('every key the module can return exists', () => {
+    const keys = new Set(['friends.result.empty', 'friends.result.unavailable', 'friends.result.network'])
+    for (const kind of ['friend', 'incoming', 'outgoing']) {
+      for (const online of [true, false]) {
+        for (const activity of ['menu', 'solo', 'host', 'client', '']) {
+          for (const characterName of ['', 'Elanor']) {
+            keys.add(friendStatus({ kind, online, activity, characterName, level: 3 }).key)
+          }
+        }
+      }
+    }
+    const codes = {
+      friend_request: ['sent', 'accepted', 'pending', 'already', 'not_found', 'self', 'too_many', 'blocked', 'denied', '?'],
+      friend_respond: ['accepted', 'declined', 'no_request', 'denied'],
+      friend_remove: ['removed', 'not_friends', 'denied'],
+    }
+    for (const [fn, list] of Object.entries(codes)) {
+      for (const code of list) keys.add(resultMessage(fn, code, 'ana').key)
+    }
+    for (const key of keys) {
+      for (const lang of [en, es, de]) expect(typeof get(lang, key), key).toBe('string')
+    }
+  })
+})

@@ -3,6 +3,7 @@ import logger from '../utils/logger'
 import DOMPurify from 'dompurify'
 import { FORUM_CATEGORIES, NEWS_TAGS, TICKET_TAGS, TICKET_PRIORITIES, TICKET_STATUSES } from '../utils/helpers'
 import { validateNewsI18n, sanitizeI18nContent, MAX_NEWS_TITLE_LEN, MAX_NEWS_CONTENT_LEN } from './newsValidation'
+import { createFriendsApi } from './friends'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024 // 10MB
@@ -1487,3 +1488,7 @@ export const adminUpdateTicketStatus = async (ticketId, status) => {
     return { error }
   }
 }
+
+
+// Amigos: las mismas funciones de Supabase que usa el juego (ver lib/friends.js)
+export const friendsApi = createFriendsApi(supabase)
