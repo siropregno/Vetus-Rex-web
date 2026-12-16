@@ -7,6 +7,7 @@
     "signOut": "Abmelden",
     "signingOut": "Abmeldung...",
     "myProfile": "Mein Profil",
+    "friends": "Freunde",
     "toggleMenu": "Menü umschalten",
     "ranking": "Ranking",
     "gallery": "Galerie",
@@ -72,6 +73,7 @@
     "subtitle": "Hier kannst du deine Kontoinformationen einsehen und bearbeiten.",
     "tabInfo": "Info",
     "tabChars": "Charaktere",
+    "tabFriends": "Freunde",
     "tabOptions": "Optionen",
     "loadingProfile": "Profil wird geladen..."
   },
@@ -116,6 +118,72 @@
     "deleteErrorMessage": "Fehler beim Löschen des Charakters. Bitte versuche es erneut.",
     "unexpectedDeleteError": "Unerwarteter Fehler beim Löschen des Charakters.",
     "error": "Fehler"
+  },
+  "friends": {
+    "loading": "Freunde werden geladen...",
+    "sameAsGame": "Das ist dieselbe Liste wie im Spiel: Was du hier tust, erscheint auch im Freunde-Fenster (J) und bei der Charakterauswahl.",
+    "addTitle": "Freund hinzufügen",
+    "usernamePlaceholder": "Benutzername deines Freundes",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet...",
+    "yourUsername": "Dein Benutzername (gib ihn deinen Freunden, damit sie dich hinzufügen können):",
+    "invitesTitle": "Spieleinladungen",
+    "inviteText": "{{name}} hat dich in sein Spiel eingeladen.",
+    "inviteHint": "Öffne das Spiel, um beizutreten (Freunde-Fenster).",
+    "dismiss": "Verwerfen",
+    "incomingTitle": "Erhaltene Anfragen ({{count}})",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "listTitle": "Freunde",
+    "onlineCount": "{{online}} von {{count}} online",
+    "empty": "Du hast noch keine Freunde. Füge jemanden über seinen Benutzernamen hinzu.",
+    "remove": "Freund entfernen",
+    "removeTitle": "Freund entfernen",
+    "removeConfirm": "Entfernen",
+    "removeMessage": "{{name}} aus deinen Freunden entfernen? Du verschwindest dann auch aus seiner Liste.",
+    "outgoingTitle": "Gesendete Anfragen ({{count}})",
+    "cancelRequest": "Zurückziehen",
+    "autoRefresh": "Aktualisiert sich alle 30 Sekunden von selbst.",
+    "refresh": "Aktualisieren",
+    "refreshFailed": "Die Liste konnte nicht aktualisiert werden. Es wird automatisch erneut versucht.",
+    "retry": "Erneut versuchen",
+    "status": {
+      "incoming": "Möchte dein Freund sein",
+      "outgoing": "Anfrage gesendet",
+      "offline": "Offline",
+      "menu": "Im Menü",
+      "solo": "Spielt allein",
+      "soloWho": "Spielt allein ({{name}}, Stufe {{level}})",
+      "host": "Hostet ein Spiel",
+      "hostWho": "Hostet ein Spiel ({{name}}, Stufe {{level}})",
+      "client": "In einem Online-Spiel",
+      "clientWho": "In einem Online-Spiel ({{name}}, Stufe {{level}})"
+    },
+    "result": {
+      "empty": "Gib den Benutzernamen deines Freundes ein.",
+      "request": {
+        "sent": "Freundschaftsanfrage an {{name}} gesendet.",
+        "accepted": "{{name}} hatte dich schon gefragt: Ihr seid jetzt Freunde.",
+        "pending": "Du hast {{name}} schon gefragt. Warte auf eine Antwort.",
+        "already": "{{name}} ist schon dein Freund.",
+        "not_found": "Es gibt keinen Spieler mit dem Benutzernamen {{name}}.",
+        "self": "Du kannst dich nicht selbst hinzufügen.",
+        "too_many": "Du hast zu viele offene Anfragen. Warte auf ein paar Antworten.",
+        "blocked": "Du hast {{name}} blockiert. Hebe die Blockierung auf, um eine Anfrage zu senden."
+      },
+      "respond": {
+        "accepted": "Du und {{name}} seid jetzt Freunde.",
+        "declined": "Anfrage von {{name}} abgelehnt.",
+        "no_request": "Diese Anfrage gibt es nicht mehr."
+      },
+      "remove": {
+        "removed": "{{name}} ist nicht mehr auf deiner Liste.",
+        "not_friends": "{{name}} war nicht auf deiner Liste."
+      },
+      "denied": "Dein Konto kann Freunde gerade nicht nutzen.",
+      "network": "Der Server ist nicht erreichbar. Versuch es gleich noch einmal.",
+      "unavailable": "Freunde sind gerade nicht verfügbar."
+    }
   },
   "options": {
     "preferences": "Einstellungen",

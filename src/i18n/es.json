@@ -7,6 +7,7 @@
     "signOut": "Cerrar Sesión",
     "signingOut": "Cerrando sesión...",
     "myProfile": "Mi Perfil",
+    "friends": "Amigos",
     "toggleMenu": "Abrir menú",
     "ranking": "Ranking",
     "gallery": "Galería",
@@ -72,6 +73,7 @@
     "subtitle": "Aquí puedes ver y editar la información de tu cuenta.",
     "tabInfo": "Info",
     "tabChars": "Personajes",
+    "tabFriends": "Amigos",
     "tabOptions": "Opciones",
     "loadingProfile": "Cargando perfil..."
   },
@@ -116,6 +118,72 @@
     "deleteErrorMessage": "Error al eliminar el personaje. Inténtalo de nuevo.",
     "unexpectedDeleteError": "Error inesperado al eliminar el personaje.",
     "error": "Error"
+  },
+  "friends": {
+    "loading": "Cargando amigos...",
+    "sameAsGame": "Es la misma lista que en el juego: lo que hagas aquí también aparece en la ventana de Amigos (J) y en la selección de personaje.",
+    "addTitle": "Agregar amigo",
+    "usernamePlaceholder": "Nombre de usuario de tu amigo",
+    "send": "Enviar solicitud",
+    "sending": "Enviando...",
+    "yourUsername": "Tu nombre de usuario (pásaselo a tus amigos para que te agreguen):",
+    "invitesTitle": "Invitaciones a partidas",
+    "inviteText": "{{name}} te invitó a su partida.",
+    "inviteHint": "Abre el juego para unirte (ventana de Amigos).",
+    "dismiss": "Descartar",
+    "incomingTitle": "Solicitudes recibidas ({{count}})",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "listTitle": "Amigos",
+    "onlineCount": "{{online}} de {{count}} en línea",
+    "empty": "Todavía no tienes amigos. Agrega a alguien con su nombre de usuario.",
+    "remove": "Eliminar amigo",
+    "removeTitle": "Eliminar amigo",
+    "removeConfirm": "Eliminar",
+    "removeMessage": "¿Quitar a {{name}} de tus amigos? Tú también desaparecerás de su lista.",
+    "outgoingTitle": "Solicitudes enviadas ({{count}})",
+    "cancelRequest": "Cancelar",
+    "autoRefresh": "Se actualiza sola cada 30 segundos.",
+    "refresh": "Actualizar",
+    "refreshFailed": "No se pudo actualizar la lista. Se vuelve a intentar sola.",
+    "retry": "Reintentar",
+    "status": {
+      "incoming": "Quiere ser tu amigo",
+      "outgoing": "Solicitud enviada",
+      "offline": "Desconectado",
+      "menu": "En el menú",
+      "solo": "Jugando solo",
+      "soloWho": "Jugando solo ({{name}}, nivel {{level}})",
+      "host": "Hosteando una partida",
+      "hostWho": "Hosteando una partida ({{name}}, nivel {{level}})",
+      "client": "En una partida en línea",
+      "clientWho": "En una partida en línea ({{name}}, nivel {{level}})"
+    },
+    "result": {
+      "empty": "Escribe el nombre de usuario de tu amigo.",
+      "request": {
+        "sent": "Solicitud de amistad enviada a {{name}}.",
+        "accepted": "{{name}} ya te lo había pedido: ahora son amigos.",
+        "pending": "Ya se lo pediste a {{name}}. Falta que responda.",
+        "already": "{{name}} ya es tu amigo.",
+        "not_found": "No hay ningún jugador con el nombre de usuario {{name}}.",
+        "self": "No puedes agregarte a ti mismo.",
+        "too_many": "Tienes demasiadas solicitudes sin responder. Espera algunas respuestas.",
+        "blocked": "Bloqueaste a {{name}}. Desbloquéalo para enviarle una solicitud."
+      },
+      "respond": {
+        "accepted": "Ahora {{name}} y tú son amigos.",
+        "declined": "Rechazaste la solicitud de {{name}}.",
+        "no_request": "Esa solicitud ya no existe."
+      },
+      "remove": {
+        "removed": "{{name}} ya no está en tu lista.",
+        "not_friends": "{{name}} no estaba en tu lista."
+      },
+      "denied": "Tu cuenta no puede usar los amigos ahora.",
+      "network": "No se pudo contactar al servidor. Prueba de nuevo en un momento.",
+      "unavailable": "Los amigos no están disponibles ahora."
+    }
   },
   "options": {
     "preferences": "Preferencias",

@@ -1,0 +1,246 @@
+/* Amigos: mismos paneles tallados que Opciones y Personajes */
+
+.friends-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.friends-intro {
+  margin: 0;
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.friends-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xl);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.friends-state p {
+  margin: 0;
+}
+
+.friends-notice.info {
+  background: var(--wht-3);
+  color: var(--bone);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+.friends-section {
+  padding: var(--space-xl) var(--space-2xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
+  box-shadow: var(--panel-bevel);
+  clip-path: var(--chipped);
+}
+
+.friends-section h3 {
+  margin: 0;
+  color: var(--bone);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  padding-bottom: 0.5rem;
+}
+
+.friends-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.friends-count {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.friends-add {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  padding-top: var(--space-sm);
+}
+
+.friends-add .input-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.friends-add .button-a {
+  flex-shrink: 0;
+}
+
+.friends-me {
+  margin: var(--space-md) 0 0;
+  color: var(--text-secondary);
+}
+
+.friends-me strong {
+  color: var(--ember-hot);
+  font-weight: 600;
+  user-select: all;
+}
+
+.friends-empty {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-secondary);
+}
+
+.friends-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.friends-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+}
+
+.friends-row + .friends-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--groove);
+}
+
+.friends-who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.friends-name {
+  color: var(--text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.friends-status {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.friends-row.offline .friends-name {
+  color: var(--light-grey);
+}
+
+/* Punto de estado: apagado, en línea (verde) o jugando (brasa) */
+.friends-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: var(--radius-circle);
+  background: var(--slot-bg);
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
+}
+
+.friends-dot.online {
+  background: var(--success-text);
+  box-shadow: 0 0 0 1px #000, 0 0 6px rgba(111, 210, 127, 0.55);
+}
+
+.friends-dot.playing {
+  background: var(--ember-hot);
+  box-shadow: 0 0 0 1px #000, 0 0 6px rgba(255, 177, 92, 0.6);
+}
+
+.friends-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.button-a.friends-btn,
+.button-b.friends-btn {
+  min-height: 32px;
+  padding: var(--space-xs) var(--space-lg);
+  font-size: 0.85rem;
+}
+
+.friends-icon-btn {
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: var(--space-sm);
+  color: var(--light-grey);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+}
+
+.friends-icon-btn:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--wht);
+}
+
+.friends-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.friends-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.friends-refresh {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--bronze);
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.friends-refresh:hover {
+  color: var(--ember-hot);
+}
+
+@media (max-width: 768px) {
+  .friends-section {
+    padding: var(--space-lg);
+  }
+
+  .friends-add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .friends-row {
+    flex-wrap: wrap;
+  }
+
+  .friends-actions {
+    margin-left: auto;
+  }
+}

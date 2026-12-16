@@ -7,6 +7,7 @@
     "signOut": "Sign Out",
     "signingOut": "Signing out...",
     "myProfile": "My Profile",
+    "friends": "Friends",
     "toggleMenu": "Toggle menu",
     "ranking": "Ranking",
     "gallery": "Gallery",
@@ -72,6 +73,7 @@
     "subtitle": "Here you can view and edit your account information.",
     "tabInfo": "Info",
     "tabChars": "Characters",
+    "tabFriends": "Friends",
     "tabOptions": "Options",
     "loadingProfile": "Loading profile..."
   },
@@ -116,6 +118,72 @@
     "deleteErrorMessage": "Error deleting character. Please try again.",
     "unexpectedDeleteError": "Unexpected error while deleting character.",
     "error": "Error"
+  },
+  "friends": {
+    "loading": "Loading friends...",
+    "sameAsGame": "This is the same list as in the game: whatever you do here also shows up in the Friends window (J) and on the character selection screen.",
+    "addTitle": "Add a friend",
+    "usernamePlaceholder": "Your friend's username",
+    "send": "Send request",
+    "sending": "Sending...",
+    "yourUsername": "Your username (give it to your friends so they can add you):",
+    "invitesTitle": "Game invitations",
+    "inviteText": "{{name}} invited you to their game.",
+    "inviteHint": "Open the game to join (Friends window).",
+    "dismiss": "Dismiss",
+    "incomingTitle": "Requests received ({{count}})",
+    "accept": "Accept",
+    "decline": "Decline",
+    "listTitle": "Friends",
+    "onlineCount": "{{online}} of {{count}} online",
+    "empty": "You have no friends yet. Add someone by their username.",
+    "remove": "Remove friend",
+    "removeTitle": "Remove friend",
+    "removeConfirm": "Remove",
+    "removeMessage": "Remove {{name}} from your friends? You will also disappear from their list.",
+    "outgoingTitle": "Requests sent ({{count}})",
+    "cancelRequest": "Cancel",
+    "autoRefresh": "Updates on its own every 30 seconds.",
+    "refresh": "Refresh",
+    "refreshFailed": "Could not update the list. It will try again on its own.",
+    "retry": "Try again",
+    "status": {
+      "incoming": "Wants to be your friend",
+      "outgoing": "Request sent",
+      "offline": "Offline",
+      "menu": "In the menu",
+      "solo": "Playing solo",
+      "soloWho": "Playing solo ({{name}}, level {{level}})",
+      "host": "Hosting a game",
+      "hostWho": "Hosting a game ({{name}}, level {{level}})",
+      "client": "In an online game",
+      "clientWho": "In an online game ({{name}}, level {{level}})"
+    },
+    "result": {
+      "empty": "Write your friend's username.",
+      "request": {
+        "sent": "Friend request sent to {{name}}.",
+        "accepted": "{{name}} had already asked you: you are friends now.",
+        "pending": "You already asked {{name}}. Waiting for an answer.",
+        "already": "{{name}} is already your friend.",
+        "not_found": "There is no player with the username {{name}}.",
+        "self": "You can't add yourself.",
+        "too_many": "You have too many requests waiting. Wait for some answers.",
+        "blocked": "You blocked {{name}}. Unblock them to send a request."
+      },
+      "respond": {
+        "accepted": "You and {{name}} are friends now.",
+        "declined": "Request from {{name}} declined.",
+        "no_request": "That request no longer exists."
+      },
+      "remove": {
+        "removed": "{{name}} is no longer on your list.",
+        "not_friends": "{{name}} was not on your list."
+      },
+      "denied": "Your account can't use friends right now.",
+      "network": "Could not reach the server. Try again in a moment.",
+      "unavailable": "Friends are not available right now."
+    }
   },
   "options": {
     "preferences": "Preferences",
