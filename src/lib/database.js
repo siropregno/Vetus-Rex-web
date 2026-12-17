@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify'
 import { FORUM_CATEGORIES, NEWS_TAGS, TICKET_TAGS, TICKET_PRIORITIES, TICKET_STATUSES } from '../utils/helpers'
 import { validateNewsI18n, sanitizeI18nContent, MAX_NEWS_TITLE_LEN, MAX_NEWS_CONTENT_LEN } from './newsValidation'
 import { createFriendsApi } from './friends'
+import { CHARACTER_COLUMNS } from './companion'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024 // 10MB
@@ -298,6 +299,27 @@ export const getUserCharacters = async (userId) => {
   }
 }
 
+
+// Companion (/companion): los personajes de la cuenta con su inventario y progreso, tal como
+// los guardó el juego (ver lib/companion.js). Solo lectura.
+export const getCompanionCharacters = async (userId) => {
+  try {
+    const { data, error } = await supabase
+      .from('characters')
+      .select(CHARACTER_COLUMNS)
+      .eq('user_id', userId)
+      .order('created_at', { ascending: true })
+
+    if (error) {
+      logger.error('Error fetching companion characters:', error)
+      return { data: null, error }
+    }
+    return { data, error: null }
+  } catch (error) {
+    logger.error('Unexpected error fetching companion characters:', error)
+    return { data: null, error }
+  }
+}
 
 export const deleteCharacter = async (characterId) => {
   if (!characterId) return { error: { message: 'Missing character ID' } }
