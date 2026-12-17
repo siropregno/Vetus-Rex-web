@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuthContext } from '../../hooks/useAuthContext';
+import { useFriendsNews } from '../../hooks/useFriendsNews';
 import { SUPPORTED_LANGS, langPath, wikiUrl } from '../../utils/helpers';
 import NotificationBell from '../NotificationBell/NotificationBell';
 import logger from '../../utils/logger';
@@ -56,6 +57,8 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const { user, profile, isAuthenticated, signOut } = useAuthContext();
+  // Pedidos de amistad y mensajes sin leer: un punto en el avatar y el número en "Amigos".
+  const friendsNews = useFriendsNews(Boolean(isAuthenticated && user));
 
   const currentPath = window.location.pathname.replace(/^\/(en|es|de)/, '');
 
@@ -141,26 +144,29 @@ const Navbar = () => {
               {isAuthenticated ? (
                 <div className="user-dropdown">
                   <button className="user-button">
-                    <span className="user-avatar">
-                      {profile?.avatar_url ? (
-                        <img 
-                          src={profile.avatar_url} 
-                          alt={profile?.username || 'User avatar'}
-                          className="user-avatar-img"
-                          onLoad={() => logger.success('Avatar loaded successfully')}
-                          onError={(e) => {
-                            logger.warn('Avatar loading failed, using fallback');
-                            e.target.style.display = 'none';
-                            e.target.nextSibling.style.display = 'inline';
-                          }}
-                        />
-                      ) : null}
-                      <span 
-                        className="user-avatar-initials"
-                        style={{ display: profile?.avatar_url ? 'none' : 'inline' }}
-                      >
-                        {profile?.username?.charAt(0)?.toUpperCase() || 
-                         user?.email?.charAt(0)?.toUpperCase() || 'U'}
+                    <span className="user-avatar-wrap">
+                      {friendsNews > 0 && <span className="nav-news-dot" aria-hidden="true" />}
+                      <span className="user-avatar">
+                        {profile?.avatar_url ? (
+                          <img 
+                            src={profile.avatar_url} 
+                            alt={profile?.username || 'User avatar'}
+                            className="user-avatar-img"
+                            onLoad={() => logger.success('Avatar loaded successfully')}
+                            onError={(e) => {
+                              logger.warn('Avatar loading failed, using fallback');
+                              e.target.style.display = 'none';
+                              e.target.nextSibling.style.display = 'inline';
+                            }}
+                          />
+                        ) : null}
+                        <span 
+                          className="user-avatar-initials"
+                          style={{ display: profile?.avatar_url ? 'none' : 'inline' }}
+                        >
+                          {profile?.username?.charAt(0)?.toUpperCase() || 
+                           user?.email?.charAt(0)?.toUpperCase() || 'U'}
+                        </span>
                       </span>
                     </span>
                     <span className="user-name">
@@ -177,6 +183,12 @@ const Navbar = () => {
                     </button>
                     <button onClick={() => { navigate(langPath('/profile?tab=friends')); setIsMenuOpen(false); }} className="dropdown-item">
                       {t('nav.friends')}
+                      {friendsNews > 0 && (
+                        <span className="nav-news" title={t('nav.friendsNews', { count: friendsNews })}>
+                          <span aria-hidden="true">{friendsNews}</span>
+                          <span className="nav-news-sr">{t('nav.friendsNews', { count: friendsNews })}</span>
+                        </span>
+                      )}
                     </button>
                     <div className="dropdown-divider"></div>
                     <button onClick={() => { navigate(langPath('/support')); setIsMenuOpen(false); }} className="dropdown-item">
@@ -219,6 +231,7 @@ const Navbar = () => {
               <span></span>
               <span></span>
               <span></span>
+              {friendsNews > 0 && <i className="nav-news-dot" aria-hidden="true" />}
             </button>
           </div>
         </div>

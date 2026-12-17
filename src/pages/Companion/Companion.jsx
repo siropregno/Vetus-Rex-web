@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMap, faSuitcase, faUser, faUserGroup, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { getCompanionCharacters, friendsApi } from '../../lib/database'
-import { POLL_MS } from '../../lib/friends'
+import { getCompanionCharacters } from '../../lib/database'
+import { useFriendsNews } from '../../hooks/useFriendsNews'
 import { readCharacter } from '../../lib/companion'
 import { langPath, withNext, SUPPORTED_LANGS } from '../../utils/helpers'
 import logger from '../../utils/logger'
@@ -98,32 +98,6 @@ const installTags = (lang) => {
   return () => tags.forEach((el) => el.remove())
 }
 
-/**
- * Solicitudes de amistad sin responder, para el número de la pestaña Amigos (como el «!» del
- * juego). En la pestaña Amigos no hace falta: esa lista se refresca sola.
- */
-const useIncomingRequests = (enabled) => {
-  const [count, setCount] = useState(0)
-  useEffect(() => {
-    if (!enabled) return undefined
-    let alive = true
-    const load = async () => {
-      if (document.visibilityState !== 'visible') return
-      const res = await friendsApi.getState()
-      if (alive && !res.error && !res.unavailable) setCount(res.state.friends.filter((f) => f.kind === 'incoming').length)
-    }
-    load()
-    const id = setInterval(load, POLL_MS)
-    document.addEventListener('visibilitychange', load)
-    return () => {
-      alive = false
-      clearInterval(id)
-      document.removeEventListener('visibilitychange', load)
-    }
-  }, [enabled])
-  return count
-}
-
 const Companion = () => {
   const { t, i18n } = useTranslation()
   const { user, loading } = useAuthContext()
@@ -144,6 +118,23 @@ const Companion = () => {
   const setTab = useCallback((id) => {
     setParams(id === 'map' ? {} : { tab: id }, { replace: true })
   }, [setParams])
+
+  // La conversación abierta va en la dirección (?tab=friends&with=ana): sirve como enlace directo
+  // y el botón Atrás del celular vuelve a la lista.
+  const navigate = useNavigate()
+  const chatWith = tab === 'friends' ? params.get('with') || null : null
+  const openedChat = useRef(false)
+  const setChatWith = useCallback((username) => {
+    if (username) {
+      setParams({ tab: 'friends', with: username }, { replace: Boolean(chatWith) })
+      if (!chatWith) openedChat.current = true
+    } else if (openedChat.current) {
+      openedChat.current = false
+      navigate(-1)
+    } else {
+      setParams({ tab: 'friends' }, { replace: true })
+    }
+  }, [setParams, navigate, chatWith])
 
   useEffect(() => { document.title = t('companion.pageTitle') }, [t])
   useEffect(() => installTags(SUPPORTED_LANGS.includes(lang) ? lang : 'en'), [lang])
@@ -193,7 +184,8 @@ const Companion = () => {
   }, [rows, pick])
 
   const character = useMemo(() => (row && game ? readCharacter(row, game) : null), [row, game])
-  const requests = useIncomingRequests(Boolean(user && character) && tab !== 'friends')
+  // Pedidos de amistad y mensajes sin leer (el mismo número que el menú de la web).
+  const news = useFriendsNews(Boolean(user && character))
   const ago = useAgo(row?.last_played, lang)
 
   const choose = (id) => {
@@ -250,7 +242,7 @@ const Companion = () => {
     body = <CompanionCharacter game={game} character={character} ago={ago} />
   } else if (tab === 'friends') {
     // La misma lista que el perfil y el juego (ventana J): agregar, aceptar, rechazar, borrar.
-    body = <div className="cmp-view cmp-friends-tab"><Friends /></div>
+    body = <div className="cmp-view cmp-friends-tab"><Friends chatWith={chatWith} onChatChange={setChatWith} /></div>
   } else if (tab === 'atlas') {
     body = <CompanionAtlas game={game} character={character} onOpenItem={(id) => openItem(id)} />
   } else {
@@ -292,8 +284,8 @@ const Companion = () => {
             <button key={x.id} type="button" className={tab === x.id ? 'is-on' : ''} aria-current={tab === x.id ? 'page' : undefined} onClick={() => setTab(x.id)}>
               <FontAwesomeIcon icon={x.icon} />
               <span>{t(`companion.tab.${x.id}`)}</span>
-              {x.id === 'friends' && requests > 0 && tab !== 'friends' && (
-                <b className="cmp-badge" aria-label={t('companion.friendRequests', { count: requests })}>{requests}</b>
+              {x.id === 'friends' && news > 0 && tab !== 'friends' && (
+                <b className="cmp-badge" aria-label={t('companion.friendNews', { count: news })}>{news}</b>
               )}
             </button>
           ))}

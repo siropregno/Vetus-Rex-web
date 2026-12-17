@@ -10,6 +10,13 @@ import {
   isPlaying,
   resultMessage,
   createFriendsApi,
+  MAX_MESSAGE,
+  cleanMessage,
+  sameUser,
+  friendsNews,
+  parseConversation,
+  parsePoll,
+  mergeMessages,
 } from './friends'
 import en from '../i18n/en.json'
 import es from '../i18n/es.json'
@@ -58,6 +65,27 @@ describe('parseFriendsState', () => {
     expect(parsed.friends.find((f) => f.username === 'ana').zone).toBe('')
   })
 
+  it('reads the unread messages (0008) and knows it can write', () => {
+    const parsed = parseFriendsState({
+      ...state,
+      friends: [{ username: 'ana', kind: 'friend', online: true, activity: 'solo', unread: 3 }, { username: 'Carla', kind: 'incoming', unread: -2 }],
+      unread: 3,
+    })
+    expect(parsed.canMessage).toBe(true)
+    expect(parsed.unread).toBe(3)
+    expect(parsed.friends.find((f) => f.username === 'ana').unread).toBe(3)
+    expect(parsed.friends.find((f) => f.username === 'Carla').unread).toBe(0)
+    expect(friendsNews(parsed)).toBe(4)
+  })
+
+  it('without 0008 there are no messages (like the game)', () => {
+    const parsed = parseFriendsState(state)
+    expect(parsed.canMessage).toBe(false)
+    expect(parsed.unread).toBe(0)
+    expect(friendsNews(parsed)).toBe(1)
+    expect(friendsNews(null)).toBe(0)
+  })
+
   it('without 0007 there is nothing blocked and no block button (like the game)', () => {
     const parsed = parseFriendsState(state)
     expect(parsed.canBlock).toBe(false)
@@ -77,7 +105,7 @@ describe('parseFriendsState', () => {
 
   it('does not keep the join address or port', () => {
     const ana = parseFriendsState(state).friends.find((f) => f.username === 'ana')
-    expect(ana).toEqual({ username: 'ana', kind: 'friend', online: true, activity: 'solo', characterName: 'Elanor', level: 7, zone: '' })
+    expect(ana).toEqual({ username: 'ana', kind: 'friend', online: true, activity: 'solo', characterName: 'Elanor', level: 7, zone: '', unread: 0 })
   })
 
   it('accepts the state as a JSON string', () => {
@@ -91,13 +119,13 @@ describe('parseFriendsState', () => {
       invites: [{ username: '' }, { created_at: 'x' }],
     })
     expect(parsed.me).toBe('')
-    expect(parsed.friends).toEqual([{ username: 'ok', kind: 'friend', online: false, activity: '', characterName: '', level: 0, zone: '' }])
+    expect(parsed.friends).toEqual([{ username: 'ok', kind: 'friend', online: false, activity: '', characterName: '', level: 0, zone: '', unread: 0 }])
     expect(parsed.invites).toEqual([])
   })
 
   it('returns an empty state for garbage', () => {
     for (const bad of [null, undefined, 'not json', [], 42]) {
-      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [], blocked: [], canBlock: false })
+      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [], blocked: [], canBlock: false, unread: 0, canMessage: false })
     }
   })
 })
@@ -129,6 +157,59 @@ describe('friendStatus', () => {
     expect(isPlaying(friend({ activity: 'solo' }))).toBe(true)
     expect(isPlaying(friend({ activity: 'menu' }))).toBe(false)
     expect(isPlaying(friend({ activity: 'host', online: false }))).toBe(false)
+  })
+})
+
+describe('messages', () => {
+  it('cleans a message like the database does', () => {
+    expect(cleanMessage('  hola\nque tal\u0001 ')).toBe('hola que tal')
+    expect(cleanMessage('\t\n ')).toBe('')
+    expect(cleanMessage(null)).toBe('')
+    expect(cleanMessage('x'.repeat(250))).toHaveLength(MAX_MESSAGE)
+    expect(cleanMessage(`${'x'.repeat(199)}  y`)).toBe('x'.repeat(199))
+    expect(Array.from(cleanMessage('🙂'.repeat(205)))).toHaveLength(MAX_MESSAGE)
+  })
+
+  it('compares usernames without case', () => {
+    expect(sameUser('Ana', 'ana')).toBe(true)
+    expect(sameUser('ana', 'anna')).toBe(false)
+    expect(sameUser(null, '')).toBe(true)
+  })
+
+  it('reads a conversation, oldest first, and drops broken messages', () => {
+    const conv = parseConversation({
+      username: 'ana',
+      can_send: true,
+      messages: [
+        { id: 9, mine: true, body: 'dos', created_at: '2026-12-17T10:01:00Z' },
+        { id: 3, mine: false, body: 'uno', created_at: '2026-12-17T10:00:00Z' },
+        { id: 'x', body: 'roto' }, { id: 4, body: '' }, null,
+      ],
+    })
+    expect(conv).toEqual({
+      username: 'ana',
+      canSend: true,
+      messages: [
+        { id: 3, mine: false, body: 'uno', createdAt: '2026-12-17T10:00:00Z' },
+        { id: 9, mine: true, body: 'dos', createdAt: '2026-12-17T10:01:00Z' },
+      ],
+    })
+    expect(parseConversation('garbage')).toEqual({ username: '', canSend: false, messages: [] })
+    expect(parseConversation(JSON.stringify({ username: 'b', can_send: 'yes', messages: [] })).canSend).toBe(false)
+  })
+
+  it('reads a poll and never moves the cursor back', () => {
+    const p = parsePoll({ messages: [{ id: 12, from: 'ana', body: 'hola', created_at: 't' }, { id: 13, body: 'sin de' }], last_id: 12, unread: 2 }, 10)
+    expect(p).toEqual({ messages: [{ id: 12, from: 'ana', body: 'hola', createdAt: 't' }], lastId: 12, unread: 2 })
+    expect(parsePoll({ messages: [], last_id: 5, unread: 0 }, 10).lastId).toBe(10)
+    expect(parsePoll(null, 7)).toEqual({ messages: [], lastId: 7, unread: 0 })
+    expect(parsePoll({ messages: [], last_id: 40 }).lastId).toBe(40)
+  })
+
+  it('merges two batches without repeating', () => {
+    const a = [{ id: 1, body: 'a' }, { id: 3, body: 'c' }]
+    const b = [{ id: 2, body: 'b' }, { id: 3, body: 'c2' }]
+    expect(mergeMessages(a, b)).toEqual([{ id: 1, body: 'a' }, { id: 2, body: 'b' }, { id: 3, body: 'c2' }])
   })
 })
 
@@ -165,6 +246,12 @@ describe('resultMessage', () => {
     expect(resultMessage('friend_block', 'self', 'x').key).toBe('friends.result.block.self')
     expect(resultMessage('friend_unblock', 'unblocked', 'ana').key).toBe('friends.result.unblock.unblocked')
     expect(resultMessage('friend_unblock', 'not_blocked', 'ana').tone).toBe('info')
+  })
+
+  it('maps the message_send answers of 0008', () => {
+    expect(resultMessage('message_send', 'too_fast', 'ana')).toEqual({ key: 'friends.result.message.too_fast', params: { name: 'ana' }, tone: 'error' })
+    expect(resultMessage('message_send', 'not_friends', 'ana').tone).toBe('error')
+    expect(resultMessage('message_send', 'sent', 'ana').tone).toBe('success')
   })
 
   it('says nothing when declining a request that is already gone (like the game)', () => {
@@ -274,6 +361,46 @@ describe('createFriendsApi', () => {
     ])
   })
 
+  it('messages use message_send, messages_with, messages_read and messages_poll', async () => {
+    const client = fakeClient({
+      message_send: ok('sent'),
+      messages_with: ok({ username: 'ana', can_send: true, messages: [{ id: 1, mine: false, body: 'hola', created_at: 't' }] }),
+      messages_poll: ok({ messages: [], last_id: 8, unread: 0 }),
+    })
+    const api = createFriendsApi(client)
+    expect((await api.sendMessage('ana', '  hola\n ')).code).toBe('sent')
+    expect((await api.conversation('ana')).conversation.messages).toHaveLength(1)
+    await api.conversation('ana', 1)
+    await api.markRead('ana')
+    expect((await api.pollMessages()).poll.lastId).toBe(8)
+    await api.pollMessages(8)
+    expect(client.calls).toEqual([
+      ['message_send', { p_username: 'ana', p_body: 'hola' }],
+      ['messages_with', { p_username: 'ana', p_before: null }],
+      ['messages_with', { p_username: 'ana', p_before: 1 }],
+      ['messages_read', { p_username: 'ana' }],
+      ['messages_poll', { p_after: null }],
+      ['messages_poll', { p_after: 8 }],
+    ])
+  })
+
+  it('an empty message is not sent', async () => {
+    const client = fakeClient()
+    const res = await createFriendsApi(client).sendMessage('ana', ' \n ')
+    expect(res.code).toBe('empty')
+    expect(res.message.key).toBe('friends.result.message.empty')
+    expect(client.calls).toEqual([])
+  })
+
+  it('a conversation or poll that fails says so', async () => {
+    const missing = fakeClient({ messages_with: { data: null, error: { code: 'PGRST202' }, status: 404 } })
+    expect((await createFriendsApi(missing).conversation('ana')).unavailable).toBe(true)
+    const down = fakeClient({ messages_poll: new Error('offline') })
+    const res = await createFriendsApi(down).pollMessages(3)
+    expect(res.poll).toBeNull()
+    expect(res.error).toBeTruthy()
+  })
+
   it('an action that fails says why', async () => {
     const missing = fakeClient({ friend_remove: { data: null, error: { code: '42883' }, status: 404 } })
     expect((await createFriendsApi(missing).remove('ana')).message.key).toBe('friends.result.unavailable')
@@ -315,6 +442,7 @@ describe('translations', () => {
       friend_remove: ['removed', 'not_friends', 'denied'],
       friend_block: ['blocked', 'not_found', 'self', 'denied'],
       friend_unblock: ['unblocked', 'not_blocked', 'denied'],
+      message_send: ['sent', 'not_friends', 'empty', 'too_fast', 'denied'],
     }
     for (const [fn, list] of Object.entries(codes)) {
       for (const code of list) keys.add(resultMessage(fn, code, 'ana').key)

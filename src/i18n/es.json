@@ -8,6 +8,8 @@
     "signingOut": "Cerrando sesión...",
     "myProfile": "Mi Perfil",
     "friends": "Amigos",
+    "friendsNews_one": "{{count}} novedad en Amigos",
+    "friendsNews_other": "{{count}} novedades en Amigos",
     "toggleMenu": "Abrir menú",
     "ranking": "Ranking",
     "gallery": "Galería",
@@ -137,6 +139,9 @@
     "onlineCount": "{{online}} de {{count}} en línea",
     "empty": "Todavía no tienes amigos. Agrega a alguien con su nombre de usuario.",
     "remove": "Eliminar amigo",
+    "openChat": "Abrir la conversación con {{name}}",
+    "unread_one": "{{count}} mensaje sin leer",
+    "unread_other": "{{count}} mensajes sin leer",
     "removeTitle": "Eliminar amigo",
     "removeConfirm": "Eliminar",
     "removeMessage": "¿Quitar a {{name}} de tus amigos? Tú también desaparecerás de su lista.",
@@ -149,6 +154,21 @@
     "blockedTitle": "Jugadores bloqueados ({{count}})",
     "blockedStatus": "Bloqueado",
     "unblock": "Desbloquear",
+    "chat": {
+      "title": "Conversación con {{name}}",
+      "back": "Volver a la lista",
+      "placeholder": "Escribe un mensaje…",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "empty": "Todavía no hay mensajes. Escribe el primero.",
+      "readOnly": "Ya no son amigos: solo puedes leer esta conversación.",
+      "older": "Ver mensajes anteriores",
+      "loading": "Cargando la conversación…",
+      "loadFailed": "No se pudo cargar la conversación.",
+      "notFound": "No hay ningún jugador con ese nombre de usuario.",
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
     "autoRefresh": "Se actualiza sola cada 30 segundos.",
     "refresh": "Actualizar",
     "refreshFailed": "No se pudo actualizar la lista. Se vuelve a intentar sola.",
@@ -194,6 +214,12 @@
       "unblock": {
         "unblocked": "{{name}} ya no está bloqueado.",
         "not_blocked": "{{name}} no estaba bloqueado."
+      },
+      "message": {
+        "sent": "Mensaje enviado.",
+        "not_friends": "Solo puedes escribir a tus amigos.",
+        "empty": "Escribe algo antes de enviar.",
+        "too_fast": "Estás enviando mensajes muy rápido. Espera un momento."
       },
       "denied": "Tu cuenta no puede usar los amigos ahora.",
       "network": "No se pudo contactar al servidor. Prueba de nuevo en un momento.",
@@ -706,8 +732,8 @@
       "atlas": "Atlas",
       "guide": "Guía"
     },
-    "friendRequests_one": "{{count}} solicitud de amistad",
-    "friendRequests_other": "{{count}} solicitudes de amistad",
+    "friendNews_one": "{{count}} novedad: solicitudes y mensajes",
+    "friendNews_other": "{{count}} novedades: solicitudes y mensajes",
     "map": {
       "lastSave": "Posición del último guardado ({{ago}}). No es en vivo.",
       "offMap": "Estás en {{zone}}, fuera de este mapa (guardado {{ago}}).",

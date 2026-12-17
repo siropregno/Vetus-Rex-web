@@ -329,6 +329,8 @@
 
 /* --- Amigos: el componente de la web (Components/Friends), sin su ancho de página --- */
 .cmp-friends-tab .friends-container { max-width: none; margin: 0; padding: 0; }
+/* Acá se desplaza .cmp-body, con la barra afuera: la conversación queda fija casi arriba. */
+.cmp-friends-tab { --friends-top: 12px; }
 
 /* --- compu: menú al costado --- */
 @media (min-width: 900px) {
