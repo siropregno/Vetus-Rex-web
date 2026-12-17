@@ -9,13 +9,6 @@
   margin: 0 auto;
 }
 
-.friends-intro {
-  margin: 0;
-  text-align: center;
-  color: var(--text-secondary);
-  line-height: var(--leading-normal);
-}
-
 .friends-state {
   display: flex;
   flex-direction: column;

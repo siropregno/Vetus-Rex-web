@@ -1,0 +1,161 @@
+name: Datos del companion
+
+# Rehace public/companion-data/ (lo que muestra /companion: objetos, criaturas, zonas, misiones,
+# mapa e íconos) desde el staging del juego. Si algo cambió, lo sube a main y publica la web.
+# Corre todos los días y a mano (Actions > Datos del companion > Run workflow).
+#
+# El repo del juego es privado: necesita el secreto GAME_REPO_TOKEN, un token de GitHub que solo
+# pueda LEER siropregno/Vetus-Rex (fine-grained, "Only select repositories" = Vetus-Rex,
+# Contents: Read-only). Sin él avisa y no hace nada.
+#
+# Los mismos pasos a mano están en la ayuda de scripts/companion_data.py.
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      allow_fewer:
+        description: "Aceptar menos objetos, criaturas, zonas o misiones que ahora (si el juego sacó algo a propósito)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # subir los datos a main
+  actions: write # disparar el deploy (un push con GITHUB_TOKEN no lo dispara solo)
+
+concurrency:
+  group: companion-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: "4.8"
+      EXPORT: ${{ github.workspace }}/../companion-export
+    steps:
+      - name: ¿Hay token para leer el juego?
+        id: token
+        env:
+          TOKEN: ${{ secrets.GAME_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::Falta el secreto GAME_REPO_TOKEN (ver el comentario de arriba del workflow): no se actualizan los datos."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: La web
+        if: steps.token.outputs.go == 'true'
+        uses: actions/checkout@v4
+
+      - name: El juego (staging)
+        if: steps.token.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: siropregno/Vetus-Rex
+          ref: staging
+          path: juego
+          token: ${{ secrets.GAME_REPO_TOKEN }}
+          persist-credentials: false
+
+      - name: ¿El exportador sabe sacar todos los objetos?
+        if: steps.token.outputs.go == 'true'
+        run: |
+          if ! grep -q -- '--todos' juego/tools/wiki/WikiExportRun.gd; then
+            echo "::error::El exportador del juego no tiene --todos todavía: los datos saldrían solo con lo que publica la wiki."
+            exit 1
+          fi
+
+      # Lo mismo que hace tests.yml del juego para importar el proyecto.
+      - name: Blender (para importar los .blend)
+        if: steps.token.outputs.go == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          blender --version | head -1
+
+      - name: Godot ${{ env.GODOT_VERSION }}
+        if: steps.token.outputs.go == 'true'
+        run: |
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o godot.zip "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d "$RUNNER_TEMP/godot"
+          rm godot.zip
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+          mkdir -p ~/.config/godot
+          minor="$(echo "$GODOT_VERSION" | cut -d. -f1,2)"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/import/blender/blender_path = "%s"\n' "$(command -v blender)" > ~/.config/godot/editor_settings-${minor}.tres
+
+      - name: Importar el juego
+        if: steps.token.outputs.go == 'true'
+        working-directory: juego
+        run: |
+          test -f secrets.cfg || cp secrets.cfg.example secrets.cfg
+          timeout 1200 "$GODOT" --headless --import --path . 2>&1 | tail -5 || true
+
+      - name: Exportar todos los objetos
+        if: steps.token.outputs.go == 'true'
+        working-directory: juego
+        run: |
+          "$GODOT" --headless --path . -s tools/wiki_export.gd -- --out="$EXPORT" --todos 2>&1 | tee "$RUNNER_TEMP/export.log" | grep -E "wiki_export|objetos" || true
+          test -f "$EXPORT/datos/es.json" || { echo "::error::El exportador no escribió los datos (ver el log)"; cat "$RUNNER_TEMP/export.log"; exit 1; }
+
+      - name: Python
+        if: steps.token.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Armar public/companion-data
+        if: steps.token.outputs.go == 'true'
+        run: |
+          pip install --quiet pillow
+          python scripts/companion_data.py --game juego --ref HEAD --wiki "$EXPORT"
+
+      # Si un import falla, el exportador saca menos cosas sin avisar: no publicar eso.
+      - name: No perder nada sin querer
+        if: steps.token.outputs.go == 'true' && !inputs.allow_fewer
+        run: |
+          git show HEAD:public/companion-data/es.json > "$RUNNER_TEMP/antes.json"
+          python - "$RUNNER_TEMP/antes.json" public/companion-data/es.json <<'EOF'
+          import json, sys
+          old, new = (json.load(open(p, encoding='utf-8')) for p in sys.argv[1:3])
+          bad = [k for k in ('items', 'creatures', 'zones', 'quests', 'npcs') if len(new[k]) < len(old[k])]
+          for k in bad:
+              print(f'::error::{k}: {len(old[k])} antes, {len(new[k])} ahora. Si es a propósito, correlo a mano con "Aceptar menos".')
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - name: Node
+        if: steps.token.outputs.go == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Tests del companion
+        if: steps.token.outputs.go == 'true'
+        run: |
+          npm ci
+          npx vitest run src/lib/companion.test.js
+
+      - name: Subir y publicar
+        if: steps.token.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/companion-data; then
+            echo "Los datos ya estaban al día."
+            exit 0
+          fi
+          git diff --stat -- public/companion-data
+          sha="$(git -C juego rev-parse --short HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/companion-data
+          git commit -m "datos del companion: juego staging $sha"
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

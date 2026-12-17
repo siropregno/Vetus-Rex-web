@@ -2,12 +2,14 @@
 
 Uso, desde la raíz de la web (necesita Python 3 con Pillow):
 
-    python scripts/companion_data.py --game D:/Vetus-Rex --ref origin/staging --wiki D:/Vetus-Rex-Wiki/generado
+    python scripts/companion_data.py --game D:/Vetus-Rex --ref origin/staging --wiki D:/otra/carpeta
 
 --game  checkout del juego (siropregno/Vetus-Rex). Se lee con `git show <ref>:...`, sin tocar lo
         que tenga abierto: assets/ui/map/map.png, scenes/levels/world-00.tscn y locale/es.po.
---wiki  la carpeta generado/ de la wiki (siropregno/vetus-rex-wiki), que escribe
-        tools/wiki_export.gd del juego: datos/es.json, datos/en.json e iconos/.
+--wiki  la carpeta que escribe el exportador de la wiki del juego con --todos (todos los objetos
+        de la base, no solo los que publica la wiki, porque una bolsa puede tener cualquiera):
+          "$GODOT" --headless --path . -s tools/wiki_export.gd -- --out=D:/otra/carpeta --todos
+        Lee datos/es.json, datos/en.json e iconos/.
 
 Escribe public/companion-data/: mapa.webp (la parte jugable del mapa del minimapa), iconos.png
 (los íconos de los objetos en una sola hoja) y es.json / en.json (objetos, criaturas, zonas, NPC,
@@ -16,6 +18,7 @@ misiones, recetas y controles). El juego no tiene alemán: la web usa en.json pa
 Volver a correrlo cuando cambien los objetos, las criaturas o el mapa del juego.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -105,7 +108,7 @@ def num_range(stats, key):
     return [lo, hi]
 
 
-def build(lang, d, en, places, po, ico_at):
+def build(lang, d, en, places, po, ico_at, files):
     zones_scene, npc_pos, portal = places
 
     def zone_name(key):
@@ -215,8 +218,10 @@ def build(lang, d, en, places, po, ico_at):
 
     return {
         'v': 1, 'lang': lang,
-        'map': {'x0': X0, 'x1': X1, 'z0': Z0, 'z1': Z1},
-        'ico': {'cols': COLS, 'rows': (len(ico_at) + COLS - 1) // COLS, 'at': ico_at},
+        # «f»: un pedacito del hash del archivo, para la URL (?v=): con cada imagen nueva, el
+        # navegador no mezcla la hoja vieja (en su caché) con las posiciones nuevas.
+        'map': {'x0': X0, 'x1': X1, 'z0': Z0, 'z1': Z1, 'f': files['mapa.webp']},
+        'ico': {'cols': COLS, 'rows': (len(ico_at) + COLS - 1) // COLS, 'at': ico_at, 'f': files['iconos.png']},
         'items': items, 'creatures': creatures, 'zones': zones, 'npcs': npcs, 'quests': quests,
         'recipes': recipes, 'controls': controls,
         'portal': None if not portal else {'x': portal[0], 'z': portal[1], 'n': zone_name('Cave Ruins')},
@@ -242,7 +247,8 @@ def main():
 
     datos = os.path.join(a.wiki, 'datos')
     langs = {l: json.load(open(os.path.join(datos, l + '.json'), encoding='utf-8')) for l in ('es', 'en')}
-    ids = sorted(langs['en']['items'].keys())
+    # Un objeto sin ícono en el juego (hoy rat_tail) no entra a la hoja: la web le pone un «?».
+    ids = sorted(i for i in langs['en']['items'] if os.path.isfile(os.path.join(a.wiki, 'iconos', i + '.png')))
     sheet = Image.new('RGBA', (COLS * ICON, ((len(ids) + COLS - 1) // COLS) * ICON), (0, 0, 0, 0))
     ico_at = {}
     for k, iid in enumerate(ids):
@@ -253,10 +259,12 @@ def main():
         ico_at[iid] = [k % COLS, k // COLS]
     sheet.save(os.path.join(OUT, 'iconos.png'), optimize=True)
 
+    files = {f: hashlib.sha256(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:10]
+             for f in ('mapa.webp', 'iconos.png')}
     places = scene_places(git_show(a.game, a.ref, 'scenes/levels/world-00.tscn').decode('utf-8'))
     po = po_dict(git_show(a.game, a.ref, 'locale/es.po').decode('utf-8'))
     for lang, d in langs.items():
-        data = build(lang, d, langs['en'], places, po, ico_at)
+        data = build(lang, d, langs['en'], places, po, ico_at, files)
         with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')

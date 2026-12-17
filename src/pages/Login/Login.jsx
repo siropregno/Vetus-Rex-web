@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { langPath } from '../../utils/helpers'
+import { langPath, nextPath, withNext } from '../../utils/helpers'
 import logger from '../../utils/logger'
 import './Login.css'
 
 const Login = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
+  // ?next= is the page of this site to go back to (the companion sends its own).
+  const next = nextPath(location.search)
+  const nextParam = new URLSearchParams(location.search).get('next') && next
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -23,9 +27,9 @@ const Login = () => {
 
   useEffect(() => {
     if (user) {
-      navigate(langPath('/'))
+      navigate(next, { replace: true })
     }
-  }, [user, navigate])
+  }, [user, navigate, next])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -46,7 +50,7 @@ const Login = () => {
       if (error) {
         setError(error.message)
       } else {
-        navigate(langPath('/'))
+        navigate(next, { replace: true })
       }
     } catch (err) {
       setError(t('login.unexpectedError'))
@@ -121,7 +125,7 @@ const Login = () => {
         <div className="login-footer">
           <p className="toggle-text">
             {t('login.noAccount')}
-            <a href={langPath('/register')} className="toggle-btn">
+            <a href={withNext(langPath('/register'), nextParam)} className="toggle-btn">
               {t('login.createAccount')}
             </a>
           </p>

@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMap, faSuitcase, faUser, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
+import { faMap, faSuitcase, faUser, faUserGroup, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { getCompanionCharacters } from '../../lib/database'
+import { getCompanionCharacters, friendsApi } from '../../lib/database'
+import { POLL_MS } from '../../lib/friends'
 import { readCharacter } from '../../lib/companion'
-import { langPath } from '../../utils/helpers'
+import { langPath, withNext, SUPPORTED_LANGS } from '../../utils/helpers'
 import logger from '../../utils/logger'
 import { ItemSheet } from './parts'
 import CompanionMap from './CompanionMap'
@@ -14,6 +15,7 @@ import CompanionBag from './CompanionBag'
 import CompanionCharacter from './CompanionCharacter'
 import CompanionAtlas from './CompanionAtlas'
 import CompanionGuide from './CompanionGuide'
+import Friends from '../../Components/Friends/Friends'
 import './Companion.css'
 
 // El companion para el celular (como el de FFXIV): el personaje como lo guardó el juego. Esta
@@ -24,6 +26,7 @@ const TABS = [
   { id: 'map', icon: faMap },
   { id: 'bag', icon: faSuitcase },
   { id: 'char', icon: faUser },
+  { id: 'friends', icon: faUserGroup },
   { id: 'atlas', icon: faSpider },
   { id: 'guide', icon: faBookOpen },
 ]
@@ -72,10 +75,61 @@ const useAgo = (iso, lang) => {
   return rtf.format(Math.round(s / 86400), 'day')
 }
 
+/**
+ * Para «Agregar a la pantalla de inicio»: el manifest de su idioma (public/companion-app/) y lo que
+ * pide el iPhone. Solo mientras está abierto el companion: el resto de la web no se instala.
+ * Devuelve la limpieza para el efecto.
+ */
+const installTags = (lang) => {
+  const tags = [
+    ['link', { rel: 'manifest', href: `/companion-app/${lang}.webmanifest` }],
+    ['link', { rel: 'apple-touch-icon', href: '/companion-app/apple-touch-icon.png' }],
+    ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'VR Companion' }],
+    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }],
+  ].map(([tag, attrs]) => {
+    const el = document.createElement(tag)
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
+    el.dataset.companion = ''
+    document.head.appendChild(el)
+    return el
+  })
+  return () => tags.forEach((el) => el.remove())
+}
+
+/**
+ * Solicitudes de amistad sin responder, para el número de la pestaña Amigos (como el «!» del
+ * juego). En la pestaña Amigos no hace falta: esa lista se refresca sola.
+ */
+const useIncomingRequests = (enabled) => {
+  const [count, setCount] = useState(0)
+  useEffect(() => {
+    if (!enabled) return undefined
+    let alive = true
+    const load = async () => {
+      if (document.visibilityState !== 'visible') return
+      const res = await friendsApi.getState()
+      if (alive && !res.error && !res.unavailable) setCount(res.state.friends.filter((f) => f.kind === 'incoming').length)
+    }
+    load()
+    const id = setInterval(load, POLL_MS)
+    document.addEventListener('visibilitychange', load)
+    return () => {
+      alive = false
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', load)
+    }
+  }, [enabled])
+  return count
+}
+
 const Companion = () => {
   const { t, i18n } = useTranslation()
   const { user, loading } = useAuthContext()
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const here = location.pathname + location.search
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2)
   const [game, setGame] = useState(null)
   const [gameError, setGameError] = useState(false)
@@ -92,6 +146,7 @@ const Companion = () => {
   }, [setParams])
 
   useEffect(() => { document.title = t('companion.pageTitle') }, [t])
+  useEffect(() => installTags(SUPPORTED_LANGS.includes(lang) ? lang : 'en'), [lang])
 
   useEffect(() => {
     let alive = true
@@ -138,6 +193,7 @@ const Companion = () => {
   }, [rows, pick])
 
   const character = useMemo(() => (row && game ? readCharacter(row, game) : null), [row, game])
+  const requests = useIncomingRequests(Boolean(user && character) && tab !== 'friends')
   const ago = useAgo(row?.last_played, lang)
 
   const choose = (id) => {
@@ -170,8 +226,8 @@ const Companion = () => {
   } else if (!user) {
     body = message(t('companion.signIn.title'), t('companion.signIn.text'), (
       <div className="cmp-actions">
-        <Link className="cmp-btn" to={langPath('/login')}>{t('companion.signIn.login')}</Link>
-        <Link className="cmp-btn cmp-btn--ghost" to={langPath('/register')}>{t('companion.signIn.register')}</Link>
+        <Link className="cmp-btn" to={withNext(langPath('/login'), here)}>{t('companion.signIn.login')}</Link>
+        <Link className="cmp-btn cmp-btn--ghost" to={withNext(langPath('/register'), here)}>{t('companion.signIn.register')}</Link>
       </div>
     ))
   } else if (loadError && !rows) {
@@ -192,6 +248,9 @@ const Companion = () => {
     body = <CompanionBag game={game} character={character} onOpen={openItem} />
   } else if (tab === 'char') {
     body = <CompanionCharacter game={game} character={character} ago={ago} />
+  } else if (tab === 'friends') {
+    // La misma lista que el perfil y el juego (ventana J): agregar, aceptar, rechazar, borrar.
+    body = <div className="cmp-view cmp-friends-tab"><Friends /></div>
   } else if (tab === 'atlas') {
     body = <CompanionAtlas game={game} character={character} onOpenItem={(id) => openItem(id)} />
   } else {
@@ -199,7 +258,7 @@ const Companion = () => {
   }
 
   return (
-    <div className="cmp-app" data-tab={tab}>
+    <div className={`cmp-app${character ? ' has-nav' : ''}`} data-tab={tab}>
       <header className="cmp-appbar">
         <Link className="cmp-icon-btn" to={langPath('/')} aria-label={t('companion.backToSite')}>
           <FontAwesomeIcon icon={faArrowLeft} />
@@ -233,6 +292,9 @@ const Companion = () => {
             <button key={x.id} type="button" className={tab === x.id ? 'is-on' : ''} aria-current={tab === x.id ? 'page' : undefined} onClick={() => setTab(x.id)}>
               <FontAwesomeIcon icon={x.icon} />
               <span>{t(`companion.tab.${x.id}`)}</span>
+              {x.id === 'friends' && requests > 0 && tab !== 'friends' && (
+                <b className="cmp-badge" aria-label={t('companion.friendRequests', { count: requests })}>{requests}</b>
+              )}
             </button>
           ))}
         </nav>

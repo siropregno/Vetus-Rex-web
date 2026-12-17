@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHammer, faUserGroup, faTrophy, faClock } from '@fortawesome/free-solid-svg-icons'
-import { useAuthContext } from '../../hooks/useAuthContext'
-import { friendsApi } from '../../lib/database'
-import { POLL_MS, friendStatus, isPlaying } from '../../lib/friends'
+import { faHammer, faTrophy, faClock } from '@fortawesome/free-solid-svg-icons'
 import { jobState, formatDuration } from '../../lib/companion'
-import { langPath } from '../../utils/helpers'
 import { Bar, ItemIcon } from './parts'
 
 const ATTRS = ['strength', 'vitality', 'dexterity', 'intelligence', 'faith']
@@ -53,51 +48,8 @@ const Crafting = ({ game, jobs }) => {
   )
 }
 
-// Los amigos con el juego abierto: la misma lista que el juego y el perfil (lib/friends.js).
-const Friends = () => {
-  const { t } = useTranslation()
-  const [list, setList] = useState(null)
-  useEffect(() => {
-    let alive = true
-    const load = async () => {
-      const res = await friendsApi.getState()
-      if (alive && !res.error && !res.unavailable) setList(res.state.friends.filter((f) => f.kind === 'friend'))
-    }
-    load()
-    const id = setInterval(load, POLL_MS)
-    return () => {
-      alive = false
-      clearInterval(id)
-    }
-  }, [])
-  if (!list) return null
-  const online = list.filter((f) => f.online)
-  return (
-    <section className="cmp-card">
-      <h3 className="cmp-h3"><FontAwesomeIcon icon={faUserGroup} /> {t('companion.char.friends', { online: online.length, total: list.length })}</h3>
-      {online.length === 0 ? (
-        <p className="cmp-muted">{t('companion.char.noFriendsOnline')}</p>
-      ) : (
-        <ul className="cmp-friends">
-          {online.map((f) => {
-            const st = friendStatus(f)
-            return (
-              <li key={f.username}>
-                <i className={isPlaying(f) ? 'is-playing' : ''} />
-                <b>{f.username}</b> <small>{t(st.key, st.params)}</small>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      <Link className="cmp-link" to={langPath('/profile?tab=friends')}>{t('companion.char.allFriends')}</Link>
-    </section>
-  )
-}
-
 const CompanionCharacter = ({ game, character, ago }) => {
   const { t, i18n } = useTranslation()
-  const { user } = useAuthContext()
   const n = (v) => Math.round(v).toLocaleString(i18n.language)
   const hours = Math.floor(character.playTime / 3600)
   const zone = game.zones.find((z) => z.key === character.lastZone)?.n ?? character.lastZone
@@ -125,7 +77,6 @@ const CompanionCharacter = ({ game, character, ago }) => {
       </section>
 
       <Crafting game={game} jobs={character.crafting} />
-      {user && <Friends />}
 
       <section className="cmp-card cmp-facts">
         <span><FontAwesomeIcon icon={faTrophy} /> {t('companion.char.achievements', { count: character.achievements })}</span>

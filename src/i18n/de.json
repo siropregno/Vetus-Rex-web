@@ -121,7 +121,6 @@
   },
   "friends": {
     "loading": "Freunde werden geladen...",
-    "sameAsGame": "Das ist dieselbe Liste wie im Spiel: Was du hier tust, erscheint auch im Freunde-Fenster (J) und bei der Charakterauswahl.",
     "addTitle": "Freund hinzufügen",
     "usernamePlaceholder": "Benutzername deines Freundes",
     "send": "Anfrage senden",
@@ -687,9 +686,12 @@
       "map": "Karte",
       "bag": "Inventar",
       "char": "Charakter",
+      "friends": "Freunde",
       "atlas": "Atlas",
       "guide": "Hilfe"
     },
+    "friendRequests_one": "{{count}} Freundschaftsanfrage",
+    "friendRequests_other": "{{count}} Freundschaftsanfragen",
     "map": {
       "lastSave": "Position vom letzten Speichern ({{ago}}). Nicht live.",
       "offMap": "Du bist in {{zone}}, außerhalb dieser Karte (gespeichert {{ago}}).",
@@ -819,9 +821,6 @@
       "noJobs": "Gerade wird nichts hergestellt.",
       "ready": "Zum Abholen bereit",
       "queued": "In der Warteschlange · {{time}}",
-      "friends": "Freunde online: {{online}} von {{total}}",
-      "noFriendsOnline": "Keiner hat das Spiel offen.",
-      "allFriends": "Alle Freunde ansehen",
       "achievements_one": "{{count}} Erfolg",
       "achievements_other": "{{count}} Erfolge",
       "played": "{{hours}} h gespielt"

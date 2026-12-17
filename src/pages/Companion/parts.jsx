@@ -7,15 +7,17 @@ import { readItem, formatKg, sourceText } from '../../lib/companion'
 /** El ícono de un objeto, de la hoja public/companion-data/iconos.png. */
 export const ItemIcon = ({ game, id, rarity = 0, qty = 0, size = 44 }) => {
   const at = game.ico.at[id]
-  const { cols, rows } = game.ico
-  const style = { width: size, height: size }
+  const { cols, rows, f } = game.ico
+  const style = { width: size, height: size, fontSize: Math.round(size * 0.42) }
   if (at) {
-    style.backgroundImage = 'url(/companion-data/iconos.png)'
+    style.backgroundImage = `url(/companion-data/iconos.png?v=${f})`
     style.backgroundSize = `${cols * 100}% ${rows * 100}%`
     style.backgroundPosition = `${(at[0] / Math.max(1, cols - 1)) * 100}% ${(at[1] / Math.max(1, rows - 1)) * 100}%`
   }
   return (
-    <span className={`cmp-ico cmp-r${rarity}`} style={style} aria-hidden="true">
+    <span className={`cmp-ico cmp-r${rarity}${at ? '' : ' cmp-ico--q'}`} style={style} aria-hidden="true">
+      {/* Sin ícono (un objeto que los datos no conocen): un «?», nunca un casillero que parezca vacío. */}
+      {!at && '?'}
       {qty > 1 && <b className="cmp-ico-qty">{qty}</b>}
     </span>
   )

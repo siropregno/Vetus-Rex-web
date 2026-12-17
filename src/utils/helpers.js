@@ -13,6 +13,20 @@ export const getLang = () => {
 export const langPath = (path) => `/${getLang()}${path}`
 
 /**
+ * Where to go after signing in or up: the ?next= of the page, only when it is a page of this site
+ * (one "/" and then plain path characters, an optional plain query), so a link can't send the
+ * player to another site. Anything else goes to the fallback (the home page).
+ */
+const SAFE_NEXT = /^\/(?![/\\])[\w\-./]*(\?[\w\-.=&%]*)?$/
+export const nextPath = (search, fallback = langPath('/')) => {
+  const next = new URLSearchParams(search).get('next')
+  return next && SAFE_NEXT.test(next) ? next : fallback
+}
+
+/** A link to `path` that keeps `next` (a path of this site) so the next page can send the player back. */
+export const withNext = (path, next) => (next ? `${path}?next=${encodeURIComponent(next)}` : path)
+
+/**
  * The game wiki lives on its own site: Spanish at the root, English under /en/
  * (no German yet, so German goes to English).
  */
