@@ -12,8 +12,9 @@ Uso, desde la raíz de la web (necesita Python 3 con Pillow):
         Lee datos/es.json, datos/en.json e iconos/.
 
 Escribe public/companion-data/: mapa.webp (la parte jugable del mapa del minimapa), iconos.png
-(los íconos de los objetos en una sola hoja) y es.json / en.json (objetos, criaturas, zonas, NPC,
-misiones, recetas y controles). El juego no tiene alemán: la web usa en.json para de.
+(los íconos de los objetos en una sola hoja), es.json / en.json (objetos, criaturas, zonas, NPC,
+misiones, recetas y controles) y zonas.json (solo los nombres de las zonas, para la lista de
+amigos de la web). El juego no tiene alemán: la web usa en.json para de.
 
 Volver a correrlo cuando cambien los objetos, las criaturas o el mapa del juego.
 """
@@ -263,11 +264,18 @@ def main():
              for f in ('mapa.webp', 'iconos.png')}
     places = scene_places(git_show(a.game, a.ref, 'scenes/levels/world-00.tscn').decode('utf-8'))
     po = po_dict(git_show(a.game, a.ref, 'locale/es.po').decode('utf-8'))
+    zone_names = {}
     for lang, d in langs.items():
         data = build(lang, d, langs['en'], places, po, ico_at, files)
         with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')
+        zone_names[lang] = {z['key']: z['n'] for z in data['zones']}
+    # Los nombres de las zonas solos, para la lista de amigos de la web (Components/Friends): el
+    # juego manda la zona de cada amigo en inglés, como la llama ZoneArea.
+    with open(os.path.join(OUT, 'zonas.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(zone_names, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+        f.write('\n')
     print('ok:', len(ids), 'objetos,', crop.size, 'px de mapa ->', os.path.normpath(OUT))
 
 

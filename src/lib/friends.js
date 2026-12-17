@@ -4,6 +4,9 @@
 // con los mismos parámetros que scripts/network/FriendsService.gd. De los demás solo se ve el
 // nombre de usuario.
 //
+// Bloquear y la zona de cada amigo vienen de 0007_friends_block_and_zone.sql: friends_state trae
+// "blocked" (y entonces se puede bloquear, como en el juego) y "zone" en los amigos en línea.
+//
 // La web no publica presencia (presence_update ni presence_clear): "en línea" quiere decir
 // "con el juego abierto". Las invitaciones a partidas solo se muestran (y se pueden descartar);
 // para unirse hay que abrir el juego, así que la dirección y el puerto no se guardan acá.
@@ -19,14 +22,18 @@ const RESULT_GROUP = {
   friend_request: 'request',
   friend_respond: 'respond',
   friend_remove: 'remove',
+  friend_block: 'block',
+  friend_unblock: 'unblock',
 }
 
-// Lo que devuelve cada función (0005_friends.sql) y cómo se muestra.
+// Lo que devuelve cada función (0005_friends.sql y 0007_friends_block_and_zone.sql) y cómo se
+// muestra. friend_request devuelve "blocked" si yo bloqueé a ese jugador.
 const RESULT_TONE = {
-  // blocked: lo devuelve cuando el juego sume el bloqueo (0006_friend_blocks.sql, en camino)
   request: { sent: 'success', accepted: 'success', pending: 'info', already: 'info', not_found: 'error', self: 'error', too_many: 'error', blocked: 'error' },
   respond: { accepted: 'success', declined: 'info', no_request: 'error' },
   remove: { removed: 'success', not_friends: 'info' },
+  block: { blocked: 'success', not_found: 'error', self: 'error' },
+  unblock: { unblocked: 'success', not_blocked: 'info' },
 }
 
 const text = (v) => (typeof v === 'string' ? v : '')
@@ -82,8 +89,10 @@ export const compareFriends = (a, b) => {
 
 /**
  * La respuesta de friends_state, limpia y ordenada:
- * { me, friends: [{ username, kind, online, activity, characterName, level }],
- *   invites: [{ username, createdAt }] }
+ * { me, friends: [{ username, kind, online, activity, characterName, level, zone }],
+ *   invites: [{ username, createdAt }], blocked: [username], canBlock }
+ * zone: la zona del juego en inglés ("City"), vacía en el menú o fuera de toda zona.
+ * canBlock: la base tiene 0007 (la respuesta trae "blocked"), como mira el juego.
  */
 export const parseFriendsState = (data) => {
   let raw = data
@@ -107,6 +116,7 @@ export const parseFriendsState = (data) => {
         activity: text(f.activity),
         characterName: text(f.character_name),
         level: toInt(f.level),
+        zone: text(f.zone).trim(),
       })
     }
     for (const i of Array.isArray(raw.invites) ? raw.invites : []) {
@@ -115,7 +125,12 @@ export const parseFriendsState = (data) => {
     }
   }
   friends.sort(compareFriends)
-  return { me: valid ? text(raw.me) : '', friends, invites }
+  const canBlock = valid && Array.isArray(raw.blocked)
+  const blocked = canBlock
+    ? raw.blocked.map((b) => text(b?.username)).filter(Boolean)
+      .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
+    : []
+  return { me: valid ? text(raw.me) : '', friends, invites, blocked, canBlock }
 }
 
 /** El estado de un amigo como clave de i18n: "En el menú", "Jugando solo (Elanor, nivel 7)"... */
@@ -131,6 +146,12 @@ export const friendStatus = (f) => {
   }
   return { key: 'friends.status.menu', params: {} }
 }
+
+/**
+ * La zona del amigo (en inglés, como la manda el juego) cuando está jugando; '' si no. Se
+ * muestra después del estado: "Jugando solo (Elanor, nivel 7) · Ciudad".
+ */
+export const friendZone = (f) => (f.kind === 'friend' && f.online && f.activity !== 'menu' ? f.zone || '' : '')
 
 /** Está jugando (no en el menú): para el color del punto. */
 export const isPlaying = (f) => f.kind === 'friend' && f.online && ['host', 'client', 'solo'].includes(f.activity)
@@ -195,6 +216,10 @@ export const createFriendsApi = (client) => {
 
     /** Quitar un amigo o cancelar un pedido enviado. */
     remove: (username) => act('friend_remove', { p_username: username }),
+
+    /** Bloquear (deja de ser amigo y no puede mandar pedidos ni invitaciones) y desbloquear. */
+    block: (username) => act('friend_block', { p_username: username }),
+    unblock: (username) => act('friend_unblock', { p_username: username }),
 
     /** Descartar la invitación de un amigo a su partida. */
     dismissInvite: (username) => call('invite_dismiss', { p_username: username }),

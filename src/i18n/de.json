@@ -140,8 +140,15 @@
     "removeTitle": "Freund entfernen",
     "removeConfirm": "Entfernen",
     "removeMessage": "{{name}} aus deinen Freunden entfernen? Du verschwindest dann auch aus seiner Liste.",
+    "block": "Spieler blockieren",
+    "blockTitle": "Spieler blockieren",
+    "blockConfirm": "Blockieren",
+    "blockMessage": "{{name}} blockieren? Ihr seid dann keine Freunde mehr und {{name}} kann dir keine Anfragen oder Spieleinladungen mehr schicken. Du kannst die Blockierung jederzeit aufheben.",
     "outgoingTitle": "Gesendete Anfragen ({{count}})",
     "cancelRequest": "Zurückziehen",
+    "blockedTitle": "Blockierte Spieler ({{count}})",
+    "blockedStatus": "Blockiert",
+    "unblock": "Freigeben",
     "autoRefresh": "Aktualisiert sich alle 30 Sekunden von selbst.",
     "refresh": "Aktualisieren",
     "refreshFailed": "Die Liste konnte nicht aktualisiert werden. Es wird automatisch erneut versucht.",
@@ -178,6 +185,15 @@
       "remove": {
         "removed": "{{name}} ist nicht mehr auf deiner Liste.",
         "not_friends": "{{name}} war nicht auf deiner Liste."
+      },
+      "block": {
+        "blocked": "{{name}} ist blockiert und kann dir keine Anfragen oder Einladungen mehr schicken.",
+        "not_found": "Es gibt keinen Spieler mit dem Benutzernamen {{name}}.",
+        "self": "Du kannst dich nicht selbst blockieren."
+      },
+      "unblock": {
+        "unblocked": "{{name}} ist nicht mehr blockiert.",
+        "not_blocked": "{{name}} war nicht blockiert."
       },
       "denied": "Dein Konto kann Freunde gerade nicht nutzen.",
       "network": "Der Server ist nicht erreichbar. Versuch es gleich noch einmal.",

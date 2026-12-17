@@ -140,8 +140,15 @@
     "removeTitle": "Remove friend",
     "removeConfirm": "Remove",
     "removeMessage": "Remove {{name}} from your friends? You will also disappear from their list.",
+    "block": "Block player",
+    "blockTitle": "Block player",
+    "blockConfirm": "Block",
+    "blockMessage": "Block {{name}}? They stop being your friend and can't send you requests or game invitations. You can unblock them any time.",
     "outgoingTitle": "Requests sent ({{count}})",
     "cancelRequest": "Cancel",
+    "blockedTitle": "Blocked players ({{count}})",
+    "blockedStatus": "Blocked",
+    "unblock": "Unblock",
     "autoRefresh": "Updates on its own every 30 seconds.",
     "refresh": "Refresh",
     "refreshFailed": "Could not update the list. It will try again on its own.",
@@ -178,6 +185,15 @@
       "remove": {
         "removed": "{{name}} is no longer on your list.",
         "not_friends": "{{name}} was not on your list."
+      },
+      "block": {
+        "blocked": "{{name}} is blocked: they can't send you requests or invitations.",
+        "not_found": "There is no player with the username {{name}}.",
+        "self": "You can't block yourself."
+      },
+      "unblock": {
+        "unblocked": "{{name}} is no longer blocked.",
+        "not_blocked": "{{name}} was not blocked."
       },
       "denied": "Your account can't use friends right now.",
       "network": "Could not reach the server. Try again in a moment.",
