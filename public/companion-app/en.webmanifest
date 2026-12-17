@@ -1,0 +1,32 @@
+{
+  "id": "/companion",
+  "name": "Vetus Rex Companion",
+  "short_name": "VR Companion",
+  "description": "Your Vetus Rex character on your phone: map, inventory, stats, Atlas and quests.",
+  "lang": "en",
+  "start_url": "/en/companion",
+  "scope": "/en/companion",
+  "display": "standalone",
+  "background_color": "#050403",
+  "theme_color": "#050403",
+  "icons": [
+    {
+      "src": "/companion-app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/companion-app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/companion-app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

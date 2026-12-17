@@ -238,7 +238,7 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
             className="cmp-map-content"
             style={{ width: base.w, height: base.h, transform: `translate(${view.x}px, ${view.y}px) scale(${k})`, '--k': k }}
           >
-            <img src="/companion-data/mapa.webp" alt="" draggable="false" />
+            <img src={`/companion-data/mapa.webp?v=${map.f}`} alt="" draggable="false" />
             {zones.map((z) => (
               <button key={z.key} type="button" className={`cmp-pin cmp-pin--zone${z.safe ? ' cmp-pin--safe' : ''}`} style={pin(z.x, z.z)}
                 onClick={() => setSel({ kind: 'zone', id: z.key })}>

@@ -240,6 +240,17 @@ describe('datos y textos', () => {
     }
   })
 
+  it('conoce toda la base del juego, también lo que no se consigue jugando', () => {
+    // Exportado con --todos: lo que dio un /give o quedó de otra versión también tiene ficha.
+    for (const id of ['training_bow', 'old_king_blade', 'storm_hand_spear', 'silver_sun_shield', 'crusader_chestplate', 'broad_sword']) {
+      expect(game.items[id], id).toBeDefined()
+    }
+    // Cada ícono de la hoja es de un objeto, y las imágenes llevan su versión para la caché.
+    for (const id of Object.keys(game.ico.at)) expect(game.items[id], id).toBeDefined()
+    expect(game.ico.f).toMatch(/^[0-9a-f]{10}$/)
+    expect(game.map.f).toMatch(/^[0-9a-f]{10}$/)
+  })
+
   it('los tres idiomas tienen las mismas claves del companion', () => {
     const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]))
     const esKeys = keys(es.companion).sort()

@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMap, faSuitcase, faUser, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { getCompanionCharacters } from '../../lib/database'
 import { readCharacter } from '../../lib/companion'
-import { langPath } from '../../utils/helpers'
+import { langPath, withNext, SUPPORTED_LANGS } from '../../utils/helpers'
 import logger from '../../utils/logger'
 import { ItemSheet } from './parts'
 import CompanionMap from './CompanionMap'
@@ -72,10 +72,35 @@ const useAgo = (iso, lang) => {
   return rtf.format(Math.round(s / 86400), 'day')
 }
 
+/**
+ * Para «Agregar a la pantalla de inicio»: el manifest de su idioma (public/companion-app/) y lo que
+ * pide el iPhone. Solo mientras está abierto el companion: el resto de la web no se instala.
+ * Devuelve la limpieza para el efecto.
+ */
+const installTags = (lang) => {
+  const tags = [
+    ['link', { rel: 'manifest', href: `/companion-app/${lang}.webmanifest` }],
+    ['link', { rel: 'apple-touch-icon', href: '/companion-app/apple-touch-icon.png' }],
+    ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'VR Companion' }],
+    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }],
+  ].map(([tag, attrs]) => {
+    const el = document.createElement(tag)
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
+    el.dataset.companion = ''
+    document.head.appendChild(el)
+    return el
+  })
+  return () => tags.forEach((el) => el.remove())
+}
+
 const Companion = () => {
   const { t, i18n } = useTranslation()
   const { user, loading } = useAuthContext()
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const here = location.pathname + location.search
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2)
   const [game, setGame] = useState(null)
   const [gameError, setGameError] = useState(false)
@@ -92,6 +117,7 @@ const Companion = () => {
   }, [setParams])
 
   useEffect(() => { document.title = t('companion.pageTitle') }, [t])
+  useEffect(() => installTags(SUPPORTED_LANGS.includes(lang) ? lang : 'en'), [lang])
 
   useEffect(() => {
     let alive = true
@@ -170,8 +196,8 @@ const Companion = () => {
   } else if (!user) {
     body = message(t('companion.signIn.title'), t('companion.signIn.text'), (
       <div className="cmp-actions">
-        <Link className="cmp-btn" to={langPath('/login')}>{t('companion.signIn.login')}</Link>
-        <Link className="cmp-btn cmp-btn--ghost" to={langPath('/register')}>{t('companion.signIn.register')}</Link>
+        <Link className="cmp-btn" to={withNext(langPath('/login'), here)}>{t('companion.signIn.login')}</Link>
+        <Link className="cmp-btn cmp-btn--ghost" to={withNext(langPath('/register'), here)}>{t('companion.signIn.register')}</Link>
       </div>
     ))
   } else if (loadError && !rows) {
