@@ -687,9 +687,12 @@
       "map": "Mapa",
       "bag": "Inventario",
       "char": "Personaje",
+      "friends": "Amigos",
       "atlas": "Atlas",
       "guide": "Guía"
     },
+    "friendRequests_one": "{{count}} solicitud de amistad",
+    "friendRequests_other": "{{count}} solicitudes de amistad",
     "map": {
       "lastSave": "Posición del último guardado ({{ago}}). No es en vivo.",
       "offMap": "Estás en {{zone}}, fuera de este mapa (guardado {{ago}}).",
@@ -819,9 +822,6 @@
       "noJobs": "No hay nada fabricándose.",
       "ready": "Listo para retirar",
       "queued": "En cola · {{time}}",
-      "friends": "Amigos en línea: {{online}} de {{total}}",
-      "noFriendsOnline": "Ninguno tiene el juego abierto.",
-      "allFriends": "Ver todos los amigos",
       "achievements_one": "{{count}} logro",
       "achievements_other": "{{count}} logros",
       "played": "{{hours}} h jugadas"

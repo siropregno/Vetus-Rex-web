@@ -1,5 +1,6 @@
-/* Companion (/companion): app de pantalla completa pensada para el celular. En la compu, una
-   columna angosta en el medio. Mismos colores y letras que la web. */
+/* Companion (/companion): app de pantalla completa pensada para el celular, con las pestañas
+   abajo. En una tablet, una columna en el medio; en la compu (900 px o más), las pestañas pasan a
+   un menú al costado. Mismos colores y letras que la web. */
 
 .cmp-app {
   position: fixed;
@@ -66,12 +67,14 @@
 .cmp-app[data-tab='map'] .cmp-body { overflow: hidden; }
 .cmp-tabbar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   background: var(--panel);
   border-top: 1px solid var(--border-color);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .cmp-tabbar button {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,6 +88,21 @@
 }
 .cmp-tabbar button svg { font-size: 1.35em; }
 .cmp-tabbar button.is-on { color: var(--accent); }
+.cmp-badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 6px);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--blk);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
 
 .cmp-view { padding: 12px 12px 24px; display: flex; flex-direction: column; gap: 12px; }
 .cmp-card { background: var(--panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -261,17 +279,13 @@
 .cmp-attrs div { background: var(--slot-bg); border-radius: 8px; padding: 6px 8px; }
 .cmp-attrs dt { font-size: 0.78em; color: var(--light-grey); }
 .cmp-attrs dd { margin: 0; font-size: 1.15em; color: var(--bone); }
-.cmp-jobs, .cmp-friends, .cmp-found, .cmp-others, .cmp-recipes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cmp-jobs, .cmp-found, .cmp-others, .cmp-recipes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .cmp-jobs li { display: flex; align-items: center; gap: 10px; }
 .cmp-jobs li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .cmp-jobs small, .cmp-found small, .cmp-others small, .cmp-recipes small { color: var(--light-grey); font-size: 0.8em; }
 .cmp-job { font-variant-numeric: tabular-nums; font-size: 0.88em; color: var(--bone); }
 .cmp-job--ready { color: #8fd18f; }
 .cmp-job--queued { color: var(--light-grey); }
-.cmp-friends li { display: flex; align-items: baseline; gap: 6px; }
-.cmp-friends i { width: 8px; height: 8px; border-radius: 50%; background: #6b9ad1; flex: none; align-self: center; }
-.cmp-friends i.is-playing { background: #6cc36c; }
-.cmp-friends small { color: var(--light-grey); }
 .cmp-facts { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; color: var(--bone); }
 .cmp-facts svg { color: var(--bronze); }
 
@@ -312,3 +326,47 @@
 .cmp-keys dt { flex: none; min-width: 74px; }
 .cmp-keys dd { margin: 0; color: var(--light-grey); }
 .cmp-keys kbd { font-family: inherit; font-size: 0.82em; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--medal-ring); background: var(--slot-bg); color: var(--bone); }
+
+/* --- Amigos: el componente de la web (Components/Friends), sin su ancho de página --- */
+.cmp-friends-tab .friends-container { max-width: none; margin: 0; padding: 0; }
+
+/* --- compu: menú al costado --- */
+@media (min-width: 900px) {
+  .cmp-app {
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'bar bar' 'body body';
+  }
+  .cmp-app.has-nav { grid-template-areas: 'bar bar' 'nav body'; }
+  .cmp-appbar { grid-area: bar; padding: 10px 16px; }
+  .cmp-body { grid-area: body; }
+  .cmp-tabbar {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 10px;
+    border-top: 0;
+    border-right: 1px solid var(--border-color);
+  }
+  .cmp-tabbar button {
+    flex-direction: row;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 1em;
+    text-align: left;
+  }
+  .cmp-tabbar button svg { width: 1.25em; font-size: 1.1em; }
+  .cmp-tabbar button:hover { background: var(--panel-2); color: var(--bone); }
+  .cmp-tabbar button.is-on { background: var(--panel-2); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .cmp-badge { position: static; margin-left: auto; }
+  /* Las listas no se estiran de punta a punta: una columna cómoda de leer. */
+  .cmp-view { max-width: 980px; margin: 0 auto; padding: 20px 24px 32px; }
+  .cmp-grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
+  /* La hoja de un objeto o criatura: una ventana en el medio, no desde abajo. */
+  .cmp-shade { align-items: center; }
+  .cmp-sheet { max-width: 520px; border-bottom: 1px solid var(--border-color); border-radius: 14px; padding-bottom: 20px; }
+}

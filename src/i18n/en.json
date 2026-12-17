@@ -687,9 +687,12 @@
       "map": "Map",
       "bag": "Inventory",
       "char": "Character",
+      "friends": "Friends",
       "atlas": "Atlas",
       "guide": "Guide"
     },
+    "friendRequests_one": "{{count}} friend request",
+    "friendRequests_other": "{{count}} friend requests",
     "map": {
       "lastSave": "Position from the last save ({{ago}}). Not live.",
       "offMap": "You're in {{zone}}, outside this map (saved {{ago}}).",
@@ -819,9 +822,6 @@
       "noJobs": "Nothing is being crafted.",
       "ready": "Ready to collect",
       "queued": "Queued · {{time}}",
-      "friends": "Friends online: {{online}} of {{total}}",
-      "noFriendsOnline": "None of them has the game open.",
-      "allFriends": "See all friends",
       "achievements_one": "{{count}} achievement",
       "achievements_other": "{{count}} achievements",
       "played": "{{hours}} h played"

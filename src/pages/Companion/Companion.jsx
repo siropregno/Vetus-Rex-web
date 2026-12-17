@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMap, faSuitcase, faUser, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
+import { faMap, faSuitcase, faUser, faUserGroup, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { getCompanionCharacters } from '../../lib/database'
+import { getCompanionCharacters, friendsApi } from '../../lib/database'
+import { POLL_MS } from '../../lib/friends'
 import { readCharacter } from '../../lib/companion'
 import { langPath, withNext, SUPPORTED_LANGS } from '../../utils/helpers'
 import logger from '../../utils/logger'
@@ -14,6 +15,7 @@ import CompanionBag from './CompanionBag'
 import CompanionCharacter from './CompanionCharacter'
 import CompanionAtlas from './CompanionAtlas'
 import CompanionGuide from './CompanionGuide'
+import Friends from '../../Components/Friends/Friends'
 import './Companion.css'
 
 // El companion para el celular (como el de FFXIV): el personaje como lo guardó el juego. Esta
@@ -24,6 +26,7 @@ const TABS = [
   { id: 'map', icon: faMap },
   { id: 'bag', icon: faSuitcase },
   { id: 'char', icon: faUser },
+  { id: 'friends', icon: faUserGroup },
   { id: 'atlas', icon: faSpider },
   { id: 'guide', icon: faBookOpen },
 ]
@@ -95,6 +98,32 @@ const installTags = (lang) => {
   return () => tags.forEach((el) => el.remove())
 }
 
+/**
+ * Solicitudes de amistad sin responder, para el número de la pestaña Amigos (como el «!» del
+ * juego). En la pestaña Amigos no hace falta: esa lista se refresca sola.
+ */
+const useIncomingRequests = (enabled) => {
+  const [count, setCount] = useState(0)
+  useEffect(() => {
+    if (!enabled) return undefined
+    let alive = true
+    const load = async () => {
+      if (document.visibilityState !== 'visible') return
+      const res = await friendsApi.getState()
+      if (alive && !res.error && !res.unavailable) setCount(res.state.friends.filter((f) => f.kind === 'incoming').length)
+    }
+    load()
+    const id = setInterval(load, POLL_MS)
+    document.addEventListener('visibilitychange', load)
+    return () => {
+      alive = false
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', load)
+    }
+  }, [enabled])
+  return count
+}
+
 const Companion = () => {
   const { t, i18n } = useTranslation()
   const { user, loading } = useAuthContext()
@@ -164,6 +193,7 @@ const Companion = () => {
   }, [rows, pick])
 
   const character = useMemo(() => (row && game ? readCharacter(row, game) : null), [row, game])
+  const requests = useIncomingRequests(Boolean(user && character) && tab !== 'friends')
   const ago = useAgo(row?.last_played, lang)
 
   const choose = (id) => {
@@ -218,6 +248,9 @@ const Companion = () => {
     body = <CompanionBag game={game} character={character} onOpen={openItem} />
   } else if (tab === 'char') {
     body = <CompanionCharacter game={game} character={character} ago={ago} />
+  } else if (tab === 'friends') {
+    // La misma lista que el perfil y el juego (ventana J): agregar, aceptar, rechazar, borrar.
+    body = <div className="cmp-view cmp-friends-tab"><Friends /></div>
   } else if (tab === 'atlas') {
     body = <CompanionAtlas game={game} character={character} onOpenItem={(id) => openItem(id)} />
   } else {
@@ -225,7 +258,7 @@ const Companion = () => {
   }
 
   return (
-    <div className="cmp-app" data-tab={tab}>
+    <div className={`cmp-app${character ? ' has-nav' : ''}`} data-tab={tab}>
       <header className="cmp-appbar">
         <Link className="cmp-icon-btn" to={langPath('/')} aria-label={t('companion.backToSite')}>
           <FontAwesomeIcon icon={faArrowLeft} />
@@ -259,6 +292,9 @@ const Companion = () => {
             <button key={x.id} type="button" className={tab === x.id ? 'is-on' : ''} aria-current={tab === x.id ? 'page' : undefined} onClick={() => setTab(x.id)}>
               <FontAwesomeIcon icon={x.icon} />
               <span>{t(`companion.tab.${x.id}`)}</span>
+              {x.id === 'friends' && requests > 0 && tab !== 'friends' && (
+                <b className="cmp-badge" aria-label={t('companion.friendRequests', { count: requests })}>{requests}</b>
+              )}
             </button>
           ))}
         </nav>
