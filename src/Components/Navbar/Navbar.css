@@ -293,6 +293,50 @@
   transition: all var(--transition-base);
 }
 
+/* Novedades de Amigos (pedidos y mensajes sin leer): punto en el avatar y número en el menú.
+   El punto va afuera del avatar, que recorta lo que sobresale. */
+.user-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.nav-news-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-circle);
+  background: var(--ember-hot);
+  box-shadow: 0 0 0 2px #090706, 0 0 6px rgba(255, 177, 92, 0.6);
+  z-index: 1;
+}
+
+.nav-news {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: var(--space-sm);
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--ember-hot);
+  color: #1a0f05;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nav-news-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .dropdown-item:first-child {
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
@@ -344,6 +388,17 @@
   cursor: pointer;
   padding: var(--space-sm);
   z-index: calc(var(--z-sticky) + 2);
+  position: relative;
+}
+
+/* En el celular el menú del usuario queda detrás de este botón: el punto de Amigos va acá. */
+.mobile-toggle .nav-news-dot {
+  top: 2px;
+  right: 0;
+}
+
+.mobile-toggle.active .nav-news-dot {
+  display: none;
 }
 
 .mobile-toggle span {

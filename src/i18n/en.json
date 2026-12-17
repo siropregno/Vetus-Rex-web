@@ -8,6 +8,8 @@
     "signingOut": "Signing out...",
     "myProfile": "My Profile",
     "friends": "Friends",
+    "friendsNews_one": "{{count}} new in Friends",
+    "friendsNews_other": "{{count}} new in Friends",
     "toggleMenu": "Toggle menu",
     "ranking": "Ranking",
     "gallery": "Gallery",
@@ -137,6 +139,9 @@
     "onlineCount": "{{online}} of {{count}} online",
     "empty": "You have no friends yet. Add someone by their username.",
     "remove": "Remove friend",
+    "openChat": "Open the conversation with {{name}}",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
     "removeTitle": "Remove friend",
     "removeConfirm": "Remove",
     "removeMessage": "Remove {{name}} from your friends? You will also disappear from their list.",
@@ -149,6 +154,21 @@
     "blockedTitle": "Blocked players ({{count}})",
     "blockedStatus": "Blocked",
     "unblock": "Unblock",
+    "chat": {
+      "title": "Conversation with {{name}}",
+      "back": "Back to the list",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "sending": "Sending…",
+      "empty": "No messages yet. Write the first one.",
+      "readOnly": "You're no longer friends: you can only read this conversation.",
+      "older": "Show earlier messages",
+      "loading": "Loading the conversation…",
+      "loadFailed": "The conversation couldn't be loaded.",
+      "notFound": "There is no player with that username.",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
     "autoRefresh": "Updates on its own every 30 seconds.",
     "refresh": "Refresh",
     "refreshFailed": "Could not update the list. It will try again on its own.",
@@ -194,6 +214,12 @@
       "unblock": {
         "unblocked": "{{name}} is no longer blocked.",
         "not_blocked": "{{name}} was not blocked."
+      },
+      "message": {
+        "sent": "Message sent.",
+        "not_friends": "You can only write to your friends.",
+        "empty": "Write something before sending.",
+        "too_fast": "You're sending messages too fast. Wait a moment."
       },
       "denied": "Your account can't use friends right now.",
       "network": "Could not reach the server. Try again in a moment.",
@@ -706,8 +732,8 @@
       "atlas": "Atlas",
       "guide": "Guide"
     },
-    "friendRequests_one": "{{count}} friend request",
-    "friendRequests_other": "{{count}} friend requests",
+    "friendNews_one": "{{count}} new: requests and messages",
+    "friendNews_other": "{{count}} new: requests and messages",
     "map": {
       "lastSave": "Position from the last save ({{ago}}). Not live.",
       "offMap": "You're in {{zone}}, outside this map (saved {{ago}}).",

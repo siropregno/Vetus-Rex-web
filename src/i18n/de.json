@@ -8,6 +8,8 @@
     "signingOut": "Abmeldung...",
     "myProfile": "Mein Profil",
     "friends": "Freunde",
+    "friendsNews_one": "{{count}} Neuigkeit bei Freunden",
+    "friendsNews_other": "{{count}} Neuigkeiten bei Freunden",
     "toggleMenu": "Menü umschalten",
     "ranking": "Ranking",
     "gallery": "Galerie",
@@ -137,6 +139,9 @@
     "onlineCount": "{{online}} von {{count}} online",
     "empty": "Du hast noch keine Freunde. Füge jemanden über seinen Benutzernamen hinzu.",
     "remove": "Freund entfernen",
+    "openChat": "Unterhaltung mit {{name}} öffnen",
+    "unread_one": "{{count}} ungelesene Nachricht",
+    "unread_other": "{{count}} ungelesene Nachrichten",
     "removeTitle": "Freund entfernen",
     "removeConfirm": "Entfernen",
     "removeMessage": "{{name}} aus deinen Freunden entfernen? Du verschwindest dann auch aus seiner Liste.",
@@ -149,6 +154,21 @@
     "blockedTitle": "Blockierte Spieler ({{count}})",
     "blockedStatus": "Blockiert",
     "unblock": "Freigeben",
+    "chat": {
+      "title": "Unterhaltung mit {{name}}",
+      "back": "Zurück zur Liste",
+      "placeholder": "Nachricht schreiben…",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "empty": "Noch keine Nachrichten. Schreib die erste.",
+      "readOnly": "Ihr seid keine Freunde mehr: Du kannst diese Unterhaltung nur noch lesen.",
+      "older": "Ältere Nachrichten anzeigen",
+      "loading": "Unterhaltung wird geladen…",
+      "loadFailed": "Die Unterhaltung konnte nicht geladen werden.",
+      "notFound": "Es gibt keinen Spieler mit diesem Benutzernamen.",
+      "today": "Heute",
+      "yesterday": "Gestern"
+    },
     "autoRefresh": "Aktualisiert sich alle 30 Sekunden von selbst.",
     "refresh": "Aktualisieren",
     "refreshFailed": "Die Liste konnte nicht aktualisiert werden. Es wird automatisch erneut versucht.",
@@ -194,6 +214,12 @@
       "unblock": {
         "unblocked": "{{name}} ist nicht mehr blockiert.",
         "not_blocked": "{{name}} war nicht blockiert."
+      },
+      "message": {
+        "sent": "Nachricht gesendet.",
+        "not_friends": "Du kannst nur deinen Freunden schreiben.",
+        "empty": "Schreib etwas, bevor du sendest.",
+        "too_fast": "Du sendest Nachrichten zu schnell. Warte einen Moment."
       },
       "denied": "Dein Konto kann Freunde gerade nicht nutzen.",
       "network": "Der Server ist nicht erreichbar. Versuch es gleich noch einmal.",
@@ -706,8 +732,8 @@
       "atlas": "Atlas",
       "guide": "Hilfe"
     },
-    "friendRequests_one": "{{count}} Freundschaftsanfrage",
-    "friendRequests_other": "{{count}} Freundschaftsanfragen",
+    "friendNews_one": "{{count}} Neuigkeit: Anfragen und Nachrichten",
+    "friendNews_other": "{{count}} Neuigkeiten: Anfragen und Nachrichten",
     "map": {
       "lastSave": "Position vom letzten Speichern ({{ago}}). Nicht live.",
       "offMap": "Du bist in {{zone}}, außerhalb dieser Karte (gespeichert {{ago}}).",

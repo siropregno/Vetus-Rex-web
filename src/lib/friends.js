@@ -7,6 +7,10 @@
 // Bloquear y la zona de cada amigo vienen de 0007_friends_block_and_zone.sql: friends_state trae
 // "blocked" (y entonces se puede bloquear, como en el juego) y "zone" en los amigos en línea.
 //
+// Los mensajes entre amigos vienen de 0008_direct_messages.sql: message_send, messages_with,
+// messages_read, messages_poll y "unread" en friends_state (y entonces se puede escribir). Solo
+// entre amigos aceptados, hasta 200 caracteres, sin "visto"; no son los susurros del juego.
+//
 // La web no publica presencia (presence_update ni presence_clear): "en línea" quiere decir
 // "con el juego abierto". Las invitaciones a partidas solo se muestran (y se pueden descartar);
 // para unirse hay que abrir el juego, así que la dirección y el puerto no se guardan acá.
@@ -16,6 +20,11 @@
 
 export const MAX_USERNAME = 32
 export const POLL_MS = 30000
+export const MAX_MESSAGE = 200
+// Con una conversación abierta se pregunta por lo nuevo cada 5 s (el juego, cada 15 s).
+export const MESSAGE_POLL_MS = 5000
+// messages_with trae de a 50.
+export const MESSAGE_PAGE = 50
 export const KINDS = ['friend', 'incoming', 'outgoing']
 
 const RESULT_GROUP = {
@@ -24,6 +33,7 @@ const RESULT_GROUP = {
   friend_remove: 'remove',
   friend_block: 'block',
   friend_unblock: 'unblock',
+  message_send: 'message',
 }
 
 // Lo que devuelve cada función (0005_friends.sql y 0007_friends_block_and_zone.sql) y cómo se
@@ -34,6 +44,7 @@ const RESULT_TONE = {
   remove: { removed: 'success', not_friends: 'info' },
   block: { blocked: 'success', not_found: 'error', self: 'error' },
   unblock: { unblocked: 'success', not_blocked: 'info' },
+  message: { sent: 'success', not_friends: 'error', empty: 'error', too_fast: 'error' },
 }
 
 const text = (v) => (typeof v === 'string' ? v : '')
@@ -45,6 +56,21 @@ const toInt = (v) => {
 
 /** El nombre como lo manda el juego: sin espacios a los lados y hasta 32 letras. */
 export const cleanUsername = (name) => text(name).trim().slice(0, MAX_USERNAME)
+
+/** El mismo jugador (los nombres de usuario no distinguen mayúsculas, como en la base). */
+export const sameUser = (a, b) => text(a).toLowerCase() === text(b).toLowerCase()
+
+/**
+ * Un mensaje como lo guarda la base (messages_clean de 0008): sin caracteres de control (los
+ * saltos de línea tampoco), sin espacios en las puntas y hasta 200 caracteres.
+ */
+export const cleanMessage = (body) => {
+  const flat = Array.from(text(body), (c) => {
+    const n = c.codePointAt(0)
+    return n < 32 || (n >= 127 && n < 160) ? ' ' : c
+  }).join('')
+  return Array.from(flat.trim()).slice(0, MAX_MESSAGE).join('').trim()
+}
 
 /** La base no tiene la función (migración sin aplicar): PostgREST responde 404 / PGRST202. */
 export const isMissingFunction = (error, status) => {
@@ -87,14 +113,8 @@ export const compareFriends = (a, b) => {
   return 0
 }
 
-/**
- * La respuesta de friends_state, limpia y ordenada:
- * { me, friends: [{ username, kind, online, activity, characterName, level, zone }],
- *   invites: [{ username, createdAt }], blocked: [username], canBlock }
- * zone: la zona del juego en inglés ("City"), vacía en el menú o fuera de toda zona.
- * canBlock: la base tiene 0007 (la respuesta trae "blocked"), como mira el juego.
- */
-export const parseFriendsState = (data) => {
+// Lo que devuelve una función JSONB: a veces llega como texto.
+const asObject = (data) => {
   let raw = data
   if (typeof raw === 'string') {
     try {
@@ -103,7 +123,20 @@ export const parseFriendsState = (data) => {
       raw = null
     }
   }
-  const valid = raw !== null && typeof raw === 'object' && !Array.isArray(raw)
+  return raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw : null
+}
+
+/**
+ * La respuesta de friends_state, limpia y ordenada:
+ * { me, friends: [{ username, kind, online, activity, characterName, level, zone, unread }],
+ *   invites: [{ username, createdAt }], blocked: [username], canBlock, unread, canMessage }
+ * zone: la zona del juego en inglés ("City"), vacía en el menú o fuera de toda zona.
+ * canBlock: la base tiene 0007 (la respuesta trae "blocked"), como mira el juego.
+ * unread: mensajes sin leer (de cada amigo y en total); canMessage: la base tiene 0008.
+ */
+export const parseFriendsState = (data) => {
+  const raw = asObject(data)
+  const valid = raw !== null
   const friends = []
   const invites = []
   if (valid) {
@@ -117,6 +150,7 @@ export const parseFriendsState = (data) => {
         characterName: text(f.character_name),
         level: toInt(f.level),
         zone: text(f.zone).trim(),
+        unread: Math.max(0, toInt(f.unread)),
       })
     }
     for (const i of Array.isArray(raw.invites) ? raw.invites : []) {
@@ -130,7 +164,67 @@ export const parseFriendsState = (data) => {
     ? raw.blocked.map((b) => text(b?.username)).filter(Boolean)
       .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
     : []
-  return { me: valid ? text(raw.me) : '', friends, invites, blocked, canBlock }
+  const canMessage = valid && raw.unread !== undefined && raw.unread !== null
+  return {
+    me: valid ? text(raw.me) : '',
+    friends,
+    invites,
+    blocked,
+    canBlock,
+    unread: canMessage ? Math.max(0, toInt(raw.unread)) : 0,
+    canMessage,
+  }
+}
+
+/** Lo que suma el número de Amigos: pedidos recibidos y mensajes sin leer. */
+export const friendsNews = (state) =>
+  state ? state.friends.filter((f) => f.kind === 'incoming').length + (state.unread || 0) : 0
+
+const parseMessage = (m, withFrom) => {
+  if (!m || typeof m !== 'object') return null
+  const id = Number(m.id)
+  const body = text(m.body)
+  if (!Number.isSafeInteger(id) || id <= 0 || !body) return null
+  const out = { id, body, createdAt: text(m.created_at) }
+  if (withFrom) {
+    out.from = text(m.from)
+    return out.from ? out : null
+  }
+  out.mine = m.mine === true
+  return out
+}
+
+/**
+ * messages_with: { username, canSend, messages: [{ id, mine, body, createdAt }] }, del más viejo
+ * al más nuevo. username vacío = no hay ningún jugador con ese nombre.
+ */
+export const parseConversation = (data) => {
+  const raw = asObject(data)
+  const messages = (Array.isArray(raw?.messages) ? raw.messages : [])
+    .map((m) => parseMessage(m, false)).filter(Boolean)
+    .sort((a, b) => a.id - b.id)
+  return { username: text(raw?.username), canSend: raw?.can_send === true, messages }
+}
+
+/**
+ * messages_poll: { messages: [{ id, from, body, createdAt }], lastId, unread }. lastId es desde
+ * dónde seguir; nunca vuelve para atrás.
+ */
+export const parsePoll = (data, after = 0) => {
+  const raw = asObject(data)
+  const messages = (Array.isArray(raw?.messages) ? raw.messages : [])
+    .map((m) => parseMessage(m, true)).filter(Boolean)
+    .sort((a, b) => a.id - b.id)
+  const last = Math.max(toInt(after), toInt(raw?.last_id), ...messages.map((m) => m.id))
+  return { messages, lastId: last, unread: Math.max(0, toInt(raw?.unread)) }
+}
+
+/** Une dos tandas de mensajes de una conversación: sin repetir y por id. */
+export const mergeMessages = (current, incoming) => {
+  const byId = new Map()
+  for (const m of current) byId.set(m.id, m)
+  for (const m of incoming) byId.set(m.id, m)
+  return [...byId.values()].sort((a, b) => a.id - b.id)
 }
 
 /** El estado de un amigo como clave de i18n: "En el menú", "Jugando solo (Elanor, nivel 7)"... */
@@ -223,5 +317,31 @@ export const createFriendsApi = (client) => {
 
     /** Descartar la invitación de un amigo a su partida. */
     dismissInvite: (username) => call('invite_dismiss', { p_username: username }),
+
+    /** message_send: el texto se limpia antes, como lo va a guardar la base. */
+    async sendMessage(username, body) {
+      const clean = cleanMessage(body)
+      if (!clean) {
+        return { code: 'empty', error: null, unavailable: false, message: resultMessage('message_send', 'empty', username) }
+      }
+      return act('message_send', { p_username: username, p_body: clean })
+    },
+
+    /** messages_with: { conversation, error, unavailable }; before = id para los anteriores. */
+    async conversation(username, before = null) {
+      const res = await call('messages_with', { p_username: username, p_before: before })
+      if (res.error) return { conversation: null, error: res.error, unavailable: res.unavailable }
+      return { conversation: parseConversation(res.data), error: null, unavailable: false }
+    },
+
+    /** messages_read: lo que me mandó ese jugador queda leído. */
+    markRead: (username) => call('messages_read', { p_username: username }),
+
+    /** messages_poll: { poll, error }; after null = solo desde dónde seguir. */
+    async pollMessages(after = null) {
+      const res = await call('messages_poll', { p_after: after })
+      if (res.error) return { poll: null, error: res.error, unavailable: res.unavailable }
+      return { poll: parsePoll(res.data, after ?? 0), error: null, unavailable: false }
+    },
   }
 }
