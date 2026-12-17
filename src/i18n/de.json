@@ -654,5 +654,210 @@
     "statusUpdateFailed": "Status konnte nicht aktualisiert werden.",
     "ticketBy": "von",
     "allPriorities": "Alle Prioritäten"
+  },
+  "companion": {
+    "pageTitle": "Companion | Vetus Rex",
+    "title": "Companion",
+    "loading": "Wird geladen...",
+    "retry": "Erneut versuchen",
+    "refresh": "Aktualisieren",
+    "close": "Schließen",
+    "backToSite": "Zurück zur Website",
+    "pickCharacter": "Charakter wählen",
+    "savedAgo": "Gespeichert {{ago}}",
+    "gold": "{{gold}} Gold",
+    "kg": "{{kg}} kg",
+    "signIn": {
+      "title": "Dein Charakter auf dem Handy",
+      "text": "Melde dich mit deinem Spielkonto an, um Karte, Inventar, Werte, Atlas und Quests zu sehen.",
+      "login": "Anmelden",
+      "register": "Konto erstellen"
+    },
+    "noCharacters": {
+      "title": "Du hast noch keine Charaktere",
+      "text": "Erstelle einen im Spiel, dann erscheint er hier."
+    },
+    "error": {
+      "title": "Laden fehlgeschlagen",
+      "characters": "Deine Charaktere konnten nicht gelesen werden. Prüfe die Verbindung.",
+      "data": "Die Spieldaten konnten nicht geladen werden.",
+      "offline": "offline"
+    },
+    "tab": {
+      "map": "Karte",
+      "bag": "Inventar",
+      "char": "Charakter",
+      "atlas": "Atlas",
+      "guide": "Hilfe"
+    },
+    "map": {
+      "lastSave": "Position vom letzten Speichern ({{ago}}). Nicht live.",
+      "offMap": "Du bist in {{zone}}, außerhalb dieser Karte (gespeichert {{ago}}).",
+      "marker": "Deine Markierung",
+      "markerShared": "Deine Gruppe sieht sie",
+      "markerMine": "Nur du siehst sie",
+      "away": "{{m}} m entfernt",
+      "safe": "Sichere Zone",
+      "safeHint": "Hier wird nicht gekämpft.",
+      "nothing": "Hier gibt es nichts zu sammeln oder zu jagen.",
+      "npcQuests_one": "{{count}} Quest",
+      "npcQuests_other": "{{count}} Quests",
+      "npcShop_one": "verkauft {{count}} Sache",
+      "npcShop_other": "verkauft {{count}} Sachen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "centerMe": "Auf meinen Charakter zentrieren",
+      "centerMarker": "Zur Markierung"
+    },
+    "bag": {
+      "title": "Tasche",
+      "equipped": "Ausgerüstet",
+      "slots": "{{used}} / {{size}} Plätze",
+      "empty": "Leerer Platz",
+      "category": "Kategorie",
+      "search": "In der Tasche suchen",
+      "sort": "Sortieren",
+      "reverse": "Reihenfolge umkehren",
+      "viewOnly": "Sortiert nur diese Ansicht: Die Tasche im Spiel bleibt, wie sie ist.",
+      "none": "Nichts passt zu diesem Filter.",
+      "inBag": "In der Tasche",
+      "isEquipped": "Ausgerüstet"
+    },
+    "cat": {
+      "all": "Alles",
+      "equipment": "Ausrüstung",
+      "consumable": "Verbrauchsgüter",
+      "material": "Materialien",
+      "quest": "Quest",
+      "other": "Sonstiges"
+    },
+    "sort": {
+      "slots": "Wie im Spiel",
+      "newest": "Neueste",
+      "name": "Name",
+      "rarity": "Seltenheit",
+      "weight": "Gewicht",
+      "value": "Wert",
+      "type": "Typ"
+    },
+    "slot": {
+      "head": "Kopf",
+      "chest": "Brust",
+      "gloves": "Hände",
+      "legs": "Beine",
+      "main": "Waffe",
+      "off": "Nebenhand"
+    },
+    "type": {
+      "weapon": "Waffe",
+      "armor": "Rüstung",
+      "accessory": "Accessoire",
+      "consumable": "Verbrauchsgut",
+      "material": "Material",
+      "quest": "Questgegenstand",
+      "other": "Sonstiges"
+    },
+    "rarity": {
+      "r0": "Gewöhnlich",
+      "r1": "Ungewöhnlich",
+      "r2": "Selten",
+      "r3": "Episch",
+      "r4": "Legendär"
+    },
+    "rank": {
+      "minor": "Gering",
+      "normal": "Normal",
+      "elite": "Elite",
+      "boss": "Boss",
+      "unique": "Einzigartig"
+    },
+    "stat": {
+      "armor": "Rüstung",
+      "attack_speed": "Angriffstempo",
+      "damage": "Schaden",
+      "dexterity": "Geschick",
+      "health": "Leben",
+      "strength": "Stärke",
+      "vitality": "Vitalität",
+      "intelligence": "Intelligenz",
+      "faith": "Glaube",
+      "mana": "Mana"
+    },
+    "item": {
+      "level": "Benötigte Stufe: {{level}}",
+      "needLevel": "Benötigt Stufe {{level}} (du bist {{mine}})",
+      "value": "Wert: {{gold}} Gold",
+      "sources": "Wo man es bekommt",
+      "unknown": "Diesen Gegenstand gibt es im Spiel nicht mehr."
+    },
+    "src": {
+      "drop": "Fällt bei {{name}}",
+      "dropQuest": "Fällt bei {{name}} während „{{quest}}“",
+      "equipment": "Ausrüstungsbeute von {{name}}",
+      "elite": "(Elite)",
+      "shop": "Laden von {{name}} · {{price}} Gold",
+      "craft": "Hergestellt in: {{name}}",
+      "quest": "Belohnung aus „{{name}}“",
+      "questChoice": "Wählbare Belohnung aus „{{name}}“",
+      "gather": "Gesammelt in {{name}}",
+      "salvage": "Beim Zerlegen von Ausrüstung aus {{name}}",
+      "start": "Startwaffe"
+    },
+    "char": {
+      "level": "Stufe {{level}}",
+      "hp": "Leben",
+      "mana": "Mana",
+      "xp": "EP",
+      "maxLevel": "Höchststufe",
+      "savedAgo": "Stand des letzten Speicherns ({{ago}}). Mana füllt sich beim Betreten des Spiels.",
+      "attributes": "Attribute",
+      "freePoints_one": "{{count}} Attributpunkt zu verteilen (in einer sicheren Zone)",
+      "freePoints_other": "{{count}} Attributpunkte zu verteilen (in einer sicheren Zone)",
+      "skillPoints_one": "{{count}} ungenutzter Fertigkeitspunkt",
+      "skillPoints_other": "{{count}} ungenutzte Fertigkeitspunkte",
+      "crafting": "Aufträge",
+      "noJobs": "Gerade wird nichts hergestellt.",
+      "ready": "Zum Abholen bereit",
+      "queued": "In der Warteschlange · {{time}}",
+      "friends": "Freunde online: {{online}} von {{total}}",
+      "noFriendsOnline": "Keiner hat das Spiel offen.",
+      "allFriends": "Alle Freunde ansehen",
+      "achievements_one": "{{count}} Erfolg",
+      "achievements_other": "{{count}} Erfolge",
+      "played": "{{hours}} h gespielt"
+    },
+    "atlas": {
+      "progress": "{{found}} von {{total}} Kreaturen entdeckt",
+      "unknown": "Unentdeckt",
+      "kills": "{{kills}} von {{need}} bis zum vollständigen Eintrag",
+      "complete": "Eintrag vollständig · {{kills}} gejagt",
+      "level": "Stufe",
+      "gold": "Gold",
+      "powers": "Kräfte",
+      "zones": "Wo es lebt",
+      "drops": "Beute",
+      "elite": "Elite: Stufe {{level}}, {{hp}} Leben · {{kills}} von {{need}} gejagt",
+      "materials": "Materialien: {{found}} von {{total}}"
+    },
+    "guide": {
+      "where": "Wo bekomme ich...?",
+      "wherePlaceholder": "Name eines Gegenstands",
+      "nothing": "Keine Gegenstände mit diesem Namen.",
+      "active": "Deine Quests",
+      "noActive": "Du hast keine aktiven Quests.",
+      "ready": "Erledigt: bei {{name}} abgeben",
+      "reward": "{{xp}} EP · {{gold}} Gold",
+      "choice_one": "{{count}} Gegenstand zur Wahl",
+      "choice_other": "ein Gegenstand aus {{count}} zur Wahl",
+      "showNpc": "{{name}} auf der Karte zeigen",
+      "others": "Weitere Quests",
+      "from": "{{name}} · Stufe {{level}}",
+      "done_one": "{{count}} Quest abgeschlossen.",
+      "done_other": "{{count}} Quests abgeschlossen.",
+      "recipes": "Rezepte",
+      "seconds": "{{s}} s",
+      "controls": "Steuerung",
+      "wiki": "Mehr im Wiki"
+    }
   }
 }

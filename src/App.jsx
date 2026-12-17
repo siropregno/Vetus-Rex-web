@@ -1,7 +1,7 @@
 import './App.css'
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import { AuthProvider } from './contexts/AuthContext'
 import ErrorBoundary from './Components/ErrorBoundary/ErrorBoundary'
 import Navbar from './Components/Navbar/Navbar'
@@ -34,6 +34,9 @@ import { SUPPORTED_LANGS, getLang, wikiUrl } from './utils/helpers'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons'
+
+// El companion para el celular: aparte, para no sumarle peso al resto de la web.
+const Companion = lazy(() => import('./pages/Companion/Companion'))
 
 function LangLayout() {
   const { lang } = useParams()
@@ -70,13 +73,16 @@ function AppContent() {
   const { t } = useTranslation()
   const location = useLocation()
   const isAdmin = /^\/[a-z]{2}\/admin/.test(location.pathname)
+  // El companion es una app de pantalla completa: sin la barra ni el pie de la web.
+  const isCompanion = /^\/[a-z]{2}\/companion\/?$/.test(location.pathname)
 
   return (
     <div className="app">
-      <Navbar />
+      {!isCompanion && <Navbar />}
       <main>
           <Routes>
             <Route path="/" element={<Navigate to={`/${getLang()}`} replace />} />
+            <Route path="/companion" element={<Navigate to={`/${getLang()}/companion`} replace />} />
             <Route path="/:lang" element={<LangLayout />}>
               <Route path="admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboard />} />
@@ -86,6 +92,7 @@ function AppContent() {
                 <Route path="support" element={<AdminTickets />} />
                 <Route path="support/:id" element={<AdminTicketDetail />} />
               </Route>
+              <Route path="companion" element={<Suspense fallback={null}><Companion /></Suspense>} />
               <Route element={<ContentZoneLayout />}>
                 <Route index element={<Home />} />
                 <Route path="profile" element={<Profile />} />
@@ -112,7 +119,7 @@ function AppContent() {
             <Route path="*" element={<NotFound />} />
           </Routes>
       </main>
-      {!isAdmin && (
+      {!isAdmin && !isCompanion && (
         <footer>
           <div className="footer">
             <div className="footer-inner">

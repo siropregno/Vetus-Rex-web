@@ -654,5 +654,210 @@
     "statusUpdateFailed": "Failed to update status.",
     "ticketBy": "by",
     "allPriorities": "All Priorities"
+  },
+  "companion": {
+    "pageTitle": "Companion | Vetus Rex",
+    "title": "Companion",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "close": "Close",
+    "backToSite": "Back to the website",
+    "pickCharacter": "Choose character",
+    "savedAgo": "Saved {{ago}}",
+    "gold": "{{gold}} gold",
+    "kg": "{{kg}} kg",
+    "signIn": {
+      "title": "Your character on your phone",
+      "text": "Sign in with your game account to see the map, your inventory, your stats, the Atlas and your quests.",
+      "login": "Sign in",
+      "register": "Create account"
+    },
+    "noCharacters": {
+      "title": "You don't have characters yet",
+      "text": "Create one in the game and it will show up here."
+    },
+    "error": {
+      "title": "Couldn't load",
+      "characters": "Your characters couldn't be read. Check your connection.",
+      "data": "The game data couldn't be loaded.",
+      "offline": "offline"
+    },
+    "tab": {
+      "map": "Map",
+      "bag": "Inventory",
+      "char": "Character",
+      "atlas": "Atlas",
+      "guide": "Guide"
+    },
+    "map": {
+      "lastSave": "Position from the last save ({{ago}}). Not live.",
+      "offMap": "You're in {{zone}}, outside this map (saved {{ago}}).",
+      "marker": "Your marker",
+      "markerShared": "Your party sees it",
+      "markerMine": "Only you see it",
+      "away": "{{m}} m away",
+      "safe": "Safe zone",
+      "safeHint": "No fighting here.",
+      "nothing": "Nothing to gather or hunt here.",
+      "npcQuests_one": "{{count}} quest",
+      "npcQuests_other": "{{count}} quests",
+      "npcShop_one": "sells {{count}} thing",
+      "npcShop_other": "sells {{count}} things",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "centerMe": "Center on my character",
+      "centerMarker": "Go to the marker"
+    },
+    "bag": {
+      "title": "Bag",
+      "equipped": "Equipped",
+      "slots": "{{used}} / {{size}} slots",
+      "empty": "Empty slot",
+      "category": "Category",
+      "search": "Search the bag",
+      "sort": "Sort",
+      "reverse": "Reverse order",
+      "viewOnly": "Sorts this view only: the bag in the game stays as it is.",
+      "none": "Nothing matches that filter.",
+      "inBag": "In the bag",
+      "isEquipped": "Equipped"
+    },
+    "cat": {
+      "all": "All",
+      "equipment": "Equipment",
+      "consumable": "Consumables",
+      "material": "Materials",
+      "quest": "Quest",
+      "other": "Other"
+    },
+    "sort": {
+      "slots": "As in the game",
+      "newest": "Newest",
+      "name": "Name",
+      "rarity": "Rarity",
+      "weight": "Weight",
+      "value": "Value",
+      "type": "Type"
+    },
+    "slot": {
+      "head": "Head",
+      "chest": "Chest",
+      "gloves": "Hands",
+      "legs": "Legs",
+      "main": "Weapon",
+      "off": "Off hand"
+    },
+    "type": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "accessory": "Accessory",
+      "consumable": "Consumable",
+      "material": "Material",
+      "quest": "Quest item",
+      "other": "Other"
+    },
+    "rarity": {
+      "r0": "Common",
+      "r1": "Uncommon",
+      "r2": "Rare",
+      "r3": "Epic",
+      "r4": "Legendary"
+    },
+    "rank": {
+      "minor": "Minor",
+      "normal": "Normal",
+      "elite": "Elite",
+      "boss": "Boss",
+      "unique": "Unique"
+    },
+    "stat": {
+      "armor": "Armor",
+      "attack_speed": "Attack speed",
+      "damage": "Damage",
+      "dexterity": "Dexterity",
+      "health": "Health",
+      "strength": "Strength",
+      "vitality": "Vitality",
+      "intelligence": "Intelligence",
+      "faith": "Faith",
+      "mana": "Mana"
+    },
+    "item": {
+      "level": "Level required: {{level}}",
+      "needLevel": "Requires level {{level}} (you're {{mine}})",
+      "value": "Worth {{gold}} gold",
+      "sources": "Where to get it",
+      "unknown": "This item is no longer in the game."
+    },
+    "src": {
+      "drop": "Dropped by {{name}}",
+      "dropQuest": "Dropped by {{name}} during \"{{quest}}\"",
+      "equipment": "Equipment loot from {{name}}",
+      "elite": "(elite)",
+      "shop": "{{name}}'s shop · {{price}} gold",
+      "craft": "Crafted at {{name}}",
+      "quest": "Reward from \"{{name}}\"",
+      "questChoice": "Reward to choose from \"{{name}}\"",
+      "gather": "Gathered in {{name}}",
+      "salvage": "From salvaging {{name}} equipment",
+      "start": "Starting weapon"
+    },
+    "char": {
+      "level": "Level {{level}}",
+      "hp": "Health",
+      "mana": "Mana",
+      "xp": "XP",
+      "maxLevel": "Max level",
+      "savedAgo": "As of the last save ({{ago}}). Mana refills when you enter the game.",
+      "attributes": "Attributes",
+      "freePoints_one": "{{count}} attribute point to spend (in a safe zone)",
+      "freePoints_other": "{{count}} attribute points to spend (in a safe zone)",
+      "skillPoints_one": "{{count}} unused skill point",
+      "skillPoints_other": "{{count}} unused skill points",
+      "crafting": "Crafting orders",
+      "noJobs": "Nothing is being crafted.",
+      "ready": "Ready to collect",
+      "queued": "Queued · {{time}}",
+      "friends": "Friends online: {{online}} of {{total}}",
+      "noFriendsOnline": "None of them has the game open.",
+      "allFriends": "See all friends",
+      "achievements_one": "{{count}} achievement",
+      "achievements_other": "{{count}} achievements",
+      "played": "{{hours}} h played"
+    },
+    "atlas": {
+      "progress": "{{found}} of {{total}} creatures discovered",
+      "unknown": "Undiscovered",
+      "kills": "{{kills}} of {{need}} to complete the entry",
+      "complete": "Entry complete · {{kills}} hunted",
+      "level": "Level",
+      "gold": "Gold",
+      "powers": "Powers",
+      "zones": "Where it lives",
+      "drops": "Loot",
+      "elite": "Elite: level {{level}}, {{hp}} health · {{kills}} of {{need}} hunted",
+      "materials": "Materials: {{found}} of {{total}}"
+    },
+    "guide": {
+      "where": "Where do I get...?",
+      "wherePlaceholder": "An item's name",
+      "nothing": "No items with that name.",
+      "active": "Your quests",
+      "noActive": "You have no active quests.",
+      "ready": "Done: turn it in to {{name}}",
+      "reward": "{{xp}} XP · {{gold}} gold",
+      "choice_one": "{{count}} item to choose",
+      "choice_other": "one item to choose out of {{count}}",
+      "showNpc": "Show {{name}} on the map",
+      "others": "Other quests",
+      "from": "{{name}} · level {{level}}",
+      "done_one": "{{count}} quest finished.",
+      "done_other": "{{count}} quests finished.",
+      "recipes": "Recipes",
+      "seconds": "{{s}} s",
+      "controls": "Controls",
+      "wiki": "More on the wiki"
+    }
   }
 }

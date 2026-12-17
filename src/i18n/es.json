@@ -654,5 +654,210 @@
     "statusUpdateFailed": "Error al actualizar el estado.",
     "ticketBy": "por",
     "allPriorities": "Todas las Prioridades"
+  },
+  "companion": {
+    "pageTitle": "Companion | Vetus Rex",
+    "title": "Companion",
+    "loading": "Cargando...",
+    "retry": "Reintentar",
+    "refresh": "Actualizar",
+    "close": "Cerrar",
+    "backToSite": "Volver a la web",
+    "pickCharacter": "Elegir personaje",
+    "savedAgo": "Guardado {{ago}}",
+    "gold": "{{gold}} de oro",
+    "kg": "{{kg}} kg",
+    "signIn": {
+      "title": "Tu personaje en el celular",
+      "text": "Inicia sesión con tu cuenta del juego para ver el mapa, el inventario, tus estadísticas, el Atlas y tus misiones.",
+      "login": "Iniciar sesión",
+      "register": "Crear cuenta"
+    },
+    "noCharacters": {
+      "title": "Todavía no tienes personajes",
+      "text": "Crea uno en el juego y aparecerá aquí."
+    },
+    "error": {
+      "title": "No se pudo cargar",
+      "characters": "No se pudieron leer tus personajes. Revisa la conexión.",
+      "data": "No se pudieron cargar los datos del juego.",
+      "offline": "sin conexión"
+    },
+    "tab": {
+      "map": "Mapa",
+      "bag": "Inventario",
+      "char": "Personaje",
+      "atlas": "Atlas",
+      "guide": "Guía"
+    },
+    "map": {
+      "lastSave": "Posición del último guardado ({{ago}}). No es en vivo.",
+      "offMap": "Estás en {{zone}}, fuera de este mapa (guardado {{ago}}).",
+      "marker": "Tu marcador",
+      "markerShared": "Lo ve tu grupo",
+      "markerMine": "Solo lo ves tú",
+      "away": "a {{m}} m",
+      "safe": "Zona segura",
+      "safeHint": "Aquí no se pelea.",
+      "nothing": "Nada que juntar ni cazar aquí.",
+      "npcQuests_one": "{{count}} misión",
+      "npcQuests_other": "{{count}} misiones",
+      "npcShop_one": "vende {{count}} cosa",
+      "npcShop_other": "vende {{count}} cosas",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "centerMe": "Centrar en mi personaje",
+      "centerMarker": "Ir al marcador"
+    },
+    "bag": {
+      "title": "Bolsa",
+      "equipped": "Equipado",
+      "slots": "{{used}} / {{size}} casilleros",
+      "empty": "Casillero vacío",
+      "category": "Categoría",
+      "search": "Buscar en la bolsa",
+      "sort": "Ordenar",
+      "reverse": "Invertir el orden",
+      "viewOnly": "Ordena solo esta vista: en el juego la bolsa queda como está.",
+      "none": "Nada con ese filtro.",
+      "inBag": "En la bolsa",
+      "isEquipped": "Equipado"
+    },
+    "cat": {
+      "all": "Todo",
+      "equipment": "Equipo",
+      "consumable": "Consumibles",
+      "material": "Materiales",
+      "quest": "Misión",
+      "other": "Otros"
+    },
+    "sort": {
+      "slots": "Como en el juego",
+      "newest": "Más nuevo",
+      "name": "Nombre",
+      "rarity": "Rareza",
+      "weight": "Peso",
+      "value": "Valor",
+      "type": "Tipo"
+    },
+    "slot": {
+      "head": "Cabeza",
+      "chest": "Torso",
+      "gloves": "Manos",
+      "legs": "Piernas",
+      "main": "Arma",
+      "off": "Secundaria"
+    },
+    "type": {
+      "weapon": "Arma",
+      "armor": "Armadura",
+      "accessory": "Accesorio",
+      "consumable": "Consumible",
+      "material": "Material",
+      "quest": "Objeto de misión",
+      "other": "Otro"
+    },
+    "rarity": {
+      "r0": "Común",
+      "r1": "Poco común",
+      "r2": "Raro",
+      "r3": "Épico",
+      "r4": "Legendario"
+    },
+    "rank": {
+      "minor": "Menor",
+      "normal": "Normal",
+      "elite": "Élite",
+      "boss": "Jefe",
+      "unique": "Único"
+    },
+    "stat": {
+      "armor": "Armadura",
+      "attack_speed": "Velocidad de ataque",
+      "damage": "Daño",
+      "dexterity": "Destreza",
+      "health": "Vida",
+      "strength": "Fuerza",
+      "vitality": "Vitalidad",
+      "intelligence": "Inteligencia",
+      "faith": "Fe",
+      "mana": "Maná"
+    },
+    "item": {
+      "level": "Nivel requerido: {{level}}",
+      "needLevel": "Requiere nivel {{level}} (tienes {{mine}})",
+      "value": "Vale {{gold}} de oro",
+      "sources": "Dónde se consigue",
+      "unknown": "Este objeto ya no está en el juego."
+    },
+    "src": {
+      "drop": "Cae de {{name}}",
+      "dropQuest": "Cae de {{name}} durante «{{quest}}»",
+      "equipment": "Botín de equipo de {{name}}",
+      "elite": "(élite)",
+      "shop": "Tienda de {{name}} · {{price}} de oro",
+      "craft": "Se fabrica en {{name}}",
+      "quest": "Recompensa de «{{name}}»",
+      "questChoice": "Recompensa a elegir de «{{name}}»",
+      "gather": "Se junta en {{name}}",
+      "salvage": "Al desguazar equipo de {{name}}",
+      "start": "Arma inicial"
+    },
+    "char": {
+      "level": "Nivel {{level}}",
+      "hp": "Vida",
+      "mana": "Maná",
+      "xp": "XP",
+      "maxLevel": "Nivel máximo",
+      "savedAgo": "Como quedó en el último guardado ({{ago}}). El maná se llena al entrar al juego.",
+      "attributes": "Atributos",
+      "freePoints_one": "{{count}} punto de atributo para repartir (en una zona segura)",
+      "freePoints_other": "{{count}} puntos de atributo para repartir (en una zona segura)",
+      "skillPoints_one": "{{count}} punto de habilidad sin usar",
+      "skillPoints_other": "{{count}} puntos de habilidad sin usar",
+      "crafting": "Encargos",
+      "noJobs": "No hay nada fabricándose.",
+      "ready": "Listo para retirar",
+      "queued": "En cola · {{time}}",
+      "friends": "Amigos en línea: {{online}} de {{total}}",
+      "noFriendsOnline": "Ninguno tiene el juego abierto.",
+      "allFriends": "Ver todos los amigos",
+      "achievements_one": "{{count}} logro",
+      "achievements_other": "{{count}} logros",
+      "played": "{{hours}} h jugadas"
+    },
+    "atlas": {
+      "progress": "{{found}} de {{total}} criaturas descubiertas",
+      "unknown": "Sin descubrir",
+      "kills": "{{kills}} de {{need}} para completar la ficha",
+      "complete": "Ficha completa · {{kills}} cazadas",
+      "level": "Nivel",
+      "gold": "Oro",
+      "powers": "Poderes",
+      "zones": "Dónde vive",
+      "drops": "Botín",
+      "elite": "Élite: nivel {{level}}, {{hp}} de vida · {{kills}} de {{need}} cazadas",
+      "materials": "Materiales: {{found}} de {{total}}"
+    },
+    "guide": {
+      "where": "¿Dónde consigo...?",
+      "wherePlaceholder": "Nombre de un objeto",
+      "nothing": "No hay objetos con ese nombre.",
+      "active": "Tus misiones",
+      "noActive": "No tienes misiones activas.",
+      "ready": "Lista: entrégala a {{name}}",
+      "reward": "{{xp}} XP · {{gold}} de oro",
+      "choice_one": "{{count}} objeto a elegir",
+      "choice_other": "un objeto a elegir entre {{count}}",
+      "showNpc": "Ver a {{name}} en el mapa",
+      "others": "Otras misiones",
+      "from": "{{name}} · nivel {{level}}",
+      "done_one": "{{count}} misión terminada.",
+      "done_other": "{{count}} misiones terminadas.",
+      "recipes": "Recetas",
+      "seconds": "{{s}} s",
+      "controls": "Controles",
+      "wiki": "Más en la wiki"
+    }
   }
 }
