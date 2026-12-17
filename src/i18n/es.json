@@ -121,7 +121,6 @@
   },
   "friends": {
     "loading": "Cargando amigos...",
-    "sameAsGame": "Es la misma lista que en el juego: lo que hagas aquí también aparece en la ventana de Amigos (J) y en la selección de personaje.",
     "addTitle": "Agregar amigo",
     "usernamePlaceholder": "Nombre de usuario de tu amigo",
     "send": "Enviar solicitud",

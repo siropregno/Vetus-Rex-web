@@ -121,7 +121,6 @@
   },
   "friends": {
     "loading": "Freunde werden geladen...",
-    "sameAsGame": "Das ist dieselbe Liste wie im Spiel: Was du hier tust, erscheint auch im Freunde-Fenster (J) und bei der Charakterauswahl.",
     "addTitle": "Freund hinzufügen",
     "usernamePlaceholder": "Benutzername deines Freundes",
     "send": "Anfrage senden",

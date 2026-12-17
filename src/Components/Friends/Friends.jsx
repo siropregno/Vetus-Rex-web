@@ -140,8 +140,6 @@ const Friends = () => {
 
   return (
     <div className="friends-container">
-      <p className="friends-intro">{t('friends.sameAsGame')}</p>
-
       {notice && (
         <div className={`message ${notice.tone} friends-notice`} role="status">
           {t(notice.key, notice.params)}
