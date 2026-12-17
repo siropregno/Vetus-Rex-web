@@ -6,6 +6,7 @@ import {
   rpcText,
   parseFriendsState,
   friendStatus,
+  friendZone,
   isPlaying,
   resultMessage,
   createFriendsApi,
@@ -45,6 +46,24 @@ describe('parseFriendsState', () => {
     invites: [{ username: 'ana', created_at: '2026-12-16T10:00:00Z' }],
   }
 
+  it('reads the zone and who I blocked (0007), and knows it can block', () => {
+    const parsed = parseFriendsState({
+      ...state,
+      friends: [...state.friends, { username: 'Rulo', kind: 'friend', online: true, activity: 'host', zone: ' City ' }],
+      blocked: [{ username: 'zorro' }, { username: 'Bruno' }, { nope: 1 }, null],
+    })
+    expect(parsed.canBlock).toBe(true)
+    expect(parsed.blocked).toEqual(['Bruno', 'zorro'])
+    expect(parsed.friends.find((f) => f.username === 'Rulo').zone).toBe('City')
+    expect(parsed.friends.find((f) => f.username === 'ana').zone).toBe('')
+  })
+
+  it('without 0007 there is nothing blocked and no block button (like the game)', () => {
+    const parsed = parseFriendsState(state)
+    expect(parsed.canBlock).toBe(false)
+    expect(parsed.blocked).toEqual([])
+  })
+
   it('orders like the game: incoming, online friends, offline friends, outgoing', () => {
     const { friends } = parseFriendsState(state)
     expect(friends.map((f) => f.username)).toEqual(['Carla', 'ana', 'Dario', 'zeta', 'Beto'])
@@ -58,7 +77,7 @@ describe('parseFriendsState', () => {
 
   it('does not keep the join address or port', () => {
     const ana = parseFriendsState(state).friends.find((f) => f.username === 'ana')
-    expect(ana).toEqual({ username: 'ana', kind: 'friend', online: true, activity: 'solo', characterName: 'Elanor', level: 7 })
+    expect(ana).toEqual({ username: 'ana', kind: 'friend', online: true, activity: 'solo', characterName: 'Elanor', level: 7, zone: '' })
   })
 
   it('accepts the state as a JSON string', () => {
@@ -72,13 +91,13 @@ describe('parseFriendsState', () => {
       invites: [{ username: '' }, { created_at: 'x' }],
     })
     expect(parsed.me).toBe('')
-    expect(parsed.friends).toEqual([{ username: 'ok', kind: 'friend', online: false, activity: '', characterName: '', level: 0 }])
+    expect(parsed.friends).toEqual([{ username: 'ok', kind: 'friend', online: false, activity: '', characterName: '', level: 0, zone: '' }])
     expect(parsed.invites).toEqual([])
   })
 
   it('returns an empty state for garbage', () => {
     for (const bad of [null, undefined, 'not json', [], 42]) {
-      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [] })
+      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [], blocked: [], canBlock: false })
     }
   })
 })
@@ -113,6 +132,16 @@ describe('friendStatus', () => {
   })
 })
 
+describe('friendZone', () => {
+  it('only for friends in the world, never in the menu or offline', () => {
+    expect(friendZone({ kind: 'friend', online: true, activity: 'solo', zone: 'City' })).toBe('City')
+    expect(friendZone({ kind: 'friend', online: true, activity: 'menu', zone: 'City' })).toBe('')
+    expect(friendZone({ kind: 'friend', online: false, activity: '', zone: 'City' })).toBe('')
+    expect(friendZone({ kind: 'incoming', online: false, zone: 'City' })).toBe('')
+    expect(friendZone({ kind: 'friend', online: true, activity: 'client', zone: '' })).toBe('')
+  })
+})
+
 describe('resultMessage', () => {
   it('maps every friend_request answer of 0005_friends.sql', () => {
     for (const code of ['sent', 'accepted', 'pending', 'already', 'not_found', 'self', 'too_many', 'blocked']) {
@@ -128,6 +157,14 @@ describe('resultMessage', () => {
     expect(resultMessage('friend_respond', 'no_request', 'ana', true).key).toBe('friends.result.respond.no_request')
     expect(resultMessage('friend_remove', 'removed', 'ana').key).toBe('friends.result.remove.removed')
     expect(resultMessage('friend_remove', 'not_friends', 'ana').key).toBe('friends.result.remove.not_friends')
+  })
+
+  it('maps block and unblock answers of 0007', () => {
+    expect(resultMessage('friend_block', 'blocked', 'ana')).toEqual({ key: 'friends.result.block.blocked', params: { name: 'ana' }, tone: 'success' })
+    expect(resultMessage('friend_block', 'not_found', 'x').tone).toBe('error')
+    expect(resultMessage('friend_block', 'self', 'x').key).toBe('friends.result.block.self')
+    expect(resultMessage('friend_unblock', 'unblocked', 'ana').key).toBe('friends.result.unblock.unblocked')
+    expect(resultMessage('friend_unblock', 'not_blocked', 'ana').tone).toBe('info')
   })
 
   it('says nothing when declining a request that is already gone (like the game)', () => {
@@ -226,6 +263,17 @@ describe('createFriendsApi', () => {
     ])
   })
 
+  it('block and unblock use friend_block and friend_unblock with p_username', async () => {
+    const client = fakeClient({ friend_block: ok('blocked'), friend_unblock: ok('"unblocked"') })
+    const api = createFriendsApi(client)
+    expect((await api.block('ana')).message.key).toBe('friends.result.block.blocked')
+    expect((await api.unblock('ana')).message.key).toBe('friends.result.unblock.unblocked')
+    expect(client.calls).toEqual([
+      ['friend_block', { p_username: 'ana' }],
+      ['friend_unblock', { p_username: 'ana' }],
+    ])
+  })
+
   it('an action that fails says why', async () => {
     const missing = fakeClient({ friend_remove: { data: null, error: { code: '42883' }, status: 404 } })
     expect((await createFriendsApi(missing).remove('ana')).message.key).toBe('friends.result.unavailable')
@@ -265,6 +313,8 @@ describe('translations', () => {
       friend_request: ['sent', 'accepted', 'pending', 'already', 'not_found', 'self', 'too_many', 'blocked', 'denied', '?'],
       friend_respond: ['accepted', 'declined', 'no_request', 'denied'],
       friend_remove: ['removed', 'not_friends', 'denied'],
+      friend_block: ['blocked', 'not_found', 'self', 'denied'],
+      friend_unblock: ['unblocked', 'not_blocked', 'denied'],
     }
     for (const [fn, list] of Object.entries(codes)) {
       for (const code of list) keys.add(resultMessage(fn, code, 'ana').key)

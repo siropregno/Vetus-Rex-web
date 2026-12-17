@@ -1,17 +1,27 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faUserMinus, faRotateRight } from '@fortawesome/free-solid-svg-icons'
+import { faUserMinus, faRotateRight, faBan } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { friendsApi } from '../../lib/database'
-import { MAX_USERNAME, POLL_MS, friendStatus, isPlaying } from '../../lib/friends'
+import { MAX_USERNAME, POLL_MS, friendStatus, friendZone, isPlaying } from '../../lib/friends'
 import Modal from '../Modal/Modal'
 import logger from '../../utils/logger'
 import './Friends.css'
 
+// Los nombres de las zonas del juego por idioma (public/companion-data/zonas.json, lo arma
+// scripts/companion_data.py): el juego manda la zona de cada amigo en inglés ("City").
+let zoneNamesCache = null
+const loadZoneNames = () => {
+  zoneNamesCache ??= fetch('/companion-data/zonas.json')
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+  return zoneNamesCache
+}
+
 // La misma lista de amigos que el juego (ventana J y selección de personaje): ver lib/friends.js.
 const Friends = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { user } = useAuthContext()
   const [state, setState] = useState(null)
   // loading | ready | error (sin lista todavía) | unavailable (la base no tiene las funciones)
@@ -21,6 +31,10 @@ const Friends = () => {
   const [notice, setNotice] = useState(null)
   const [busy, setBusy] = useState('')
   const [confirmRemove, setConfirmRemove] = useState(null)
+  const [confirmBlock, setConfirmBlock] = useState(null)
+  const [zoneNames, setZoneNames] = useState({})
+  // El juego solo tiene español e inglés: el alemán ve las zonas en inglés.
+  const zoneLang = (i18n.resolvedLanguage || i18n.language || 'en').startsWith('es') ? 'es' : 'en'
   const inFlight = useRef(false)
   const again = useRef(false)
 
@@ -88,6 +102,18 @@ const Friends = () => {
     await run(`remove:${username}`, () => friendsApi.remove(username))
   }
 
+  const handleBlock = async () => {
+    const username = confirmBlock
+    setConfirmBlock(null)
+    await run(`block:${username}`, () => friendsApi.block(username))
+  }
+
+  useEffect(() => {
+    let alive = true
+    loadZoneNames().then((all) => { if (alive) setZoneNames(all?.[zoneLang] ?? {}) })
+    return () => { alive = false }
+  }, [zoneLang])
+
   const handleDismiss = async (username) => {
     setState((s) => (s ? { ...s, invites: s.invites.filter((i) => i.username !== username) } : s))
     const res = await friendsApi.dismissInvite(username)
@@ -127,10 +153,15 @@ const Friends = () => {
   const accepted = friends.filter((f) => f.kind === 'friend')
   const onlineCount = accepted.filter((f) => f.online).length
   const invites = state?.invites ?? []
+  const blocked = state?.blocked ?? []
+  const canBlock = state?.canBlock === true
 
+  // "Jugando solo (Elanor, nivel 7) · Ciudad", como el juego.
   const statusText = (f) => {
     const s = friendStatus(f)
-    return t(s.key, s.params)
+    const zone = friendZone(f)
+    const text = t(s.key, s.params)
+    return zone ? `${text} · ${zoneNames[zone] ?? zone}` : text
   }
 
   const dotClass = (f) => {
@@ -217,6 +248,17 @@ const Friends = () => {
                   >
                     {t('friends.decline')}
                   </button>
+                  {canBlock && (
+                    <button
+                      className="friends-icon-btn"
+                      disabled={busy !== ''}
+                      onClick={() => setConfirmBlock(f.username)}
+                      title={t('friends.block')}
+                      aria-label={`${t('friends.block')}: ${f.username}`}
+                    >
+                      <FontAwesomeIcon icon={faBan} />
+                    </button>
+                  )}
                 </div>
               </li>
             ))}
@@ -243,6 +285,17 @@ const Friends = () => {
                   <span className="friends-status">{statusText(f)}</span>
                 </div>
                 <div className="friends-actions">
+                  {canBlock && (
+                    <button
+                      className="friends-icon-btn"
+                      disabled={busy !== ''}
+                      onClick={() => setConfirmBlock(f.username)}
+                      title={t('friends.block')}
+                      aria-label={`${t('friends.block')}: ${f.username}`}
+                    >
+                      <FontAwesomeIcon icon={faBan} />
+                    </button>
+                  )}
                   <button
                     className="friends-icon-btn"
                     disabled={busy !== ''}
@@ -284,6 +337,31 @@ const Friends = () => {
         </section>
       )}
 
+      {canBlock && blocked.length > 0 && (
+        <section className="friends-section">
+          <h3>{t('friends.blockedTitle', { count: blocked.length })}</h3>
+          <ul className="friends-list">
+            {blocked.map((username) => (
+              <li key={username} className="friends-row offline">
+                <div className="friends-who">
+                  <span className="friends-name" translate="no">{username}</span>
+                  <span className="friends-status">{t('friends.blockedStatus')}</span>
+                </div>
+                <div className="friends-actions">
+                  <button
+                    className="button-b friends-btn"
+                    disabled={busy !== ''}
+                    onClick={() => run(`unblock:${username}`, () => friendsApi.unblock(username))}
+                  >
+                    {t('friends.unblock')}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <p className="friends-footnote">
         {refreshFailed ? t('friends.refreshFailed') : t('friends.autoRefresh')}
         <button className="friends-refresh" onClick={refresh}>
@@ -300,6 +378,17 @@ const Friends = () => {
         type="confirm"
         variant="danger"
         confirmText={t('friends.removeConfirm')}
+      />
+
+      <Modal
+        isOpen={confirmBlock !== null}
+        onClose={() => setConfirmBlock(null)}
+        onConfirm={handleBlock}
+        title={t('friends.blockTitle')}
+        message={t('friends.blockMessage', { name: confirmBlock ?? '' })}
+        type="confirm"
+        variant="danger"
+        confirmText={t('friends.blockConfirm')}
       />
     </div>
   )
