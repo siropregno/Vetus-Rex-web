@@ -133,9 +133,7 @@ const Navbar = () => {
               <a href={langPath('/gallery')} className={`nav-link${currentPath.startsWith('/gallery') ? ' active' : ''}`}>{t('nav.gallery')}</a>
               <a href={langPath('/forum')} className={`nav-link${currentPath.startsWith('/forum') ? ' active' : ''}`}>{t('nav.forum')}</a>
               <a href={wikiUrl(currentLang)} className="nav-link" target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
-              {import.meta.env.VITE_DOWNLOAD_URL && (
-                <a href={import.meta.env.VITE_DOWNLOAD_URL} className="nav-link" target="_blank" rel="noopener noreferrer">{t('nav.download')}</a>
-              )}
+              <a href={langPath('/downloads')} className={`nav-link${currentPath.startsWith('/downloads') ? ' active' : ''}`}>{t('nav.downloads')}</a>
             </div>
             
 

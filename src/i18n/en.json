@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "news": "News",
-    "download": "Download",
+    "downloads": "Downloads",
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "signingOut": "Signing out...",
@@ -376,6 +376,15 @@
   "rankingTags": {
     "gold": "Gold",
     "experience": "Experience"
+  },
+  "downloads": {
+    "pageTitle": "Vetus Rex | Downloads",
+    "title": "Downloads",
+    "subtitle": "Install Vetus Rex and enter the lands of the Old King.",
+    "button": "Download",
+    "buttonFor": "Download for {{os}}",
+    "windows": "Installer (.exe)",
+    "linux": "Package for Debian and Ubuntu (.deb)"
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Gallery",

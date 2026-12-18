@@ -2,7 +2,7 @@
   "nav": {
     "home": "Inicio",
     "news": "Noticias",
-    "download": "Descargar",
+    "downloads": "Descargas",
     "signIn": "Iniciar Sesión",
     "signOut": "Cerrar Sesión",
     "signingOut": "Cerrando sesión...",
@@ -376,6 +376,15 @@
   "rankingTags": {
     "gold": "Oro",
     "experience": "Experiencia"
+  },
+  "downloads": {
+    "pageTitle": "Vetus Rex | Descargas",
+    "title": "Descargas",
+    "subtitle": "Instala Vetus Rex y entra en las tierras del Viejo Rey.",
+    "button": "Descargar",
+    "buttonFor": "Descargar para {{os}}",
+    "windows": "Instalador (.exe)",
+    "linux": "Paquete para Debian y Ubuntu (.deb)"
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Galería",

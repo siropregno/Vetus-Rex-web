@@ -12,6 +12,7 @@ import Register from './pages/Register/Register'
 import News from './pages/News/News'
 import Ranking from './pages/Ranking/Ranking'
 import Gallery from './pages/Gallery/Gallery'
+import Downloads from './pages/Downloads/Downloads'
 import NewsDetail from './pages/News/NewsDetail'
 import NewsCreate from './pages/News/NewsCreate'
 import PatchNotes from './pages/PatchNotes/PatchNotes'
@@ -103,6 +104,7 @@ function AppContent() {
                 <Route path="news" element={<News />} />
                 <Route path="ranking" element={<Ranking />} />
                 <Route path="gallery" element={<Gallery />} />
+                <Route path="downloads" element={<Downloads />} />
                 <Route path="news/create" element={<NewsCreate />} />
                 <Route path="news/edit/:id" element={<NewsCreate />} />
                 <Route path="news/:id" element={<NewsDetail />} />
