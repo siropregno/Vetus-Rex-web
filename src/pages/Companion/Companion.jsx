@@ -6,7 +6,9 @@ import { faMap, faSuitcase, faUser, faUserGroup, faSpider, faBookOpen, faRotateR
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { getCompanionCharacters } from '../../lib/database'
 import { useFriendsNews } from '../../hooks/useFriendsNews'
+import { useCompanionLive } from '../../hooks/useCompanionLive'
 import { readCharacter } from '../../lib/companion'
+import { liveFor, withLive } from '../../lib/companionLive'
 import { langPath, withNext, SUPPORTED_LANGS } from '../../utils/helpers'
 import logger from '../../utils/logger'
 import { ItemSheet } from './parts'
@@ -18,9 +20,10 @@ import CompanionGuide from './CompanionGuide'
 import Friends from '../../Components/Friends/Friends'
 import './Companion.css'
 
-// El companion para el celular (como el de FFXIV): el personaje como lo guardó el juego. Esta
-// primera etapa solo lee de Supabase; lo en vivo (mapa, marcador) y las acciones pasan por el
-// juego más adelante. Ver la propuesta en el repo del juego / lib/companion.js.
+// El companion para el celular (como el de FFXIV): el personaje como lo guardó el juego y, con el
+// juego abierto, en vivo (mapa, vida, maná, marcador) por el canal de Realtime de la cuenta
+// (hooks/useCompanionLive.js, lib/companionLive.js). Las acciones del inventario, más adelante.
+// Ver la propuesta en el repo del juego / lib/companion.js.
 
 const TABS = [
   { id: 'map', icon: faMap },
@@ -183,7 +186,32 @@ const Companion = () => {
     return rows.find((r) => r.id === pick) ?? [...rows].sort((a, b) => String(b.last_played).localeCompare(String(a.last_played)))[0]
   }, [rows, pick])
 
-  const character = useMemo(() => (row && game ? readCharacter(row, game) : null), [row, game])
+  const saved = useMemo(() => (row && game ? readCharacter(row, game) : null), [row, game])
+  // En vivo: el juego abierto con este personaje (y un estado reciente).
+  const live = useCompanionLive({ userId: user?.id, enabled: Boolean(user && saved), onMap: tab === 'map' })
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (live.status !== 'on') return undefined
+    const id = setInterval(() => setNow(Date.now()), 2000)
+    return () => clearInterval(id)
+  }, [live.status])
+  const isLive = Boolean(saved && liveFor(live.state, saved.id, Math.max(now, live.state?.at ?? 0)))
+  const character = useMemo(() => (isLive ? withLive(saved, live.state) : saved), [isLive, saved, live.state])
+  // El juego se fue del canal: guarda al salir, así que lo guardado es lo más nuevo.
+  const wasPlaying = useRef(false)
+  useEffect(() => {
+    if (live.game) {
+      wasPlaying.current = true
+      return undefined
+    }
+    if (!wasPlaying.current) return undefined
+    wasPlaying.current = false
+    const id = setTimeout(refresh, 3000)
+    return () => clearTimeout(id)
+  }, [live.game, refresh])
+  // Jugando con otro personaje de la cuenta: se ofrece cambiar.
+  const playingOther = !isLive && live.game && saved && live.game.char !== saved.id && rows?.some((r) => r.id === live.game.char)
+    ? live.game : null
   // Pedidos de amistad y mensajes sin leer (el mismo número que el menú de la web).
   const news = useFriendsNews(Boolean(user && character))
   const ago = useAgo(row?.last_played, lang)
@@ -235,11 +263,14 @@ const Companion = () => {
   } else if (!character) {
     body = message(t('companion.loading'))
   } else if (tab === 'map') {
-    body = <CompanionMap key={character.id} game={game} character={character} ago={ago} focus={focus} onFocusDone={focusDone} />
+    body = (
+      <CompanionMap key={character.id} game={game} character={character} ago={ago} focus={focus} onFocusDone={focusDone}
+        live={isLive ? live.state : null} onMarker={isLive ? live.sendMarker : null} />
+    )
   } else if (tab === 'bag') {
     body = <CompanionBag game={game} character={character} onOpen={openItem} />
   } else if (tab === 'char') {
-    body = <CompanionCharacter game={game} character={character} ago={ago} />
+    body = <CompanionCharacter game={game} character={character} ago={ago} live={isLive} />
   } else if (tab === 'friends') {
     // La misma lista que el perfil y el juego (ventana J): agregar, aceptar, rechazar, borrar.
     body = <div className="cmp-view cmp-friends-tab"><Friends chatWith={chatWith} onChatChange={setChatWith} /></div>
@@ -267,7 +298,17 @@ const Companion = () => {
           ) : (
             <b>{t('companion.title')}</b>
           )}
-          {character && <small className="cmp-saved">{t('companion.savedAgo', { ago })}{loadError ? ` · ${t('companion.error.offline')}` : ''}</small>}
+          {character && isLive && (
+            <small className="cmp-saved cmp-live-line"><span className="cmp-live-dot" /> {t('companion.live.on')}</small>
+          )}
+          {character && !isLive && playingOther && (
+            <button type="button" className="cmp-saved cmp-live-switch" onClick={() => choose(playingOther.char)}>
+              <span className="cmp-live-dot" /> {t('companion.live.playingOther', { name: playingOther.name })}
+            </button>
+          )}
+          {character && !isLive && !playingOther && (
+            <small className="cmp-saved">{t('companion.savedAgo', { ago })}{loadError ? ` · ${t('companion.error.offline')}` : ''}</small>
+          )}
         </div>
         {user && (
           <button type="button" className={`cmp-icon-btn${refreshing ? ' is-busy' : ''}`} onClick={refresh} disabled={refreshing} aria-label={t('companion.refresh')}>

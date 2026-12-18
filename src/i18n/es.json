@@ -745,6 +745,20 @@
     },
     "friendNews_one": "{{count}} novedad: solicitudes y mensajes",
     "friendNews_other": "{{count}} novedades: solicitudes y mensajes",
+    "live": {
+      "on": "En vivo",
+      "onMap": "En vivo desde el juego",
+      "inside": "En vivo: estás en {{zone}}, fuera de este mapa.",
+      "dead": "En vivo: muerto, esperando para reaparecer.",
+      "playingOther": "Jugando con {{name}}: verlo en vivo",
+      "placeMarker": "Poner marcador",
+      "placeHint": "Toca el mapa donde quieres el marcador. Lo pone el juego.",
+      "cancel": "Cancelar",
+      "markerSent": "Marcador enviado al juego…",
+      "markerClearSent": "Pidiendo al juego que lo quite…",
+      "clearMarker": "Quitar marcador",
+      "allyMarker": "Marcador de {{name}}"
+    },
     "map": {
       "lastSave": "Posición del último guardado ({{ago}}). No es en vivo.",
       "offMap": "Estás en {{zone}}, fuera de este mapa (guardado {{ago}}).",

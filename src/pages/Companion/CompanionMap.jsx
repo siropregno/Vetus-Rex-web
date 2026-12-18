@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPlus, faMinus, faLocationCrosshairs, faFlag, faDungeon, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { faPlus, faMinus, faLocationCrosshairs, faFlag, faDungeon, faShieldHalved, faMapPin, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { mapFraction, distance } from '../../lib/companion'
-import { ItemIcon } from './parts'
+import { PING_COLORS, markerClear, markerSet, worldAt } from '../../lib/companionLive'
+import { Bar, ItemIcon } from './parts'
 
 const MIN_K = 1
 const MAX_K = 6
@@ -15,8 +16,14 @@ const NAME_LEFT = ['andren', 'lobbe']
 
 // El mapa del juego (el del minimapa) con la última posición guardada, el marcador, las zonas y
 // los NPC. Se mueve con el dedo (uno arrastra, dos acercan) o con la rueda del mouse.
-const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
+// Con el juego abierto (live, fase 2): tu posición y rumbo, los compañeros de la partida, sus
+// marcadores compartidos y los pings, en vivo; el mapa te sigue hasta que lo arrastras, y el
+// marcador se pone o se saca desde acá (lo hace el juego, como Shift+G).
+const CompanionMap = ({ game, character, ago, focus, onFocusDone, live = null, onMarker = null }) => {
   const { t } = useTranslation()
+  const [follow, setFollow] = useState(true)
+  const [placing, setPlacing] = useState(false)
+  const [sent, setSent] = useState(null) // 'set' | 'clear': pedido al juego, hasta que se vea
   const boxRef = useRef(null)
   const [box, setBox] = useState({ w: 0, h: 0 })
   const [view, setView] = useState(null) // {k, x, y}: escala y corrimiento en px de la caja
@@ -59,9 +66,24 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
     setView(clamp({ k, x: box.w / 2 - f.fx * base.w * k, y: box.h / 2 - f.fz * base.h * k }))
   }, [map, base, box, clamp])
 
-  const me = character.world === 'world-00' ? character.pos : null
+  const outside = live ? live.world === 'world-00' : character.world === 'world-00'
+  const me = live ? (outside ? live.pos : null) : outside ? character.pos : null
   const meOnMap = useMemo(() => me && mapFraction(map, me.x, me.z), [map, me])
-  const marker = character.marker && character.marker.world === character.world ? character.marker : null
+  const marker = live
+    ? (outside ? live.marker : null)
+    : character.marker && character.marker.world === character.world ? character.marker : null
+  const canMark = Boolean(live && outside && onMarker)
+
+  // El pedido llegó al juego: el marcador del estado cambió.
+  const markerKey = marker ? `${marker.x},${marker.z}` : ''
+  useEffect(() => { setSent(null) }, [markerKey])
+  // Si el juego no lo hizo (muy seguido, en la mazmorra), el aviso no queda para siempre.
+  useEffect(() => {
+    if (!sent) return undefined
+    const id = setTimeout(() => setSent(null), 6000)
+    return () => clearTimeout(id)
+  }, [sent])
+  useEffect(() => { if (!canMark) setPlacing(false) }, [canMark])
 
   // Primera vista: centrada en el personaje; si quedó en la mazmorra, en su entrada; si no, el
   // mapa entero. Después, al cambiar el tamaño, la misma vista dentro de los bordes.
@@ -80,6 +102,14 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
       return clamp({ k: MIN_K, x: (box.w - base.w) / 2, y: (box.h - base.h) / 2 })
     })
   }, [base, box, clamp, startAt])
+
+  // En vivo, el mapa sigue al personaje (hasta que se lo arrastra; el botón de centrar lo vuelve a
+  // prender).
+  const following = Boolean(live && follow && meOnMap)
+  useEffect(() => {
+    if (!following || !base) return
+    setView((v) => (v ? clamp({ k: v.k, x: box.w / 2 - meOnMap.fx * base.w * v.k, y: box.h / 2 - meOnMap.fz * base.h * v.k }) : v))
+  }, [following, meOnMap, base, box, clamp])
 
   // "Ver en el mapa" desde la guía.
   useEffect(() => {
@@ -145,12 +175,14 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
       if (!g.moved && Math.hypot(dx, dy) < 5) return
       if (!g.moved) {
         g.moved = true
+        setFollow(false)
         boxRef.current.setPointerCapture?.(e.pointerId)
       }
       setView(clamp({ k: g.view.k, x: g.view.x + dx, y: g.view.y + dy }))
     } else if (g.kind === 'pinch' && pts.length === 2) {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)
       const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      if (live) setFollow(false)
       const k = Math.min(MAX_K, Math.max(MIN_K, (g.view.k * dist) / g.dist))
       // El punto del mapa que estaba bajo el centro de los dedos sigue bajo el centro.
       const wx = (g.mid.x - g.view.x) / g.view.k
@@ -162,8 +194,20 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
   const onPointerUp = (e) => {
     const g = gesture.current
     pointers.current.delete(e.pointerId)
-    // Un toque sin arrastrar en el fondo cierra la ficha.
-    if (g && g.kind === 'pan' && !g.moved && !e.target.closest('button')) setSel(null)
+    const tap = g && g.kind === 'pan' && !g.moved && !e.target.closest('button')
+    if (tap && placing && view && base) {
+      // Poner el marcador donde se tocó: lo pone el juego, que lo devuelve con el estado.
+      const p = local(e)
+      const at = worldAt(map, (p.x - view.x) / view.k / base.w, (p.y - view.y) / view.k / base.h)
+      if (at && onMarker(markerSet(at.x, at.z))) {
+        setSent('set')
+        setSel({ kind: 'marker' })
+      }
+      setPlacing(false)
+    } else if (tap) {
+      // Un toque sin arrastrar en el fondo cierra la ficha.
+      setSel(null)
+    }
     startGesture()
   }
 
@@ -178,11 +222,30 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
 
   const card = (() => {
     const far = (p) => (me ? t('companion.map.away', { m: Math.round(distance(me, p)) }) : '')
-    if (sel?.kind === 'marker' && marker) {
+    if (placing) {
+      return (
+        <>
+          <h3>{t('companion.live.placeMarker')}</h3>
+          <p>{t('companion.live.placeHint')}</p>
+        </>
+      )
+    }
+    if (sel?.kind === 'marker' && (marker || sent)) {
       return (
         <>
           <h3>{t('companion.map.marker')}</h3>
-          <p>{[far(marker), t(marker.shared ? 'companion.map.markerShared' : 'companion.map.markerMine')].filter(Boolean).join(' · ')}</p>
+          {sent ? (
+            <p>{t(sent === 'set' ? 'companion.live.markerSent' : 'companion.live.markerClearSent')}</p>
+          ) : (
+            <p>{[far(marker), t(marker.shared ? 'companion.map.markerShared' : 'companion.map.markerMine')].filter(Boolean).join(' · ')}</p>
+          )}
+          {canMark && marker && !sent && (
+            <div className="cmp-actions cmp-actions--left">
+              <button type="button" className="cmp-btn cmp-btn--ghost" onClick={() => { if (onMarker(markerClear())) setSent('clear') }}>
+                <FontAwesomeIcon icon={faXmark} /> {t('companion.live.clearMarker')}
+              </button>
+            </div>
+          )}
         </>
       )
     }
@@ -214,6 +277,21 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
         </>
       )
     }
+    if (live) {
+      return (
+        <>
+          <h3>{character.name} {zoneName && <small>{zoneName}</small>}</h3>
+          <p className="cmp-live-line">
+            <span className="cmp-live-dot" />{' '}
+            {live.dead ? t('companion.live.dead') : outside ? t('companion.live.onMap') : t('companion.live.inside', { zone: zoneName || '—' })}
+          </p>
+          <div className="cmp-live-bars">
+            <Bar kind="hp" value={character.hp} max={character.maxHp} label={`${t('companion.char.hp')} ${character.hp} / ${character.maxHp}`} />
+            <Bar kind="mp" value={character.mana} max={character.maxMana} label={`${t('companion.char.mana')} ${character.mana} / ${character.maxMana}`} />
+          </div>
+        </>
+      )
+    }
     return (
       <>
         <h3>{character.name} {zoneName && <small>{zoneName}</small>}</h3>
@@ -235,7 +313,7 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
       >
         {base && view && (
           <div
-            className="cmp-map-content"
+            className={`cmp-map-content${live ? ' is-live' : ''}${following ? ' is-follow' : ''}${placing ? ' is-placing' : ''}`}
             style={{ width: base.w, height: base.h, transform: `translate(${view.x}px, ${view.y}px) scale(${k})`, '--k': k }}
           >
             <img src={`/companion-data/mapa.webp?v=${map.f}`} alt="" draggable="false" />
@@ -257,6 +335,19 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
                 <i>{n.n.slice(0, 1)}</i><span>{n.n}</span>
               </button>
             ))}
+            {live && outside && live.pings.filter((p) => pin(p.x, p.z)).map((p, i) => (
+              <span key={`ping-${i}-${p.x}-${p.z}`} className="cmp-pin cmp-pin--ping" style={{ ...pin(p.x, p.z), '--ping': PING_COLORS[p.k] }} />
+            ))}
+            {live && outside && live.marks.filter((m) => pin(m.x, m.z)).map((m, i) => (
+              <span key={`mark-${i}`} className="cmp-pin cmp-pin--marker cmp-pin--ally" style={pin(m.x, m.z)} title={t('companion.live.allyMarker', { name: m.n })}>
+                <FontAwesomeIcon icon={faFlag} />
+              </span>
+            ))}
+            {live && outside && live.party.filter((p) => pin(p.x, p.z)).map((p, i) => (
+              <span key={`ally-${i}-${p.n}`} className="cmp-pin cmp-pin--ally-dot" style={pin(p.x, p.z)}>
+                <i /><span>{p.n}</span>
+              </span>
+            ))}
             {marker && pin(marker.x, marker.z) && (
               <button type="button" className={`cmp-pin cmp-pin--marker${sel?.kind === 'marker' ? ' is-sel' : ''}`} style={pin(marker.x, marker.z)}
                 onClick={() => setSel({ kind: 'marker' })} aria-label={t('companion.map.marker')}>
@@ -264,7 +355,8 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
               </button>
             )}
             {meOnMap && (
-              <button type="button" className="cmp-pin cmp-pin--me" style={pin(me.x, me.z)} onClick={() => setSel(null)} aria-label={character.name}>
+              <button type="button" className={`cmp-pin cmp-pin--me${live?.dead ? ' is-dead' : ''}`} style={pin(me.x, me.z)} onClick={() => setSel(null)} aria-label={character.name}>
+                {live && <b className="cmp-heading" style={{ transform: `rotate(${live.yaw}deg)` }} />}
                 <i />
               </button>
             )}
@@ -274,8 +366,14 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone }) => {
           <button type="button" onClick={() => zoomAt(box.w / 2, box.h / 2, 1.5)} aria-label={t('companion.map.zoomIn')}><FontAwesomeIcon icon={faPlus} /></button>
           <button type="button" onClick={() => zoomAt(box.w / 2, box.h / 2, 1 / 1.5)} aria-label={t('companion.map.zoomOut')}><FontAwesomeIcon icon={faMinus} /></button>
           {meOnMap && (
-            <button type="button" onClick={() => { centerOn(me.x, me.z, Math.max(k, START_K)); setSel(null) }} aria-label={t('companion.map.centerMe')}>
+            <button type="button" className={following ? 'is-on' : ''} onClick={() => { centerOn(me.x, me.z, Math.max(k, START_K)); setFollow(true); setSel(null) }} aria-label={t('companion.map.centerMe')}>
               <FontAwesomeIcon icon={faLocationCrosshairs} />
+            </button>
+          )}
+          {canMark && (
+            <button type="button" className={placing ? 'is-on' : ''} onClick={() => { setPlacing((v) => !v); setSel(null) }}
+              aria-pressed={placing} aria-label={t(placing ? 'companion.live.cancel' : 'companion.live.placeMarker')}>
+              <FontAwesomeIcon icon={placing ? faXmark : faMapPin} />
             </button>
           )}
           {marker && pin(marker.x, marker.z) && (

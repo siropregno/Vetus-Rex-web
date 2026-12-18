@@ -257,11 +257,20 @@ export const readCharacter = (row, game) => {
   }
 }
 
+/**
+ * El mundo como lo guarda el personaje ("world-00"). El marcador guarda la escena
+ * (MapMarks.world_id: "res://scenes/levels/world-00.tscn"), así que se lleva a lo mismo.
+ */
+export const normWorld = (w) => {
+  const s = str(w)
+  return s.includes('world-00') || s.includes('main-world') ? 'world-00' : s
+}
+
 /** El marcador de mapa guardado (MapMarks.marker_to_save) o null. */
 export const readMarker = (raw) => {
   const m = obj(raw)
   if (typeof m.x !== 'number' || typeof m.z !== 'number') return null
-  return { x: num(m.x), z: num(m.z), shared: m.shared === true, world: str(m.world) || 'world-00' }
+  return { x: num(m.x), z: num(m.z), shared: m.shared === true, world: normWorld(m.world) || 'world-00' }
 }
 
 /** Misiones: las activas con su progreso ({id, progress, state}) y los ids terminados. */

@@ -745,6 +745,20 @@
     },
     "friendNews_one": "{{count}} Neuigkeit: Anfragen und Nachrichten",
     "friendNews_other": "{{count}} Neuigkeiten: Anfragen und Nachrichten",
+    "live": {
+      "on": "Live",
+      "onMap": "Live aus dem Spiel",
+      "inside": "Live: du bist in {{zone}}, außerhalb dieser Karte.",
+      "dead": "Live: tot, wartet auf das Wiederauferstehen.",
+      "playingOther": "Du spielst {{name}}: live ansehen",
+      "placeMarker": "Markierung setzen",
+      "placeHint": "Tippe auf die Karte, wo die Markierung hin soll. Das Spiel setzt sie.",
+      "cancel": "Abbrechen",
+      "markerSent": "Markierung an das Spiel gesendet…",
+      "markerClearSent": "Das Spiel wird gebeten, sie zu entfernen…",
+      "clearMarker": "Markierung entfernen",
+      "allyMarker": "Markierung von {{name}}"
+    },
     "map": {
       "lastSave": "Position vom letzten Speichern ({{ago}}). Nicht live.",
       "offMap": "Du bist in {{zone}}, außerhalb dieser Karte (gespeichert {{ago}}).",

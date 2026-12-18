@@ -48,7 +48,7 @@ const Crafting = ({ game, jobs }) => {
   )
 }
 
-const CompanionCharacter = ({ game, character, ago }) => {
+const CompanionCharacter = ({ game, character, ago, live = false }) => {
   const { t, i18n } = useTranslation()
   const n = (v) => Math.round(v).toLocaleString(i18n.language)
   const hours = Math.floor(character.playTime / 3600)
@@ -62,7 +62,11 @@ const CompanionCharacter = ({ game, character, ago }) => {
         <Bar kind="mp" value={character.mana} max={character.maxMana} label={`${t('companion.char.mana')} ${n(character.mana)} / ${n(character.maxMana)}`} />
         <Bar kind="xp" value={character.xp.into} max={character.xp.need || 1}
           label={character.xp.need ? `${t('companion.char.xp')} ${n(character.xp.into)} / ${n(character.xp.need)}` : t('companion.char.maxLevel')} />
-        <p className="cmp-note">{t('companion.char.savedAgo', { ago })}</p>
+        {live ? (
+          <p className="cmp-note cmp-live-line"><span className="cmp-live-dot" /> {t('companion.live.onMap')}</p>
+        ) : (
+          <p className="cmp-note">{t('companion.char.savedAgo', { ago })}</p>
+        )}
       </section>
 
       <section className="cmp-card">
