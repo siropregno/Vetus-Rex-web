@@ -19,7 +19,7 @@
     "admin": "Admin"
   },
   "footer": {
-    "rights": "© 2026 TikiTiki Studios. Alle Rechte vorbehalten.",
+    "rights": "© 2026 <studio>TikiTiki Studios</studio>. Alle Rechte vorbehalten.",
     "contact": "Kontakt",
     "followUs": "Folge uns"
   },
@@ -27,7 +27,6 @@
     "pageTitle": "Vetus Rex - Begib dich auf ein unvergessliches Abenteuer",
     "bannerTitle": "Begib dich auf ein <accent>unvergessliches</accent> Abenteuer",
     "bannerText": "Betritt eine weite, unerforschte Welt und enthülle die Geheimnisse, die in den rätselhaften Ländern des Alten Königs verborgen sind. Erhebe dich als Held, der das Schicksal der Welt, wie wir sie kennen, formen wird. Bist du bereit?",
-    "bannerCta": "Bald verfügbar - Probiere es auf itch.io →",
     "epicCombat": "Epische Kämpfe",
     "epicCombatDesc": "Meistere Tab-Target-basierte Schlachten gegen furchterregende Kreaturen",
     "vastWorld": "Weite Welt",

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "eval:downloads": "node scripts/check_downloads.mjs"
+    "eval:downloads": "node scripts/check_downloads.mjs",
+    "eval:studio": "node scripts/check_studio.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",

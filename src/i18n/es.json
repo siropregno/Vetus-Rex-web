@@ -19,7 +19,7 @@
     "admin": "Admin"
   },
   "footer": {
-    "rights": "© 2026 TikiTiki Studios. Todos los derechos reservados.",
+    "rights": "© 2026 <studio>TikiTiki Studios</studio>. Todos los derechos reservados.",
     "contact": "Contacto",
     "followUs": "Seguinos"
   },
@@ -27,7 +27,6 @@
     "pageTitle": "Vetus Rex - Embárcate en una Aventura Inolvidable",
     "bannerTitle": "Embárcate en una Aventura <accent>Inolvidable</accent>",
     "bannerText": "Adéntrate en un vasto mundo inexplorado y descubre los secretos ocultos en las enigmáticas tierras del Viejo Rey. Álzate como el héroe que decidirá el destino del mundo tal como lo conocemos. ¿Estás listo?",
-    "bannerCta": "Próximamente - Pruébalo en itch.io →",
     "epicCombat": "Combate Épico",
     "epicCombatDesc": "Domina batallas por selección de objetivo contra temibles criaturas",
     "vastWorld": "Mundo Extenso",

@@ -596,6 +596,16 @@ body.modal-open {
     font-size: 0.8rem;
 }
 
+.footer-copy a {
+    color: var(--light-grey);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+.footer-copy a:hover {
+    color: var(--accent);
+}
+
 /* ---------- Etiquetas de rol ---------- */
 
 .gm-tag {
