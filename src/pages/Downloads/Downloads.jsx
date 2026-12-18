@@ -20,10 +20,10 @@ const Downloads = () => {
       </div>
 
       <div className="content-body">
-        <div className="downloads-grid">
+        <div className="downloads-list">
           {DOWNLOADS.map(({ os, name, url }) => (
             <section key={os} className="download-card">
-              <img src={ICONS[os]} alt="" className="download-icon" width="96" height="96" />
+              <img src={ICONS[os]} alt="" className="download-icon" width="72" height="72" />
               <h2 className="download-name">{name}</h2>
               <p className="download-desc">{t(`downloads.${os}`)}</p>
               <a href={url} className="button-a download-button" aria-label={t('downloads.buttonFor', { os: name })}>

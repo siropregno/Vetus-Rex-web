@@ -1,48 +1,69 @@
-.downloads-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
+.downloads-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
   width: 100%;
   max-width: 760px;
 }
 
-/* Un panel tallado por sistema */
+/* Un panel tallado por sistema: ícono, nombre y tipo de archivo, botón */
 .download-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon name button"
+    "icon desc button";
   align-items: center;
-  text-align: center;
-  gap: var(--space-sm);
-  padding: var(--space-3xl) var(--space-xl) var(--space-2xl);
+  column-gap: var(--space-xl);
+  row-gap: var(--space-xs);
+  padding: var(--space-xl) var(--space-2xl);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
   box-shadow: var(--panel-bevel);
   clip-path: var(--chipped);
 }
 
 .download-icon {
-  width: 96px;
-  height: 96px;
-  margin-bottom: var(--space-md);
+  grid-area: icon;
+  width: 72px;
+  height: 72px;
 }
 
 .download-name {
+  grid-area: name;
+  align-self: end;
   color: var(--bone);
   letter-spacing: 0.05em;
 }
 
 .download-desc {
+  grid-area: desc;
+  align-self: start;
   color: var(--light-grey);
   font-size: 0.95rem;
-  margin-bottom: var(--space-lg);
 }
 
-/* Al pie, para que los dos botones queden a la misma altura aunque un texto ocupe más líneas */
 .download-button {
-  margin-top: auto;
+  grid-area: button;
 }
 
+/* En el celular el botón baja y ocupa todo el ancho */
 @media (max-width: 600px) {
-  .downloads-grid {
-    grid-template-columns: 1fr;
+  .download-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icon name"
+      "icon desc"
+      "button button";
+    column-gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .download-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .download-button {
+    margin-top: var(--space-lg);
   }
 }
