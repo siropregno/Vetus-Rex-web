@@ -745,6 +745,20 @@
     },
     "friendNews_one": "{{count}} new: requests and messages",
     "friendNews_other": "{{count}} new: requests and messages",
+    "live": {
+      "on": "Live",
+      "onMap": "Live from the game",
+      "inside": "Live: you are in {{zone}}, off this map.",
+      "dead": "Live: dead, waiting to respawn.",
+      "playingOther": "Playing as {{name}}: watch live",
+      "placeMarker": "Place marker",
+      "placeHint": "Tap the map where you want the marker. The game places it.",
+      "cancel": "Cancel",
+      "markerSent": "Marker sent to the game…",
+      "markerClearSent": "Asking the game to remove it…",
+      "clearMarker": "Remove marker",
+      "allyMarker": "{{name}}'s marker"
+    },
     "map": {
       "lastSave": "Position from the last save ({{ago}}). Not live.",
       "offMap": "You're in {{zone}}, outside this map (saved {{ago}}).",

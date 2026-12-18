@@ -205,7 +205,7 @@
 
 /* --- mapa --- */
 .cmp-map { display: flex; flex-direction: column; height: 100%; }
-.cmp-map-box { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; background: #0d1a1f; cursor: grab; user-select: none; }
+.cmp-map-box { position: relative; flex: 1; min-height: 0; overflow: hidden; overflow: clip; touch-action: none; background: #0d1a1f; cursor: grab; user-select: none; }
 .cmp-map-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .cmp-map-content img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
 .cmp-pin {
@@ -371,4 +371,30 @@
   /* La hoja de un objeto o criatura: una ventana en el medio, no desde abajo. */
   .cmp-shade { align-items: center; }
   .cmp-sheet { max-width: 520px; border-bottom: 1px solid var(--border-color); border-radius: 14px; padding-bottom: 20px; }
+}
+/* === En vivo (fase 2): el juego abierto manda su estado por el canal de la cuenta === */
+.cmp-live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5fd17a; box-shadow: 0 0 6px #5fd17a; vertical-align: 1px; }
+.cmp-live-line { color: #a9e4b6; }
+.cmp-live-switch { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: #a9e4b6; text-decoration: underline; text-underline-offset: 2px; }
+.cmp-live-bars { display: grid; gap: 6px; margin-top: 4px; }
+.cmp-actions--left { justify-content: flex-start; margin-top: 4px; }
+.cmp-map-tools button.is-on { border-color: var(--accent); color: var(--accent); }
+/* Entre un estado y el otro (cada 0,5 s) se desliza; siguiendo al personaje, el mapa también. */
+.cmp-map-content.is-live .cmp-pin--me,
+.cmp-map-content.is-live .cmp-pin--ally-dot { transition: left 0.5s linear, top 0.5s linear; }
+.cmp-map-content.is-follow { transition: transform 0.5s linear; }
+.cmp-map-content.is-placing { cursor: crosshair; }
+.cmp-heading { position: absolute; inset: -9px; transform-origin: 50% 50%; transition: transform 0.5s linear; pointer-events: none; }
+.cmp-heading::before { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid #fff; filter: drop-shadow(0 0 2px #000); }
+.cmp-pin--me.is-dead i { background: #777; box-shadow: 0 0 0 2px #bbb; }
+.cmp-pin--me.is-dead::before { display: none; }
+.cmp-pin--ally-dot { display: flex; align-items: center; gap: 4px; pointer-events: none; transform: translate(-6px, -50%) scale(calc(1 / var(--k))); transform-origin: 6px 50%; }
+.cmp-pin--ally-dot i { width: 12px; height: 12px; border-radius: 50%; background: #4fd8e8; box-shadow: 0 0 0 2px #06323a, 0 0 6px #4fd8e8; }
+.cmp-pin--ally-dot span { font-size: 12px; color: #bff4fa; text-shadow: 0 0 3px #000, 0 1px 2px #000; white-space: nowrap; }
+.cmp-pin--marker.cmp-pin--ally { color: #4fd8e8; pointer-events: none; display: grid; place-items: center; }
+.cmp-pin--ping { width: 16px; height: 16px; border-radius: 50%; background: var(--ping); box-shadow: 0 0 0 2px #000; pointer-events: none; transform: translate(-50%, -50%) scale(calc(1 / var(--k))); }
+.cmp-pin--ping::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--ping); animation: cmp-pulse 1.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cmp-map-content.is-live .cmp-pin--me, .cmp-map-content.is-live .cmp-pin--ally-dot, .cmp-map-content.is-follow, .cmp-heading { transition: none; }
+  .cmp-pin--ping::after { animation: none; }
 }
