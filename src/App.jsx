@@ -1,6 +1,6 @@
 import './App.css'
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { useEffect, lazy, Suspense } from 'react'
 import { AuthProvider } from './contexts/AuthContext'
 import ErrorBoundary from './Components/ErrorBoundary/ErrorBoundary'
@@ -12,6 +12,7 @@ import Register from './pages/Register/Register'
 import News from './pages/News/News'
 import Ranking from './pages/Ranking/Ranking'
 import Gallery from './pages/Gallery/Gallery'
+import Downloads from './pages/Downloads/Downloads'
 import NewsDetail from './pages/News/NewsDetail'
 import NewsCreate from './pages/News/NewsCreate'
 import PatchNotes from './pages/PatchNotes/PatchNotes'
@@ -32,6 +33,7 @@ import SupportCreate from './pages/Support/SupportCreate'
 import SupportDetail from './pages/Support/SupportDetail'
 import NotFound from './pages/NotFound/NotFound'
 import { SUPPORTED_LANGS, getLang, wikiUrl } from './utils/helpers'
+import { STUDIO_URL } from './lib/studio'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons'
@@ -103,6 +105,7 @@ function AppContent() {
                 <Route path="news" element={<News />} />
                 <Route path="ranking" element={<Ranking />} />
                 <Route path="gallery" element={<Gallery />} />
+                <Route path="downloads" element={<Downloads />} />
                 <Route path="news/create" element={<NewsCreate />} />
                 <Route path="news/edit/:id" element={<NewsCreate />} />
                 <Route path="news/:id" element={<NewsDetail />} />
@@ -155,7 +158,9 @@ function AppContent() {
               </div>
             </div>
             <div className="footer-bottom">
-              <p className="footer-copy">{t('footer.rights')}</p>
+              <p className="footer-copy">
+                <Trans i18nKey="footer.rights" components={{ studio: <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" /> }} />
+              </p>
             </div>
           </div>
         </footer>

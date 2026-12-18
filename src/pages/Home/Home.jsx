@@ -48,14 +48,6 @@ const Home = () => {
             <p className="home-banner-text">
               {t('home.bannerText')}
             </p>
-            <a
-              href={import.meta.env.VITE_DOWNLOAD_URL}
-              className="button-a home-banner-cta"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('home.bannerCta')}
-            </a>
           </div>
         </div>
       </section>

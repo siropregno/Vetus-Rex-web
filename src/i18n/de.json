@@ -2,7 +2,7 @@
   "nav": {
     "home": "Startseite",
     "news": "Neuigkeiten",
-    "download": "Herunterladen",
+    "downloads": "Downloads",
     "signIn": "Anmelden",
     "signOut": "Abmelden",
     "signingOut": "Abmeldung...",
@@ -19,7 +19,7 @@
     "admin": "Admin"
   },
   "footer": {
-    "rights": "© 2026 TikiTiki Studios. Alle Rechte vorbehalten.",
+    "rights": "© 2026 <studio>TikiTiki Studios</studio>. Alle Rechte vorbehalten.",
     "contact": "Kontakt",
     "followUs": "Folge uns"
   },
@@ -27,7 +27,6 @@
     "pageTitle": "Vetus Rex - Begib dich auf ein unvergessliches Abenteuer",
     "bannerTitle": "Begib dich auf ein <accent>unvergessliches</accent> Abenteuer",
     "bannerText": "Betritt eine weite, unerforschte Welt und enthülle die Geheimnisse, die in den rätselhaften Ländern des Alten Königs verborgen sind. Erhebe dich als Held, der das Schicksal der Welt, wie wir sie kennen, formen wird. Bist du bereit?",
-    "bannerCta": "Bald verfügbar - Probiere es auf itch.io →",
     "epicCombat": "Epische Kämpfe",
     "epicCombatDesc": "Meistere Tab-Target-basierte Schlachten gegen furchterregende Kreaturen",
     "vastWorld": "Weite Welt",
@@ -376,6 +375,15 @@
   "rankingTags": {
     "gold": "Gold",
     "experience": "Erfahrung"
+  },
+  "downloads": {
+    "pageTitle": "Vetus Rex | Downloads",
+    "title": "Downloads",
+    "subtitle": "Installiere Vetus Rex und beginne dein neues Abenteuer.",
+    "button": "Herunterladen",
+    "buttonFor": "Für {{os}} herunterladen",
+    "windows": "Installationsprogramm (.exe)",
+    "linux": "Paket für Debian und Ubuntu (.deb)"
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Galerie",

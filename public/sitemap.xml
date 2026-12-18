@@ -27,5 +27,11 @@
   <priority>0.6</priority>
 </url>
 
+<url>
+  <loc>https://vetusrex.online/en/downloads</loc>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
 
 </urlset>
