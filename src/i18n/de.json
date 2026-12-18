@@ -258,6 +258,17 @@
     "promptPlaceholder": "Gib \"DELETE\" ein",
     "unexpectedError": "Unerwarteter Fehler beim Löschen des Kontos"
   },
+  "patchNotes": {
+    "pageTitle": "Vetus Rex | Patchnotizen",
+    "title": "Patchnotizen",
+    "subtitle": "Was jede Version des Spiels hinzugefügt, geändert und entfernt hat",
+    "added": "Hinzugefügt",
+    "modified": "Geändert",
+    "removed": "Entfernt",
+    "loading": "Patchnotizen werden geladen...",
+    "empty": "Noch keine Patchnotizen.",
+    "failedToLoad": "Patchnotizen konnten nicht geladen werden. Bitte versuche es erneut."
+  },
   "news": {
     "pageTitle": "Vetus Rex | Neuigkeiten",
     "title": "Neuigkeiten",

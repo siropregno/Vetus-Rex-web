@@ -14,6 +14,7 @@ import Ranking from './pages/Ranking/Ranking'
 import Gallery from './pages/Gallery/Gallery'
 import NewsDetail from './pages/News/NewsDetail'
 import NewsCreate from './pages/News/NewsCreate'
+import PatchNotes from './pages/PatchNotes/PatchNotes'
 import Forum from './pages/Forum/Forum'
 import ForumCategory from './pages/Forum/ForumCategory'
 import ForumDetail from './pages/Forum/ForumDetail'
@@ -105,6 +106,7 @@ function AppContent() {
                 <Route path="news/create" element={<NewsCreate />} />
                 <Route path="news/edit/:id" element={<NewsCreate />} />
                 <Route path="news/:id" element={<NewsDetail />} />
+                <Route path="patch-notes" element={<PatchNotes />} />
                 <Route path="forum" element={<Forum />} />
                 <Route path="forum/rules" element={<ForumRules />} />
                 <Route path="forum/create" element={<ForumCreate />} />
@@ -143,6 +145,7 @@ function AppContent() {
                 <nav className="footer-links">
                   <a href={`/${getLang()}`}>{t('nav.home')}</a>
                   <a href={`/${getLang()}/news`}>{t('nav.news')}</a>
+                  <a href={`/${getLang()}/patch-notes`}>{t('patchNotes.title')}</a>
                   <a href={`/${getLang()}/ranking`}>{t('nav.ranking')}</a>
                   <a href={`/${getLang()}/gallery`}>{t('nav.gallery')}</a>
                   <a href={`/${getLang()}/forum`}>{t('nav.forum')}</a>
