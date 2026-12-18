@@ -258,6 +258,17 @@
     "promptPlaceholder": "Type \"DELETE\"",
     "unexpectedError": "Unexpected error while deleting account"
   },
+  "patchNotes": {
+    "pageTitle": "Vetus Rex | Patch Notes",
+    "title": "Patch Notes",
+    "subtitle": "What each version of the game added, changed and removed",
+    "added": "Added",
+    "modified": "Modified",
+    "removed": "Removed",
+    "loading": "Loading patch notes...",
+    "empty": "No patch notes yet.",
+    "failedToLoad": "Failed to load the patch notes. Please try again."
+  },
   "news": {
     "pageTitle": "Vetus Rex | News",
     "title": "News",

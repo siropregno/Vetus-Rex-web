@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { getAllNews } from '../../lib/database'
@@ -72,6 +72,7 @@ const News = () => {
         <p className="content-header-subtitle">
           {t('news.subtitle')}
         </p>
+        <Link to={langPath('/patch-notes')} className="news-patch-notes-link">{t('patchNotes.title')} →</Link>
       </div>
 
       <div className="content-body">

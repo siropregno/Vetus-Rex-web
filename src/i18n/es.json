@@ -258,6 +258,17 @@
     "promptPlaceholder": "Escribe \"DELETE\"",
     "unexpectedError": "Error inesperado al eliminar la cuenta"
   },
+  "patchNotes": {
+    "pageTitle": "Vetus Rex | Notas del parche",
+    "title": "Notas del parche",
+    "subtitle": "Lo que cada versión del juego agregó, cambió y eliminó",
+    "added": "Agregado",
+    "modified": "Modificado",
+    "removed": "Eliminado",
+    "loading": "Cargando notas del parche...",
+    "empty": "Todavía no hay notas del parche.",
+    "failedToLoad": "Error al cargar las notas del parche. Inténtalo de nuevo."
+  },
   "news": {
     "pageTitle": "Vetus Rex | Noticias",
     "title": "Noticias",

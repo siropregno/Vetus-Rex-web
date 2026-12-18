@@ -1,5 +1,16 @@
+/* Debajo del subtítulo: a las notas del parche (/patch-notes) */
+.news-patch-notes-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-base);
+}
 
-
+.news-patch-notes-link:hover {
+  color: var(--bone);
+}
 
 .news-tags-filter {
   display: flex;

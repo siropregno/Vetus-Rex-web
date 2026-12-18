@@ -1,0 +1,92 @@
+.patch-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Una build: el mismo panel tallado que las reglas del foro */
+.patch-release {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
+  box-shadow: var(--panel-bevel);
+  clip-path: var(--chipped);
+  padding: var(--space-xl);
+}
+
+.patch-release-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.patch-release-version {
+  color: var(--bronze);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.patch-release-date {
+  color: var(--light-grey);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+/* El nombre de la sección es como el texto, en negrita (Siro, 2026-12-17) */
+.patch-section-title {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: var(--space-xs);
+}
+
+.patch-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.patch-section li {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.patch-section li::marker {
+  color: var(--light-grey);
+}
+
+.patch-notes-more {
+  align-self: center;
+}
+
+.patch-notes-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-3xl);
+}
+
+.patch-notes-error p {
+  color: var(--error-text);
+}
+
+@media (max-width: 768px) {
+  .patch-release {
+    padding: var(--space-lg);
+  }
+}
