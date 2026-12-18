@@ -772,7 +772,6 @@
       "offMap": "You're in {{zone}}, outside this map (saved {{ago}}).",
       "marker": "Your marker",
       "markerShared": "Your party sees it",
-      "markerMine": "Only you see it",
       "away": "{{m}} m away",
       "safe": "Safe zone",
       "safeHint": "No fighting here.",

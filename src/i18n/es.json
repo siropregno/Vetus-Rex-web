@@ -772,7 +772,6 @@
       "offMap": "Estás en {{zone}}, fuera de este mapa (guardado {{ago}}).",
       "marker": "Tu marcador",
       "markerShared": "Lo ve tu grupo",
-      "markerMine": "Solo lo ves tú",
       "away": "a {{m}} m",
       "safe": "Zona segura",
       "safeHint": "Aquí no se pelea.",

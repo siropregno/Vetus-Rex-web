@@ -237,7 +237,7 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone, live = null, o
           {sent ? (
             <p>{t(sent === 'set' ? 'companion.live.markerSent' : 'companion.live.markerClearSent')}</p>
           ) : (
-            <p>{[far(marker), t(marker.shared ? 'companion.map.markerShared' : 'companion.map.markerMine')].filter(Boolean).join(' · ')}</p>
+            <p>{[far(marker), marker.shared ? t('companion.map.markerShared') : ''].filter(Boolean).join(' · ')}</p>
           )}
           {canMark && marker && !sent && (
             <div className="cmp-actions cmp-actions--left">
@@ -312,11 +312,21 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone, live = null, o
         onPointerCancel={onPointerUp}
       >
         {base && view && (
+          // La imagen se agranda con el zoom; los pines y los nombres van en otra capa del mismo
+          // tamaño en pantalla que solo se traslada, así el texto se dibuja siempre a su tamaño y no
+          // se borronea (un texto dentro de la capa escalada se estira como imagen en el celular).
           <div
-            className={`cmp-map-content${live ? ' is-live' : ''}${following ? ' is-follow' : ''}${placing ? ' is-placing' : ''}`}
-            style={{ width: base.w, height: base.h, transform: `translate(${view.x}px, ${view.y}px) scale(${k})`, '--k': k }}
+            className={`cmp-map-content${following ? ' is-follow' : ''}`}
+            style={{ width: base.w, height: base.h, transform: `translate(${view.x}px, ${view.y}px) scale(${k})` }}
           >
             <img src={`/companion-data/mapa.webp?v=${map.f}`} alt="" draggable="false" />
+          </div>
+        )}
+        {base && view && (
+          <div
+            className={`cmp-map-pins${live ? ' is-live' : ''}${following ? ' is-follow' : ''}${placing ? ' is-placing' : ''}`}
+            style={{ width: base.w * k, height: base.h * k, transform: `translate(${view.x}px, ${view.y}px)` }}
+          >
             {zones.map((z) => (
               <button key={z.key} type="button" className={`cmp-pin cmp-pin--zone${z.safe ? ' cmp-pin--safe' : ''}`} style={pin(z.x, z.z)}
                 onClick={() => setSel({ kind: 'zone', id: z.key })}>
