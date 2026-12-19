@@ -5,13 +5,16 @@ Uso, desde la raíz de la web (necesita Python 3 con Pillow):
     python scripts/companion_data.py --game D:/Vetus-Rex --ref origin/staging --wiki D:/otra/carpeta
 
 --game  checkout del juego (siropregno/Vetus-Rex). Se lee con `git show <ref>:...`, sin tocar lo
-        que tenga abierto: assets/ui/map/map.png, scenes/levels/world-00.tscn y locale/es.po.
+        que tenga abierto: el mapa, scenes/levels/world-00.tscn y locale/es.po. El mapa es
+        tools/companion_map/companion_map.webp (+ .json con el rectángulo), el recorte horneado a
+        8 px/m para el companion (tools/companion_map_bake.gd del juego); si en ese ref no está,
+        el recorte de assets/ui/map/map.png (el del minimapa, ~2,7 px/m: borroso al acercar).
 --wiki  la carpeta que escribe el exportador de la wiki del juego con --todos (todos los objetos
         de la base, no solo los que publica la wiki, porque una bolsa puede tener cualquiera):
           "$GODOT" --headless --path . -s tools/wiki_export.gd -- --out=D:/otra/carpeta --todos
         Lee datos/es.json, datos/en.json e iconos/.
 
-Escribe public/companion-data/: mapa.webp (la parte jugable del mapa del minimapa), iconos.png
+Escribe public/companion-data/: mapa.webp (la parte jugable del oeste del mapa), iconos.png
 (los íconos de los objetos en una sola hoja), es.json / en.json (objetos, criaturas, zonas, NPC,
 misiones, recetas y controles) y zonas.json (solo los nombres de las zonas, para la lista de
 amigos de la web). El juego no tiene alemán: la web usa en.json para de.
@@ -30,11 +33,17 @@ from PIL import Image, ImageEnhance
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'companion-data')
 
-# El mapa del minimapa (MinimapBaker.gd): 8192 px para el plano de agua de 3000 m centrado en 0.
+# El mapa del companion, horneado aparte a más resolución (el .json trae el rectángulo y los px/m).
+MAP_DETAIL = 'tools/companion_map/companion_map'
+# Si no está: el mapa del minimapa (MinimapBaker.gd), 8192 px para el plano de agua de 3000 m
+# centrado en 0, recortado acá.
 MAP_PX = 8192
 MAP_HALF = 1500.0
 # La parte jugable del oeste (muelle, bosques, nido, ciudad), en metros del mundo.
 X0, X1, Z0, Z1 = -680, -230, -320, 80
+# mapa.webp: la mejor calidad que entre en este peso (el celular lo baja entero al abrir el mapa).
+MAP_MAX_BYTES = 400_000
+MAP_QUALITIES = (84, 80, 75, 70, 65, 60)
 ICON = 56
 COLS = 10
 
@@ -60,6 +69,40 @@ RARITY = {'Common': 0, 'Uncommon': 1, 'Rare': 2, 'Epic': 3, 'Legendary': 4}
 def git_show(repo, ref, path):
     return subprocess.run(['git', '-C', repo, 'show', '%s:%s' % (ref, path)],
                           check=True, capture_output=True).stdout
+
+
+def game_map(repo, ref):
+    """La imagen del mapa (RGB) y su rectángulo en metros del mundo (x0, x1, z0, z1)."""
+    Image.MAX_IMAGE_PIXELS = None
+    try:
+        meta = json.loads(git_show(repo, ref, MAP_DETAIL + '.json'))
+        img = Image.open(io.BytesIO(git_show(repo, ref, MAP_DETAIL + '.webp'))).convert('RGB')
+    except subprocess.CalledProcessError:
+        meta = None
+    if meta:
+        # El .json de Godot trae -680.0: entero si lo es, como el recorte de abajo.
+        rect = tuple(int(v) if float(v).is_integer() else v for v in (meta[k] for k in ('x0', 'x1', 'z0', 'z1')))
+        want = (round((rect[1] - rect[0]) * meta['px_per_m']), round((rect[3] - rect[2]) * meta['px_per_m']))
+        if img.size != want:
+            raise SystemExit('%s.webp mide %s y el .json dice %s' % (MAP_DETAIL, img.size, want))
+        return img, rect, '%s.webp (%g px/m)' % (MAP_DETAIL, meta['px_per_m'])
+    full = Image.open(io.BytesIO(git_show(repo, ref, 'assets/ui/map/map.png')))
+    s = MAP_PX / (2 * MAP_HALF)
+    px = lambda v: round((v + MAP_HALF) * s)
+    img = full.crop((px(X0), px(Z0), px(X1), px(Z1))).convert('RGB')
+    return img, (X0, X1, Z0, Z1), 'assets/ui/map/map.png (%.2f px/m)' % s
+
+
+def save_map(img, path):
+    """Guarda el webp con la mejor calidad de MAP_QUALITIES que no pase MAP_MAX_BYTES."""
+    for q in MAP_QUALITIES:
+        buf = io.BytesIO()
+        img.save(buf, 'WEBP', quality=q, method=6)
+        if buf.tell() <= MAP_MAX_BYTES:
+            break
+    with open(path, 'wb') as f:
+        f.write(buf.getvalue())
+    return q, buf.tell()
 
 
 def plate_value(armor):
@@ -109,7 +152,7 @@ def num_range(stats, key):
     return [lo, hi]
 
 
-def build(lang, d, en, places, po, ico_at, files):
+def build(lang, d, en, places, po, ico_at, files, rect):
     zones_scene, npc_pos, portal = places
 
     def zone_name(key):
@@ -221,7 +264,7 @@ def build(lang, d, en, places, po, ico_at, files):
         'v': 1, 'lang': lang,
         # «f»: un pedacito del hash del archivo, para la URL (?v=): con cada imagen nueva, el
         # navegador no mezcla la hoja vieja (en su caché) con las posiciones nuevas.
-        'map': {'x0': X0, 'x1': X1, 'z0': Z0, 'z1': Z1, 'f': files['mapa.webp']},
+        'map': {'x0': rect[0], 'x1': rect[1], 'z0': rect[2], 'z1': rect[3], 'f': files['mapa.webp']},
         'ico': {'cols': COLS, 'rows': (len(ico_at) + COLS - 1) // COLS, 'at': ico_at, 'f': files['iconos.png']},
         'items': items, 'creatures': creatures, 'zones': zones, 'npcs': npcs, 'quests': quests,
         'recipes': recipes, 'controls': controls,
@@ -237,14 +280,11 @@ def main():
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
 
-    Image.MAX_IMAGE_PIXELS = None
-    full = Image.open(io.BytesIO(git_show(a.game, a.ref, 'assets/ui/map/map.png')))
-    s = MAP_PX / (2 * MAP_HALF)
-    px = lambda v: round((v + MAP_HALF) * s)
-    crop = full.crop((px(X0), px(Z0), px(X1), px(Z1))).convert('RGB')
-    # El mapa del minimapa es oscuro para ir debajo del HUD; en el celular se ve mejor más claro.
+    crop, rect, source = game_map(a.game, a.ref)
+    # El mapa del juego es oscuro para ir debajo del HUD; en el celular se ve mejor más claro.
     crop = ImageEnhance.Contrast(ImageEnhance.Brightness(crop).enhance(1.45)).enhance(1.08)
-    crop.save(os.path.join(OUT, 'mapa.webp'), quality=84, method=6)
+    quality, size = save_map(crop, os.path.join(OUT, 'mapa.webp'))
+    print('mapa: %s -> %dx%d px, calidad %d, %d KB' % (source, crop.width, crop.height, quality, size // 1024))
 
     datos = os.path.join(a.wiki, 'datos')
     langs = {l: json.load(open(os.path.join(datos, l + '.json'), encoding='utf-8')) for l in ('es', 'en')}
@@ -266,7 +306,7 @@ def main():
     po = po_dict(git_show(a.game, a.ref, 'locale/es.po').decode('utf-8'))
     zone_names = {}
     for lang, d in langs.items():
-        data = build(lang, d, langs['en'], places, po, ico_at, files)
+        data = build(lang, d, langs['en'], places, po, ico_at, files, rect)
         with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
             f.write('\n')
