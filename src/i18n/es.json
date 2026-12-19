@@ -127,6 +127,8 @@
     "send": "Enviar solicitud",
     "sending": "Enviando...",
     "yourUsername": "Tu nombre de usuario (pásaselo a tus amigos para que te agreguen):",
+    "appearOffline": "Aparecer desconectado",
+    "appearOfflineHint": "Tus amigos no ven que estás jugando, ni con qué personaje ni dónde. A quien invites, sí. Los mensajes llegan igual.",
     "invitesTitle": "Invitaciones a partidas",
     "inviteText": "{{name}} te invitó a su partida.",
     "inviteHint": "Abre el juego para unirte (ventana de Amigos).",
@@ -222,7 +224,12 @@
       },
       "denied": "Tu cuenta no puede usar los amigos ahora.",
       "network": "No se pudo contactar al servidor. Prueba de nuevo en un momento.",
-      "unavailable": "Los amigos no están disponibles ahora."
+      "unavailable": "Los amigos no están disponibles ahora.",
+      "hide": {
+        "hidden": "Apareces desconectado: tus amigos no ven que estás jugando.",
+        "visible": "Tus amigos vuelven a verte en línea.",
+        "invalid": "No se pudo cambiar."
+      }
     }
   },
   "options": {
@@ -749,10 +756,13 @@
       "char": "Personaje",
       "friends": "Amigos",
       "atlas": "Atlas",
-      "guide": "Guía"
+      "guide": "Guía",
+      "chat": "Chat"
     },
     "friendNews_one": "{{count}} novedad: solicitudes y mensajes",
     "friendNews_other": "{{count}} novedades: solicitudes y mensajes",
+    "chatNews_one": "{{count}} mensaje nuevo en el chat",
+    "chatNews_other": "{{count}} mensajes nuevos en el chat",
     "live": {
       "on": "En vivo",
       "onMap": "En vivo desde el juego",
@@ -887,8 +897,8 @@
       "maxLevel": "Nivel máximo",
       "savedAgo": "Como quedó en el último guardado ({{ago}}). El maná se llena al entrar al juego.",
       "attributes": "Atributos",
-      "freePoints_one": "{{count}} punto de atributo para repartir (en una zona segura)",
-      "freePoints_other": "{{count}} puntos de atributo para repartir (en una zona segura)",
+      "freePoints_one": "{{count}} punto de atributo para repartir (fuera de combate)",
+      "freePoints_other": "{{count}} puntos de atributo para repartir (fuera de combate)",
       "skillPoints_one": "{{count}} punto de habilidad sin usar",
       "skillPoints_other": "{{count}} puntos de habilidad sin usar",
       "crafting": "Encargos",
@@ -931,6 +941,55 @@
       "seconds": "{{s}} s",
       "controls": "Controles",
       "wiki": "Más en la wiki"
+    },
+    "chat": {
+      "to": "A {{name}}",
+      "from": "De {{name}}",
+      "reply": "Contestar a {{name}}",
+      "unavailable": "El chat en vivo no está disponible ahora.",
+      "connecting": "Conectando con el juego…",
+      "noGame": "Abre el juego y entra al mundo: acá vas a ver el chat de la partida.",
+      "empty": "Todavía nadie escribió en esta partida.",
+      "toLabel": "A quién",
+      "general": "General",
+      "whisperTo": "Susurro a {{name}}",
+      "placeholder": "Escribe en General",
+      "placeholderWhisper": "Susurro a {{name}}",
+      "send": "Enviar",
+      "hint": "Lo manda el juego, como si lo escribieras ahí. Sin comandos con \"/\".",
+      "why": {
+        "invalid": "El juego no entendió el mensaje.",
+        "empty": "Escribe algo primero.",
+        "command": "Los comandos con \"/\" se escriben en el juego.",
+        "rate": "Muy rápido: espera un segundo.",
+        "unavailable": "Ahora no se puede: entra al mundo con un personaje.",
+        "timeout": "El juego no contestó. Revisa que siga abierto.",
+        "offline": "Sin conexión con el juego."
+      }
+    },
+    "ach": {
+      "title": "Logros",
+      "summary": "{{done}} de {{count}} · {{points}} puntos",
+      "wearing": "título: {{title}}",
+      "points": "{{points}} / {{top}} puntos",
+      "ready_one": "Tienes {{count}} recompensa para cobrar en el juego (ventana de logros).",
+      "ready_other": "Tienes {{count}} recompensas para cobrar en el juego (ventana de logros).",
+      "gives": "da el título {{title}}",
+      "done": "Conseguido",
+      "pts_one": "{{count}} punto",
+      "pts_other": "{{count}} puntos",
+      "gold_one": "{{count}} de oro",
+      "gold_other": "{{count}} de oro",
+      "note": "Como quedó en el último guardado. Las recompensas se cobran en el juego."
+    },
+    "events": {
+      "title": "Eventos",
+      "dates": "Del {{from}} al {{to}}",
+      "next": "Próxima pasada en {{time}} (a las {{clock}}).",
+      "now": "¡Está pasando ahora! Mira al cielo.",
+      "onLiveHint": "Ya empezó. Con el juego abierto en el mundo, acá ves cuándo pasa.",
+      "on": "Ya empezó.",
+      "back": "Vuelve el {{date}}."
     }
   }
 }

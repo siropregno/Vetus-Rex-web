@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHammer, faTrophy, faClock } from '@fortawesome/free-solid-svg-icons'
-import { jobState, formatDuration } from '../../lib/companion'
+import { faHammer, faTrophy, faClock, faCircleCheck, faGift, faLock } from '@fortawesome/free-solid-svg-icons'
+import { jobState, formatDuration, achievementProgress, achievementPoints, tierState } from '../../lib/companion'
 import { Bar, ItemIcon } from './parts'
 
 const ATTRS = ['strength', 'vitality', 'dexterity', 'intelligence', 'faith']
@@ -48,13 +48,89 @@ const Crafting = ({ game, jobs }) => {
   )
 }
 
+// Logros (fase 4): los puntos, los escalones de la barra (se cobran en el juego) y cada logro con
+// lo que lleva. Como la ventana de logros del juego (AchievementsWindow).
+const Achievements = ({ game, character }) => {
+  const { t, i18n } = useTranslation()
+  const { groups, list, tiers } = game.ach
+  const mine = character.achievements
+  const points = achievementPoints(list, mine)
+  const top = tiers.length ? tiers[tiers.length - 1].p : 0
+  const done = list.filter((e) => mine.done[e.id] !== undefined).length
+  const ready = tiers.filter((tier) => tierState(tier, points, mine) === 'ready').length
+  const title = list.find((e) => e.id === mine.title && e.ti)?.ti
+  const date = (unix) => new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(unix * 1000))
+  const reward = (tier) => [
+    t('companion.ach.gold', { count: tier.gold }),
+    ...tier.it.map((it) => `${it.q > 1 ? `${it.q}× ` : ''}${game.items[it.i]?.n ?? it.i}`),
+  ].join(' · ')
+
+  return (
+    <section className="cmp-card">
+      <h3 className="cmp-h3"><FontAwesomeIcon icon={faTrophy} /> {t('companion.ach.title')}</h3>
+      <p className="cmp-muted">{t('companion.ach.summary', { done, count: list.length, points })}{title ? ` · ${t('companion.ach.wearing', { title })}` : ''}</p>
+      {top > 0 && <Bar kind="xp" value={Math.min(points, top)} max={top} label={t('companion.ach.points', { points, top })} />}
+      {tiers.length > 0 && (
+        <ul className="cmp-tiers">
+          {tiers.map((tier) => {
+            const st = tierState(tier, points, mine)
+            return (
+              <li key={tier.p} className={`is-${st}`} title={reward(tier)}>
+                <FontAwesomeIcon icon={st === 'claimed' ? faCircleCheck : st === 'ready' ? faGift : faLock} />
+                <b>{tier.p}</b>
+                <small>{reward(tier)}</small>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {ready > 0 && <p className="cmp-good">{t('companion.ach.ready', { count: ready })}</p>}
+      {groups.map((g) => {
+        const entries = list.filter((e) => e.g === g.id)
+        if (!entries.length) return null
+        return (
+          <div key={g.id} className="cmp-ach-group">
+            <h4 className="cmp-h4">{g.n}</h4>
+            <ul className="cmp-achs">
+              {entries.map((e) => {
+                const when = mine.done[e.id]
+                const p = achievementProgress(e, character)
+                return (
+                  <li key={e.id} className={when !== undefined ? 'is-done' : ''}>
+                    <div>
+                      <b>{e.n}</b>
+                      <small>{e.x}{e.ti ? ` · ${t('companion.ach.gives', { title: e.ti })}` : ''}</small>
+                    </div>
+                    <span className="cmp-ach-state">
+                      {when !== undefined ? (
+                        <><FontAwesomeIcon icon={faCircleCheck} /> {when > 0 ? date(when) : t('companion.ach.done')}</>
+                      ) : (
+                        `${p.have} / ${p.need}`
+                      )}
+                      <em>{t('companion.ach.pts', { count: e.p })}</em>
+                    </span>
+                    {when === undefined && p.need > 1 && (
+                      <span className="cmp-beast-bar"><span style={{ width: `${(p.have / p.need) * 100}%` }} /></span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )
+      })}
+      <p className="cmp-note">{t('companion.ach.note')}</p>
+    </section>
+  )
+}
+
 const CompanionCharacter = ({ game, character, ago, live = false }) => {
   const { t, i18n } = useTranslation()
   const n = (v) => Math.round(v).toLocaleString(i18n.language)
   const hours = Math.floor(character.playTime / 3600)
   const zone = game.zones.find((z) => z.key === character.lastZone)?.n ?? character.lastZone
   return (
-    <div className="cmp-view">
+    <div className="cmp-view cmp-view--cols">
       <section className="cmp-card cmp-hero">
         <h2>{character.name}</h2>
         <p className="cmp-muted">{t('companion.char.level', { level: character.level })}{zone ? ` · ${zone}` : ''}</p>
@@ -82,8 +158,12 @@ const CompanionCharacter = ({ game, character, ago, live = false }) => {
 
       <Crafting game={game} jobs={character.crafting} />
 
+      {game.ach && <Achievements game={game} character={character} />}
+
       <section className="cmp-card cmp-facts">
-        <span><FontAwesomeIcon icon={faTrophy} /> {t('companion.char.achievements', { count: character.achievements })}</span>
+        {!game.ach && (
+          <span><FontAwesomeIcon icon={faTrophy} /> {t('companion.char.achievements', { count: Object.keys(character.achievements.done).length })}</span>
+        )}
         <span><FontAwesomeIcon icon={faClock} /> {t('companion.char.played', { hours })}</span>
       </section>
     </div>

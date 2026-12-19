@@ -515,3 +515,31 @@
     margin-left: auto;
   }
 }
+
+/* Aparecer desconectado (0011): debajo de "Tu usuario". */
+.friends-hide {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm, 8px);
+  margin-top: var(--space-sm, 8px);
+  cursor: pointer;
+}
+
+.friends-hide input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.friends-hide span {
+  display: flex;
+  flex-direction: column;
+}
+
+.friends-hide b {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.friends-hide small {
+  color: var(--text-secondary);
+}

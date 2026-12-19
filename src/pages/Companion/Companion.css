@@ -1,6 +1,6 @@
 /* Companion (/companion): app de pantalla completa pensada para el celular, con las pestañas
    abajo. En una tablet, una columna en el medio; en la compu (900 px o más), las pestañas pasan a
-   un menú al costado. Mismos colores y letras que la web. */
+   un menú al costado y la app ocupa toda la pantalla. Mismos colores y letras que la web. */
 
 .cmp-app {
   position: fixed;
@@ -79,13 +79,16 @@
   flex-direction: column;
   align-items: center;
   gap: 3px;
+  min-width: 0;
   padding: 8px 0 7px;
   border: 0;
   background: none;
   color: var(--light-grey);
-  font-size: 0.72em;
+  font-size: 0.68em;
   cursor: pointer;
 }
+/* Siete pestañas en 360 px: el nombre se corta antes que empujar a las demás. */
+.cmp-tabbar button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
 .cmp-tabbar button svg { font-size: 1.35em; }
 .cmp-tabbar button.is-on { color: var(--accent); }
 .cmp-badge {
@@ -335,8 +338,10 @@
 
 /* --- compu: menú al costado --- */
 @media (min-width: 900px) {
+  /* Toda la pantalla, sin franjas a los costados (Tomás, 2026-12-19). */
   .cmp-app {
-    max-width: 1280px;
+    max-width: none;
+    border-inline: 0;
     display: grid;
     grid-template-columns: 220px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -366,8 +371,12 @@
   .cmp-tabbar button:hover { background: var(--panel-2); color: var(--bone); }
   .cmp-tabbar button.is-on { background: var(--panel-2); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
   .cmp-badge { position: static; margin-left: auto; }
-  /* Las listas no se estiran de punta a punta: una columna cómoda de leer. */
-  .cmp-view { max-width: 980px; margin: 0 auto; padding: 20px 24px 32px; }
+  /* Todo el ancho; las pestañas de tarjetas (Personaje, Guía) las reparten en columnas. */
+  .cmp-view { padding: 20px 24px 32px; }
+  .cmp-view--cols { display: block; columns: 420px; column-gap: 14px; }
+  .cmp-view--cols > * { break-inside: avoid; margin-bottom: 14px; }
+  .cmp-view--cols > .cmp-wide { column-span: all; }
+  .cmp-equip { max-width: 560px; }
   .cmp-grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); }
   /* La hoja de un objeto o criatura: una ventana en el medio, no desde abajo. */
   .cmp-shade { align-items: center; }
@@ -400,3 +409,55 @@
   .cmp-map-pins.is-live .cmp-pin--me, .cmp-map-pins.is-live .cmp-pin--ally-dot, .cmp-map-content.is-follow, .cmp-map-pins.is-follow, .cmp-heading { transition: none; }
   .cmp-pin--ping::after { animation: none; }
 }
+
+/* === Chat de la partida (fase 4) === */
+.cmp-app[data-tab='chat'] .cmp-body { overflow: hidden; }
+.cmp-chat { display: flex; flex-direction: column; height: 100%; }
+.cmp-chat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; }
+.cmp-chat-log ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cmp-chat-empty { padding: 32px 12px; text-align: center; }
+.cmp-chat-line { line-height: 1.35; overflow-wrap: anywhere; }
+.cmp-chat-line time { color: var(--light-grey); font-size: 0.78em; font-variant-numeric: tabular-nums; }
+.cmp-chat-who { font-weight: 400; color: var(--bone); }
+.cmp-chat-line.is-mine .cmp-chat-who { color: var(--accent); }
+.cmp-chat-line.is-whisper, .cmp-chat-line.is-whisper .cmp-chat-who { color: #d7a8ff; }
+.cmp-chat-line.is-sys { color: #f0d58a; font-style: italic; }
+.cmp-chat-gm { margin-right: 4px; padding: 0 5px; border-radius: 4px; background: #b3261e; color: #fff; font-size: 0.72em; font-weight: 700; vertical-align: 1px; }
+.cmp-chat-item { border: 0; padding: 0; background: none; color: #ffd27a; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cmp-chat-reply { margin-left: 6px; border: 0; padding: 0 4px; background: none; color: var(--light-grey); cursor: pointer; }
+.cmp-chat-form { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; background: var(--panel); border-top: 1px solid var(--border-color); }
+.cmp-chat-row { display: flex; gap: 6px; align-items: center; }
+.cmp-chat-row select, .cmp-chat-row input {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--slot-bg);
+  color: var(--text);
+  font: inherit;
+}
+.cmp-chat-row select { flex: none; max-width: 38%; }
+.cmp-chat-row input { flex: 1; }
+.cmp-chat-row .cmp-icon-btn { color: var(--accent); }
+
+/* === Logros (fase 4) === */
+.cmp-tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.cmp-tiers li { display: grid; grid-template-columns: auto 1fr; gap: 0 6px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--slot-bg); border: 1px solid var(--border-color); }
+.cmp-tiers li b { font-weight: 400; color: var(--bone); }
+.cmp-tiers li small { grid-column: 1 / -1; color: var(--light-grey); font-size: 0.76em; }
+.cmp-tiers li.is-claimed svg { color: #8fd18f; }
+.cmp-tiers li.is-ready { border-color: var(--accent); }
+.cmp-tiers li.is-ready svg { color: var(--accent); }
+.cmp-tiers li.is-locked { opacity: 0.7; }
+.cmp-ach-group { display: flex; flex-direction: column; gap: 6px; }
+.cmp-achs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cmp-achs li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.cmp-achs li > div { display: flex; flex-direction: column; min-width: 0; }
+.cmp-achs b { font-weight: 400; color: var(--bone); }
+.cmp-achs small { color: var(--light-grey); font-size: 0.8em; }
+.cmp-achs li.is-done b { color: #b9e6b0; }
+.cmp-ach-state { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.85em; color: var(--bone); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-ach-state em { font-style: normal; color: var(--bronze); font-size: 0.85em; }
+.cmp-achs li.is-done .cmp-ach-state svg { color: #8fd18f; }
+.cmp-achs .cmp-beast-bar { grid-column: 1 / -1; width: 100%; }

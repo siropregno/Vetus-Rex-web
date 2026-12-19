@@ -34,6 +34,7 @@ const RESULT_GROUP = {
   friend_block: 'block',
   friend_unblock: 'unblock',
   message_send: 'message',
+  friends_set_appear_offline: 'hide',
 }
 
 // Lo que devuelve cada función (0005_friends.sql y 0007_friends_block_and_zone.sql) y cómo se
@@ -45,6 +46,7 @@ const RESULT_TONE = {
   block: { blocked: 'success', not_found: 'error', self: 'error' },
   unblock: { unblocked: 'success', not_blocked: 'info' },
   message: { sent: 'success', not_friends: 'error', empty: 'error', too_fast: 'error' },
+  hide: { hidden: 'success', visible: 'success', invalid: 'error' },
 }
 
 const text = (v) => (typeof v === 'string' ? v : '')
@@ -165,6 +167,8 @@ export const parseFriendsState = (data) => {
       .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
     : []
   const canMessage = valid && raw.unread !== undefined && raw.unread !== null
+  // 0011 (companion fase 4): "Aparecer desconectado". Sin la clave, la base no lo tiene.
+  const canHide = valid && typeof raw.appear_offline === 'boolean'
   return {
     me: valid ? text(raw.me) : '',
     friends,
@@ -173,6 +177,8 @@ export const parseFriendsState = (data) => {
     canBlock,
     unread: canMessage ? Math.max(0, toInt(raw.unread)) : 0,
     canMessage,
+    canHide,
+    appearOffline: canHide && raw.appear_offline === true,
   }
 }
 
@@ -314,6 +320,9 @@ export const createFriendsApi = (client) => {
     /** Bloquear (deja de ser amigo y no puede mandar pedidos ni invitaciones) y desbloquear. */
     block: (username) => act('friend_block', { p_username: username }),
     unblock: (username) => act('friend_unblock', { p_username: username }),
+
+    /** Aparecer desconectado (0011): los amigos no ven que juego, salvo a quien invito. */
+    setAppearOffline: (on) => act('friends_set_appear_offline', { p_on: on === true }),
 
     /** Descartar la invitación de un amigo a su partida. */
     dismissInvite: (username) => call('invite_dismiss', { p_username: username }),

@@ -125,7 +125,7 @@ describe('parseFriendsState', () => {
 
   it('returns an empty state for garbage', () => {
     for (const bad of [null, undefined, 'not json', [], 42]) {
-      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [], blocked: [], canBlock: false, unread: 0, canMessage: false })
+      expect(parseFriendsState(bad)).toEqual({ me: '', friends: [], invites: [], blocked: [], canBlock: false, unread: 0, canMessage: false, canHide: false, appearOffline: false })
     }
   })
 })
@@ -450,5 +450,25 @@ describe('translations', () => {
     for (const key of keys) {
       for (const lang of [en, es, de]) expect(typeof get(lang, key), key).toBe('string')
     }
+  })
+})
+
+describe('aparecer desconectado (0011)', () => {
+  it('friends_state dice si la base lo tiene y cómo está', () => {
+    expect(parseFriendsState({ friends: [], appear_offline: true })).toMatchObject({ canHide: true, appearOffline: true })
+    expect(parseFriendsState({ friends: [], appear_offline: false })).toMatchObject({ canHide: true, appearOffline: false })
+    expect(parseFriendsState({ friends: [] })).toMatchObject({ canHide: false, appearOffline: false })
+    expect(parseFriendsState(null)).toMatchObject({ canHide: false, appearOffline: false })
+  })
+
+  it('se prende y se apaga con friends_set_appear_offline', async () => {
+    const client = fakeClient({ friends_set_appear_offline: (p) => ({ data: p.p_on ? 'hidden' : 'visible', error: null, status: 200 }) })
+    const api = createFriendsApi(client)
+    const on = await api.setAppearOffline(true)
+    expect(client.calls[0]).toEqual(['friends_set_appear_offline', { p_on: true }])
+    expect(on.message).toEqual({ key: 'friends.result.hide.hidden', params: { name: undefined }, tone: 'success' })
+    expect((await api.setAppearOffline(false)).message.key).toBe('friends.result.hide.visible')
+    const old = createFriendsApi(fakeClient({ friends_set_appear_offline: { data: null, error: { code: 'PGRST202' }, status: 404 } }))
+    expect((await old.setAppearOffline(true)).unavailable).toBe(true)
   })
 })

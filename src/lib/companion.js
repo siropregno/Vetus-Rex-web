@@ -251,7 +251,8 @@ export const readCharacter = (row, game) => {
     quests: readQuests(prog),
     bestiary: readBestiary(prog.bestiary),
     crafting: arr(prog.crafting_jobs).map(readJob).filter(Boolean),
-    achievements: Object.keys(obj(obj(prog.achievements).done)).length,
+    achievements: readAchievements(prog.achievements),
+    skills: Object.fromEntries(Object.entries(obj(prog.skills)).map(([k, n]) => [k, Math.max(0, Math.trunc(num(n)))])),
     playTime: num(row.play_time_seconds),
     lastPlayed: str(row.last_played),
   }
@@ -367,4 +368,81 @@ export const sourceText = (t, s) => {
     case 'start': return t('companion.src.start')
     default: return s.k
   }
+}
+
+// === LOGROS (AchievementProgress.gd, AchievementRewards.gd; fase 4) ===
+
+/** Lo guardado: {done: {id: hora unix (0 = no se sabe)}, claimed: [puntos], title: id}. */
+export const readAchievements = (raw) => {
+  const a = obj(raw)
+  const done = {}
+  for (const [id, when] of Object.entries(obj(a.done))) {
+    if (typeof when === 'number' && Number.isFinite(when)) done[id] = Math.max(0, Math.trunc(when))
+  }
+  const claimed = [...new Set(arr(a.claimed).filter((p) => typeof p === 'number' && p > 0).map(Math.trunc))].sort((x, y) => x - y)
+  return { done, claimed, title: str(a.title).trim() }
+}
+
+/** Cuántas de las cuatro piezas de armadura son del mismo metal, en el que más tiene (best_set). */
+export const bestSet = (equipped, metals) => {
+  const count = {}
+  for (const slot of ['head', 'chest', 'legs', 'gloves']) {
+    const metal = metals?.[equipped[slot]?.base]
+    if (metal) count[metal] = (count[metal] ?? 0) + 1
+  }
+  return Math.max(0, ...Object.values(count))
+}
+
+/**
+ * {have, need} de un logro, como AchievementProgress.progress_of: lo conseguido se ve completo
+ * aunque después cambie. Fabricar no queda anotado: cuenta cuando pasa (en el juego).
+ */
+export const achievementProgress = (entry, character) => {
+  const need = Math.max(1, Math.trunc(num(entry.max, 1)))
+  if (character.achievements.done[entry.id] !== undefined) return { have: need, need }
+  const kills = character.bestiary.kills
+  let have = 0
+  switch (entry.k) {
+    case 'level': have = character.level; break
+    case 'quest': have = character.quests.done.length; break
+    case 'creature': have = (kills[entry.of] ?? 0) >= 1 ? 1 : 0; break
+    case 'zone':
+      have = arr(entry.c).filter((id) => (kills[id] ?? 0) >= 1).length
+        + arr(entry.m).filter((id) => character.bestiary.gathered.includes(id)).length
+      break
+    case 'set': have = bestSet(character.equipped, entry.metals); break
+    case 'skill': have = Math.max(0, ...Object.values(character.skills ?? {})); break
+    default: have = 0
+  }
+  return { have: Math.min(Math.max(0, have), need), need }
+}
+
+/** Los puntos: la suma de los logros conseguidos (los que hoy existen). */
+export const achievementPoints = (list, achievements) =>
+  arr(list).reduce((sum, e) => sum + (achievements.done[e.id] !== undefined ? num(e.p) : 0), 0)
+
+/** Un escalón de la barra: 'claimed' (cobrado), 'ready' (alcanzado, se cobra en el juego) o 'locked'. */
+export const tierState = (tier, points, achievements) => {
+  if (achievements.claimed.includes(tier.p)) return 'claimed'
+  return points >= tier.p ? 'ready' : 'locked'
+}
+
+// === EVENTOS (fase 4; SantaFlyby.in_season) ===
+
+const monthDay = (md) => num(arr(md)[0]) * 100 + num(arr(md)[1])
+
+/** Si la fecha (local) cae en la temporada del evento; la ventana puede cruzar el año. */
+export const inSeason = (event, date) => {
+  const day = (date.getMonth() + 1) * 100 + date.getDate()
+  const from = monthDay(event.from)
+  const to = monthDay(event.to)
+  return from <= to ? day >= from && day <= to : day >= from || day <= to
+}
+
+/** El día en que vuelve a empezar (después de `date`). */
+export const nextSeasonStart = (event, date) => {
+  const [m, d] = arr(event.from).map((n) => num(n))
+  const start = new Date(date.getFullYear(), m - 1, d)
+  if (start <= date) start.setFullYear(start.getFullYear() + 1)
+  return start
 }
