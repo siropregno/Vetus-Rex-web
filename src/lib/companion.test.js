@@ -17,6 +17,13 @@ import {
   formatDuration,
   formatKg,
   parseJson,
+  readAchievements,
+  achievementProgress,
+  achievementPoints,
+  bestSet,
+  tierState,
+  inSeason,
+  nextSeasonStart,
 } from './companion'
 import game from '../../public/companion-data/es.json'
 import gameEn from '../../public/companion-data/en.json'
@@ -133,7 +140,7 @@ describe('personaje', () => {
     expect(c.quests.current[0]).toEqual({ id: 'quest_aranas_01', state: 'active', progress: [3] })
     expect(c.crafting).toHaveLength(1)
     expect(c.crafting[0].station).toBe('alchemy')
-    expect(c.achievements).toBe(2)
+    expect(Object.keys(c.achievements.done)).toHaveLength(2)
   })
 
   it('pesa como el juego: 2 kg cada pieza puesta, de la base o de botín (ItemWeight.total_weight)', () => {
@@ -257,5 +264,77 @@ describe('datos y textos', () => {
     expect(esKeys.length).toBeGreaterThan(50)
     expect(keys(en.companion).sort()).toEqual(esKeys)
     expect(keys(de.companion).sort()).toEqual(esKeys)
+  })
+})
+
+describe('logros (fase 4)', () => {
+  const byId = (id) => game.ach.list.find((e) => e.id === id)
+
+  it('vienen del juego, en los dos idiomas', () => {
+    expect(game.ach.list.map((e) => e.id)).toEqual(gameEn.ach.list.map((e) => e.id))
+    expect(game.ach.groups.map((g) => g.id)).toEqual(['Exploration', 'Adventure', 'Combat', 'Craftsmanship'])
+    expect(game.ach.tiers[0]).toEqual({ p: 25, gold: 30, it: [{ i: 'regeneration_potion', q: 2 }] })
+    for (const e of game.ach.list) expect(e.g, e.id).toBeTruthy()
+    for (const t of game.ach.tiers) for (const it of t.it) expect(game.items[it.i], it.i).toBeDefined()
+    expect(byId('first_quest').n).not.toBe(gameEn.ach.list.find((e) => e.id === 'first_quest').n)
+  })
+
+  it('lo guardado se lee como el juego (AchievementProgress.from_save)', () => {
+    expect(readAchievements({ done: { a: 1765400000.5, b: -3, c: 'x' }, claimed: [50, 25, 25, 0, 'x'], title: ' a ' }))
+      .toEqual({ done: { a: 1765400000, b: 0 }, claimed: [25, 50], title: 'a' })
+    expect(readAchievements(null)).toEqual({ done: {}, claimed: [], title: '' })
+  })
+
+  it('el progreso de cada uno, desde el personaje guardado', () => {
+    const c = readCharacter(row({ progression_data: {
+      ...row().progression_data,
+      achievements: { done: { matriarch: 0 }, claimed: [], title: '' },
+      skills: { slash: 2, heal: 1 },
+      bestiary: { kills: { tiny_forest_spider: 3 }, gathered: ['craft_flower'] },
+    } }), game)
+    expect(achievementProgress(byId('level_10'), c)).toEqual({ have: 7, need: 10 })
+    expect(achievementProgress(byId('level_5'), c)).toEqual({ have: 5, need: 5 })
+    expect(achievementProgress(byId('first_quest'), c)).toEqual({ have: 1, need: 1 })
+    expect(achievementProgress(byId('matriarch'), c)).toEqual({ have: 1, need: 1 })
+    expect(achievementProgress(byId('skill_max'), c)).toEqual({ have: 2, need: 3 })
+    const road = byId('zone_dock_road')
+    expect(achievementProgress(road, c)).toEqual({ have: 2, need: road.max })
+    expect(achievementProgress(byId('first_craft'), c)).toEqual({ have: 0, need: 1 })
+  })
+
+  it('armadura completa: las cuatro piezas del mismo metal', () => {
+    const metals = byId('full_set').metals
+    const eq = (ids) => Object.fromEntries(Object.entries(ids).map(([slot, id]) => [slot, { base: id }]))
+    expect(bestSet(eq({ head: 'plate_helmet_bronze', chest: 'plate_chestplate_bronze', legs: 'plate_leggings_iron' }), metals)).toBe(2)
+    expect(bestSet(eq({ head: 'plate_helmet_steel', chest: 'plate_chestplate_steel', legs: 'plate_leggings_steel', gloves: 'plate_gloves_steel', main: 'broad_sword_iron' }), metals)).toBe(4)
+    expect(bestSet({}, metals)).toBe(0)
+  })
+
+  it('puntos y escalones', () => {
+    const mine = { done: { level_10: 1, first_quest: 0, nada: 1 }, claimed: [25], title: '' }
+    const points = achievementPoints(game.ach.list, mine)
+    expect(points).toBe(byId('level_10').p + byId('first_quest').p)
+    expect(tierState({ p: 25 }, points, mine)).toBe('claimed')
+    expect(tierState({ p: 25 }, points, { ...mine, claimed: [] })).toBe('ready')
+    expect(tierState({ p: 500 }, points, mine)).toBe('locked')
+  })
+})
+
+describe('eventos (fase 4)', () => {
+  const santa = () => game.events.find((e) => e.id === 'santa')
+
+  it('Papá Noel: del 1 de diciembre al 6 de enero', () => {
+    expect(santa()).toMatchObject({ from: [12, 1], to: [1, 6], every: [8, 12] })
+    expect(santa().n).toBe('Papá Noel')
+    expect(inSeason(santa(), new Date(2026, 11, 1))).toBe(true)
+    expect(inSeason(santa(), new Date(2027, 0, 6))).toBe(true)
+    expect(inSeason(santa(), new Date(2027, 0, 7))).toBe(false)
+    expect(inSeason(santa(), new Date(2026, 10, 30))).toBe(false)
+    expect(inSeason({ from: [3, 1], to: [3, 10] }, new Date(2026, 2, 5))).toBe(true)
+  })
+
+  it('cuándo vuelve', () => {
+    expect(nextSeasonStart(santa(), new Date(2027, 0, 20))).toEqual(new Date(2027, 11, 1))
+    expect(nextSeasonStart(santa(), new Date(2026, 6, 1))).toEqual(new Date(2026, 11, 1))
   })
 })

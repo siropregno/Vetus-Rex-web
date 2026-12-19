@@ -116,6 +116,12 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
     await run(`remove:${username}`, () => friendsApi.remove(username))
   }
 
+  // Aparecer desconectado: se ve enseguida y, si la base dice que no, vuelve con la lista.
+  const handleHide = async (on) => {
+    setState((s) => (s ? { ...s, appearOffline: on } : s))
+    await run('hide', () => friendsApi.setAppearOffline(on))
+  }
+
   const handleBlock = async () => {
     const username = confirmBlock
     setConfirmBlock(null)
@@ -231,6 +237,16 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                 <p className="friends-me">
                   {t('friends.yourUsername')} <strong translate="no">{state.me}</strong>
                 </p>
+              )}
+              {state?.canHide && (
+                <label className="friends-hide">
+                  <input type="checkbox" checked={state.appearOffline} disabled={busy === 'hide'}
+                    onChange={(e) => handleHide(e.target.checked)} />
+                  <span>
+                    <b>{t('friends.appearOffline')}</b>
+                    <small>{t('friends.appearOfflineHint')}</small>
+                  </span>
+                </label>
               )}
             </section>
 

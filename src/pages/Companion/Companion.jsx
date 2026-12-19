@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMap, faSuitcase, faUser, faUserGroup, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
+import { faMap, faSuitcase, faUser, faUserGroup, faComments, faSpider, faBookOpen, faRotateRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { getCompanionCharacters } from '../../lib/database'
 import { useFriendsNews } from '../../hooks/useFriendsNews'
@@ -17,12 +17,14 @@ import CompanionBag from './CompanionBag'
 import CompanionCharacter from './CompanionCharacter'
 import CompanionAtlas from './CompanionAtlas'
 import CompanionGuide from './CompanionGuide'
+import CompanionChat from './CompanionChat'
 import Friends from '../../Components/Friends/Friends'
 import './Companion.css'
 
 // El companion para el celular (como el de FFXIV): el personaje como lo guardó el juego y, con el
 // juego abierto, en vivo (mapa, vida, maná, marcador) por el canal de Realtime de la cuenta
-// (hooks/useCompanionLive.js, lib/companionLive.js). Las acciones del inventario, más adelante.
+// (hooks/useCompanionLive.js, lib/companionLive.js), con el chat de la partida (fase 4). Las
+// acciones del inventario, más adelante.
 // Ver la propuesta en el repo del juego / lib/companion.js.
 
 const TABS = [
@@ -30,11 +32,23 @@ const TABS = [
   { id: 'bag', icon: faSuitcase },
   { id: 'char', icon: faUser },
   { id: 'friends', icon: faUserGroup },
+  { id: 'chat', icon: faComments },
   { id: 'atlas', icon: faSpider },
   { id: 'guide', icon: faBookOpen },
 ]
 const REFRESH_MS = 60000
 const PICK_KEY = 'companion.character'
+// Hasta dónde leyó el chat de la partida ({run, id}): en la sesión de la pestaña, para que al
+// recargar no vuelva a contar como nuevo lo ya leído.
+const CHAT_SEEN_KEY = 'companion.chatSeen'
+const readChatSeen = () => {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(CHAT_SEEN_KEY) || 'null')
+    return v && typeof v.run === 'string' && Number.isFinite(v.id) ? v : { run: '', id: 0 }
+  } catch {
+    return { run: '', id: 0 }
+  }
+}
 
 // Los datos del juego (public/companion-data, de scripts/companion_data.py). Sin alemán: en.
 const gameCache = {}
@@ -214,6 +228,22 @@ const Companion = () => {
     ? live.game : null
   // Pedidos de amistad y mensajes sin leer (el mismo número que el menú de la web).
   const news = useFriendsNews(Boolean(user && character))
+  // Lo nuevo del chat de la partida mientras se mira otra pestaña (lo propio y los avisos no).
+  const [chatSeen, setChatSeen] = useState(readChatSeen)
+  const chatLines = live.chat?.lines
+  const chatLast = chatLines?.length ? chatLines[chatLines.length - 1].id : 0
+  useEffect(() => {
+    if (tab !== 'chat' || !live.chat) return
+    const seen = { run: live.chat.run, id: chatLast }
+    setChatSeen(seen)
+    try {
+      sessionStorage.setItem(CHAT_SEEN_KEY, JSON.stringify(seen))
+    } catch {
+      // sin almacenamiento: vale para esta visita
+    }
+  }, [tab, live.chat, chatLast])
+  const chatNews = tab === 'chat' || !chatLines ? 0 : chatLines
+    .filter((l) => !l.mine && !l.sys && (live.chat.run !== chatSeen.run || l.id > chatSeen.id)).length
   const ago = useAgo(row?.last_played, lang)
 
   const choose = (id) => {
@@ -274,10 +304,18 @@ const Companion = () => {
   } else if (tab === 'friends') {
     // La misma lista que el perfil y el juego (ventana J): agregar, aceptar, rechazar, borrar.
     body = <div className="cmp-view cmp-friends-tab"><Friends chatWith={chatWith} onChatChange={setChatWith} /></div>
+  } else if (tab === 'chat') {
+    body = (
+      <CompanionChat game={game} status={live.status} gameOn={Boolean(live.game)} chat={live.chat} say={live.say}
+        onOpenItem={(id) => openItem(id)} />
+    )
   } else if (tab === 'atlas') {
     body = <CompanionAtlas game={game} character={character} onOpenItem={(id) => openItem(id)} />
   } else {
-    body = <CompanionGuide game={game} character={character} onOpenItem={(id) => openItem(id)} onShowNpc={showNpc} />
+    body = (
+      <CompanionGuide game={game} character={character} onOpenItem={(id) => openItem(id)} onShowNpc={showNpc}
+        santa={isLive ? live.state?.santa ?? null : null} />
+    )
   }
 
   return (
@@ -327,6 +365,9 @@ const Companion = () => {
               <span>{t(`companion.tab.${x.id}`)}</span>
               {x.id === 'friends' && news > 0 && tab !== 'friends' && (
                 <b className="cmp-badge" aria-label={t('companion.friendNews', { count: news })}>{news}</b>
+              )}
+              {x.id === 'chat' && chatNews > 0 && (
+                <b className="cmp-badge" aria-label={t('companion.chatNews', { count: chatNews })}>{chatNews > 99 ? '99+' : chatNews}</b>
               )}
             </button>
           ))}

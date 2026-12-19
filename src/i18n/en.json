@@ -127,6 +127,8 @@
     "send": "Send request",
     "sending": "Sending...",
     "yourUsername": "Your username (give it to your friends so they can add you):",
+    "appearOffline": "Appear offline",
+    "appearOfflineHint": "Your friends don't see that you are playing, with which character or where. Whoever you invite does. Messages still arrive.",
     "invitesTitle": "Game invitations",
     "inviteText": "{{name}} invited you to their game.",
     "inviteHint": "Open the game to join (Friends window).",
@@ -222,7 +224,12 @@
       },
       "denied": "Your account can't use friends right now.",
       "network": "Could not reach the server. Try again in a moment.",
-      "unavailable": "Friends are not available right now."
+      "unavailable": "Friends are not available right now.",
+      "hide": {
+        "hidden": "You appear offline: your friends don't see that you are playing.",
+        "visible": "Your friends can see you online again.",
+        "invalid": "Couldn't change it."
+      }
     }
   },
   "options": {
@@ -749,10 +756,13 @@
       "char": "Character",
       "friends": "Friends",
       "atlas": "Atlas",
-      "guide": "Guide"
+      "guide": "Guide",
+      "chat": "Chat"
     },
     "friendNews_one": "{{count}} new: requests and messages",
     "friendNews_other": "{{count}} new: requests and messages",
+    "chatNews_one": "{{count}} new chat message",
+    "chatNews_other": "{{count}} new chat messages",
     "live": {
       "on": "Live",
       "onMap": "Live from the game",
@@ -887,8 +897,8 @@
       "maxLevel": "Max level",
       "savedAgo": "As of the last save ({{ago}}). Mana refills when you enter the game.",
       "attributes": "Attributes",
-      "freePoints_one": "{{count}} attribute point to spend (in a safe zone)",
-      "freePoints_other": "{{count}} attribute points to spend (in a safe zone)",
+      "freePoints_one": "{{count}} attribute point to spend (out of combat)",
+      "freePoints_other": "{{count}} attribute points to spend (out of combat)",
       "skillPoints_one": "{{count}} unused skill point",
       "skillPoints_other": "{{count}} unused skill points",
       "crafting": "Crafting orders",
@@ -931,6 +941,55 @@
       "seconds": "{{s}} s",
       "controls": "Controls",
       "wiki": "More on the wiki"
+    },
+    "chat": {
+      "to": "To {{name}}",
+      "from": "From {{name}}",
+      "reply": "Reply to {{name}}",
+      "unavailable": "Live chat is not available right now.",
+      "connecting": "Connecting to the game…",
+      "noGame": "Open the game and enter the world: the game chat shows up here.",
+      "empty": "Nobody has written in this session yet.",
+      "toLabel": "To",
+      "general": "General",
+      "whisperTo": "Whisper to {{name}}",
+      "placeholder": "Write in General",
+      "placeholderWhisper": "Whisper to {{name}}",
+      "send": "Send",
+      "hint": "The game sends it, as if you typed it there. No \"/\" commands.",
+      "why": {
+        "invalid": "The game didn't understand the message.",
+        "empty": "Write something first.",
+        "command": "\"/\" commands are typed in the game.",
+        "rate": "Too fast: wait a second.",
+        "unavailable": "Not right now: enter the world with a character.",
+        "timeout": "The game didn't answer. Check that it is still open.",
+        "offline": "No connection to the game."
+      }
+    },
+    "ach": {
+      "title": "Achievements",
+      "summary": "{{done}} of {{count}} · {{points}} points",
+      "wearing": "title: {{title}}",
+      "points": "{{points}} / {{top}} points",
+      "ready_one": "You have {{count}} reward to claim in the game (achievements window).",
+      "ready_other": "You have {{count}} rewards to claim in the game (achievements window).",
+      "gives": "gives the title {{title}}",
+      "done": "Done",
+      "pts_one": "{{count}} point",
+      "pts_other": "{{count}} points",
+      "gold_one": "{{count}} gold",
+      "gold_other": "{{count}} gold",
+      "note": "As of the last save. Rewards are claimed in the game."
+    },
+    "events": {
+      "title": "Events",
+      "dates": "{{from}} to {{to}}",
+      "next": "Next pass in {{time}} (at {{clock}}).",
+      "now": "It's passing right now! Look up.",
+      "onLiveHint": "It has started. With the game open in the world, you see here when it passes.",
+      "on": "It has started.",
+      "back": "Back on {{date}}."
     }
   }
 }

@@ -127,6 +127,8 @@
     "send": "Anfrage senden",
     "sending": "Wird gesendet...",
     "yourUsername": "Dein Benutzername (gib ihn deinen Freunden, damit sie dich hinzufügen können):",
+    "appearOffline": "Offline erscheinen",
+    "appearOfflineHint": "Deine Freunde sehen nicht, dass du spielst, mit welchem Charakter oder wo. Wen du einlädst, schon. Nachrichten kommen trotzdem an.",
     "invitesTitle": "Spieleinladungen",
     "inviteText": "{{name}} hat dich in sein Spiel eingeladen.",
     "inviteHint": "Öffne das Spiel, um beizutreten (Freunde-Fenster).",
@@ -222,7 +224,12 @@
       },
       "denied": "Dein Konto kann Freunde gerade nicht nutzen.",
       "network": "Der Server ist nicht erreichbar. Versuch es gleich noch einmal.",
-      "unavailable": "Freunde sind gerade nicht verfügbar."
+      "unavailable": "Freunde sind gerade nicht verfügbar.",
+      "hide": {
+        "hidden": "Du erscheinst offline: Deine Freunde sehen nicht, dass du spielst.",
+        "visible": "Deine Freunde sehen dich wieder online.",
+        "invalid": "Konnte nicht geändert werden."
+      }
     }
   },
   "options": {
@@ -749,10 +756,13 @@
       "char": "Charakter",
       "friends": "Freunde",
       "atlas": "Atlas",
-      "guide": "Hilfe"
+      "guide": "Hilfe",
+      "chat": "Chat"
     },
     "friendNews_one": "{{count}} Neuigkeit: Anfragen und Nachrichten",
     "friendNews_other": "{{count}} Neuigkeiten: Anfragen und Nachrichten",
+    "chatNews_one": "{{count}} neue Chatnachricht",
+    "chatNews_other": "{{count}} neue Chatnachrichten",
     "live": {
       "on": "Live",
       "onMap": "Live aus dem Spiel",
@@ -887,8 +897,8 @@
       "maxLevel": "Höchststufe",
       "savedAgo": "Stand des letzten Speicherns ({{ago}}). Mana füllt sich beim Betreten des Spiels.",
       "attributes": "Attribute",
-      "freePoints_one": "{{count}} Attributpunkt zu verteilen (in einer sicheren Zone)",
-      "freePoints_other": "{{count}} Attributpunkte zu verteilen (in einer sicheren Zone)",
+      "freePoints_one": "{{count}} Attributpunkt zu verteilen (außerhalb des Kampfes)",
+      "freePoints_other": "{{count}} Attributpunkte zu verteilen (außerhalb des Kampfes)",
       "skillPoints_one": "{{count}} ungenutzter Fertigkeitspunkt",
       "skillPoints_other": "{{count}} ungenutzte Fertigkeitspunkte",
       "crafting": "Aufträge",
@@ -931,6 +941,55 @@
       "seconds": "{{s}} s",
       "controls": "Steuerung",
       "wiki": "Mehr im Wiki"
+    },
+    "chat": {
+      "to": "An {{name}}",
+      "from": "Von {{name}}",
+      "reply": "{{name}} antworten",
+      "unavailable": "Der Live-Chat ist gerade nicht verfügbar.",
+      "connecting": "Verbinde mit dem Spiel…",
+      "noGame": "Öffne das Spiel und betritt die Welt: Hier erscheint der Spielchat.",
+      "empty": "In dieser Sitzung hat noch niemand geschrieben.",
+      "toLabel": "An",
+      "general": "Allgemein",
+      "whisperTo": "Flüstern an {{name}}",
+      "placeholder": "In Allgemein schreiben",
+      "placeholderWhisper": "Flüstern an {{name}}",
+      "send": "Senden",
+      "hint": "Das Spiel sendet es, als hättest du es dort getippt. Keine „/“-Befehle.",
+      "why": {
+        "invalid": "Das Spiel hat die Nachricht nicht verstanden.",
+        "empty": "Schreib zuerst etwas.",
+        "command": "„/“-Befehle werden im Spiel eingegeben.",
+        "rate": "Zu schnell: Warte eine Sekunde.",
+        "unavailable": "Gerade nicht: Betritt die Welt mit einem Charakter.",
+        "timeout": "Das Spiel hat nicht geantwortet. Prüfe, ob es noch offen ist.",
+        "offline": "Keine Verbindung zum Spiel."
+      }
+    },
+    "ach": {
+      "title": "Erfolge",
+      "summary": "{{done}} von {{count}} · {{points}} Punkte",
+      "wearing": "Titel: {{title}}",
+      "points": "{{points}} / {{top}} Punkte",
+      "ready_one": "Du hast {{count}} Belohnung, die du im Spiel abholen kannst (Erfolgsfenster).",
+      "ready_other": "Du hast {{count}} Belohnungen, die du im Spiel abholen kannst (Erfolgsfenster).",
+      "gives": "gibt den Titel {{title}}",
+      "done": "Geschafft",
+      "pts_one": "{{count}} Punkt",
+      "pts_other": "{{count}} Punkte",
+      "gold_one": "{{count}} Gold",
+      "gold_other": "{{count}} Gold",
+      "note": "Stand der letzten Speicherung. Belohnungen werden im Spiel abgeholt."
+    },
+    "events": {
+      "title": "Events",
+      "dates": "{{from}} bis {{to}}",
+      "next": "Nächster Überflug in {{time}} (um {{clock}}).",
+      "now": "Er fliegt gerade vorbei! Schau nach oben.",
+      "onLiveHint": "Es hat begonnen. Mit dem Spiel offen in der Welt siehst du hier, wann er vorbeifliegt.",
+      "on": "Es hat begonnen.",
+      "back": "Wieder ab dem {{date}}."
     }
   }
 }
