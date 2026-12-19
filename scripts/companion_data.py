@@ -16,7 +16,7 @@ Uso, desde la raíz de la web (necesita Python 3 con Pillow):
 
 Escribe public/companion-data/: mapa.webp (la parte jugable del oeste del mapa), iconos.png
 (los íconos de los objetos en una sola hoja), es.json / en.json (objetos, criaturas, zonas, NPC,
-misiones, recetas y controles) y zonas.json (solo los nombres de las zonas, para la lista de
+misiones, recetas, controles, logros y eventos) y zonas.json (solo los nombres de las zonas, para la lista de
 amigos de la web). El juego no tiene alemán: la web usa en.json para de.
 
 Volver a correrlo cuando cambien los objetos, las criaturas o el mapa del juego.
@@ -260,6 +260,26 @@ def build(lang, d, en, places, po, ico_at, files, rect):
     controls = [{'t': g['title'], 'a': [{'k': a['key'], 'n': a['name']} for a in g['actions']]}
                 for g in d['controls']]
 
+    # Logros (fase 4): los del juego, con lo que hace falta para medir el progreso desde lo guardado
+    # (src/lib/companion.js, achievementProgress). Un export viejo, sin logros: la web no los muestra.
+    ach = None
+    if d.get('achievements'):
+        a = d['achievements']
+        entries = []
+        for e in a['entries']:
+            x = {'id': e['id'], 'g': e['group'], 'k': e['kind'], 'n': e['name'], 'x': e['text'],
+                 'p': e['points'], 'ti': e['title'], 'max': e['max']}
+            for key in ('of', 'c', 'm', 'metals'):
+                if key in e:
+                    x[key] = e[key]
+            entries.append(x)
+        ach = {'groups': [{'id': g['id'], 'n': g['name']} for g in a['groups']], 'list': entries,
+               'tiers': [{'p': t['points'], 'gold': t['gold'], 'it': [{'i': i['id'], 'q': i['q']} for i in t['items']]}
+                         for t in a['tiers']]}
+    # Eventos del juego (fase 4; hoy Papá Noel): fechas de cada año y cada cuánto.
+    events = [{'id': e['id'], 'n': e['name'], 'x': e['text'], 'from': e['from'], 'to': e['to'], 'every': e['every']}
+              for e in d.get('events', [])]
+
     return {
         'v': 1, 'lang': lang,
         # «f»: un pedacito del hash del archivo, para la URL (?v=): con cada imagen nueva, el
@@ -267,7 +287,7 @@ def build(lang, d, en, places, po, ico_at, files, rect):
         'map': {'x0': rect[0], 'x1': rect[1], 'z0': rect[2], 'z1': rect[3], 'f': files['mapa.webp']},
         'ico': {'cols': COLS, 'rows': (len(ico_at) + COLS - 1) // COLS, 'at': ico_at, 'f': files['iconos.png']},
         'items': items, 'creatures': creatures, 'zones': zones, 'npcs': npcs, 'quests': quests,
-        'recipes': recipes, 'controls': controls,
+        'recipes': recipes, 'controls': controls, 'ach': ach, 'events': events,
         'portal': None if not portal else {'x': portal[0], 'z': portal[1], 'n': zone_name('Cave Ruins')},
     }
 
