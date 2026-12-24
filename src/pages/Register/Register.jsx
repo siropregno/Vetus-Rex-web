@@ -154,12 +154,7 @@ const Register = () => {
             </span>
           </label>
 
-          {error && (
-            <div className="error-message" role="alert" aria-live="polite">
-              <span className="error-icon">⚠️</span>
-              {error}
-            </div>
-          )}
+          {error && <p className="error-message" role="alert">{error}</p>}
 
           <button
             type="submit"
