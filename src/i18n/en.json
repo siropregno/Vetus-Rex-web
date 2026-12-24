@@ -402,11 +402,11 @@
     "spaceLabel": "Storage",
     "space": "{{gb}} GB free",
     "note": {
-      "windows": "If Windows says it protected your PC, click \"More info\" and then \"Run anyway\": the installer is not digitally signed yet.",
-      "linux": "With an NVIDIA card, first install the driver your system recommends. There is no package for Fedora, Arch or Steam Deck yet."
+      "windows": "Windows warning? \"More info\" > \"Run anyway\".",
+      "linux": "NVIDIA: install the recommended driver. No Fedora, Arch or Steam Deck package."
     },
     "general": [
-      "You need a Vetus Rex account and an internet connection.",
+      "Account and internet required.",
       "No gamepad support.",
       "macOS version planned."
     ]

@@ -402,11 +402,11 @@
     "spaceLabel": "Speicherplatz",
     "space": "{{gb}} GB frei",
     "note": {
-      "windows": "Falls Windows meldet, dass der Computer geschützt wurde, klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“: Das Installationsprogramm ist noch nicht digital signiert.",
-      "linux": "Mit einer NVIDIA-Karte installiere zuerst den Treiber, den dein System empfiehlt. Für Fedora, Arch und Steam Deck gibt es noch kein Paket."
+      "windows": "Windows-Warnung? „Weitere Informationen“ > „Trotzdem ausführen“.",
+      "linux": "NVIDIA: empfohlenen Treiber installieren. Kein Paket für Fedora, Arch oder Steam Deck."
     },
     "general": [
-      "Du brauchst ein Vetus-Rex-Konto und eine Internetverbindung.",
+      "Konto und Internet erforderlich.",
       "Keine Gamepad-Unterstützung.",
       "macOS-Version geplant."
     ]

@@ -402,11 +402,11 @@
     "spaceLabel": "Espacio",
     "space": "{{gb}} GB libre",
     "note": {
-      "windows": "Si Windows avisa que protegió tu PC, tocá \"Más información\" y después \"Ejecutar de todas formas\": el instalador todavía no tiene firma digital.",
-      "linux": "Con una placa NVIDIA, instalá antes el driver que recomienda tu sistema. Todavía no hay paquete para Fedora, Arch ni Steam Deck."
+      "windows": "¿Aviso de Windows? \"Más información\" > \"Ejecutar de todas formas\".",
+      "linux": "NVIDIA: instalá el driver recomendado. Sin paquete para Fedora, Arch ni Steam Deck."
     },
     "general": [
-      "Hace falta una cuenta de Vetus Rex y conexión a internet.",
+      "Hace falta cuenta e internet.",
       "Sin soporte para joystick.",
       "Versión para macOS planeada."
     ]
