@@ -60,7 +60,7 @@ describe.each([['es', es], ['en', en], ['de', de]])('Downloads page in %s', (lan
     const notes = [...render().querySelectorAll('.downloads-general li')].map((li) => li.textContent)
     expect(notes).toEqual(messages.downloads.general)
     expect(notes).toHaveLength(en.downloads.general.length)
-    expect(notes.at(-1)).toContain('macOS')
+    expect(notes.at(-1)).toMatch(/macOS.*(planeada|planned|geplant)/)
   })
 
   it('has every text in this language, menu label included', () => {
