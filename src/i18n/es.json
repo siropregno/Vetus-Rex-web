@@ -56,7 +56,7 @@
     "title": "Crear Cuenta",
     "subtitle": "Únete a la comunidad",
     "usernamePlaceholder": "Nombre de usuario",
-    "usernameHelp": "3-20 caracteres, sin espacios",
+    "usernameHelp": "3-20 caracteres: letras, números y _",
     "emailPlaceholder": "Email",
     "passwordPlaceholder": "Contraseña",
     "passwordHelp": "Mínimo 8 caracteres",
@@ -66,7 +66,9 @@
     "signIn": "Iniciar Sesión",
     "backHome": "← Volver al Inicio",
     "usernameRequired": "El nombre de usuario es obligatorio",
-    "usernameNoSpaces": "El nombre de usuario no puede contener espacios",
+    "usernameInvalid": "El nombre de usuario solo puede tener letras, números y _",
+    "emailTaken": "Ya existe una cuenta con ese email.",
+    "rejected": "No se pudo crear la cuenta. Prueba con otro nombre de usuario o escribe a contact@vetusrex.online.",
     "unexpectedError": "Error inesperado. Inténtalo de nuevo."
   },
   "profile": {
@@ -258,6 +260,7 @@
     "deleteForever": "Eliminar Para Siempre",
     "continue": "Continuar",
     "promptPlaceholder": "Escribe \"DELETE\"",
+    "deleteSuspended": "Tu cuenta está suspendida. Para eliminarla, escribe a contact@vetusrex.online.",
     "unexpectedError": "Error inesperado al eliminar la cuenta"
   },
   "patchNotes": {
@@ -1096,7 +1099,8 @@
         "title": "Derechos del usuario",
         "clauses": [
           "El usuario puede pedir el acceso, la corrección o la eliminación de sus datos escribiendo a contact@vetusrex.online.",
-          "El usuario puede eliminar su cuenta en Mi Perfil > Opciones."
+          "El usuario puede eliminar su cuenta en Mi Perfil > Opciones.",
+          "Si la cuenta está suspendida, su eliminación debe pedirse por correo. TikiTiki Studios conserva un registro de la suspensión y un identificador del correo para hacerla cumplir."
         ]
       },
       {

@@ -56,7 +56,7 @@
     "title": "Create Account",
     "subtitle": "Join the community",
     "usernamePlaceholder": "Username",
-    "usernameHelp": "3-20 characters, no spaces",
+    "usernameHelp": "3-20 characters: letters, numbers and _",
     "emailPlaceholder": "Email",
     "passwordPlaceholder": "Password",
     "passwordHelp": "Minimum 8 characters",
@@ -66,7 +66,9 @@
     "signIn": "Sign In",
     "backHome": "← Back to Home",
     "usernameRequired": "Username is required",
-    "usernameNoSpaces": "Username cannot contain spaces",
+    "usernameInvalid": "Username can only contain letters, numbers and _",
+    "emailTaken": "An account with that email already exists.",
+    "rejected": "The account could not be created. Try another username or write to contact@vetusrex.online.",
     "unexpectedError": "Unexpected error. Please try again."
   },
   "profile": {
@@ -258,6 +260,7 @@
     "deleteForever": "Delete Forever",
     "continue": "Continue",
     "promptPlaceholder": "Type \"DELETE\"",
+    "deleteSuspended": "Your account is suspended. To delete it, write to contact@vetusrex.online.",
     "unexpectedError": "Unexpected error while deleting account"
   },
   "patchNotes": {
@@ -1096,7 +1099,8 @@
         "title": "User rights",
         "clauses": [
           "The user may request access to, correction of or deletion of their data by writing to contact@vetusrex.online.",
-          "The user may delete their account in My Profile > Options."
+          "The user may delete their account in My Profile > Options.",
+          "If the account is suspended, its deletion must be requested by email. TikiTiki Studios keeps a record of the suspension and an identifier of the email address in order to enforce it."
         ]
       },
       {

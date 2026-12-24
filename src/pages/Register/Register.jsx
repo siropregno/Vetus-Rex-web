@@ -6,6 +6,9 @@ import { langPath, nextPath, withNext } from '../../utils/helpers'
 import logger from '../../utils/logger'
 import './Register.css'
 
+// La misma regla que el juego: con otro carácter, la base rechaza la cuenta.
+const USERNAME = /^[a-zA-Z0-9_]+$/
+
 const Register = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -41,6 +44,15 @@ const Register = () => {
     if (error) setError('')
   }
 
+  // Un 500 es la base rechazando la cuenta (nombre en uso, por ejemplo): Supabase no dice por qué y su
+  // mensaje llega como "{}".
+  const errorText = ({ code, status, message }) => {
+    if (code === 'user_already_exists') return t('register.emailTaken')
+    if (status === 500) return t('register.rejected')
+    if (!status || status > 500) return t('register.unexpectedError')
+    return message
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -52,8 +64,8 @@ const Register = () => {
       return
     }
 
-    if (formData.username.trim().includes(' ')) {
-      setError(t('register.usernameNoSpaces'))
+    if (!USERNAME.test(formData.username.trim())) {
+      setError(t('register.usernameInvalid'))
       setLoading(false)
       return
     }
@@ -63,7 +75,7 @@ const Register = () => {
         username: formData.username.trim()
       })
       if (error) {
-        setError(error.message)
+        setError(errorText(error))
       } else {
         navigate(next, { replace: true })
       }

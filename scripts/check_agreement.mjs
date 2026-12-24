@@ -12,7 +12,7 @@ const dir = process.argv[2] ?? fileURLToPath(new URL('../../vetus-rex/supabase/m
 const COVERED = {
   characters: '3.2', character_save_log: '3.2', character_snapshots: '3.2', character_gold_log: '3.2', duel_results: '3.2',
   direct_messages: '3.3', friendships: '3.4', friend_blocks: '3.4', friend_settings: '3.4', session_invites: '3.4',
-  presence: '3.5', server_join_tickets: '3.5', server_sessions: '3.5',
+  banned_emails: '10.3', presence: '3.5', server_join_tickets: '3.5', server_sessions: '3.5',
   app_config: null, save_check_settings: null, game_servers: null,
 }
 

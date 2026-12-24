@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { langPath } from '../../utils/helpers'
+import { isUserBanned, langPath } from '../../utils/helpers'
 import Modal from '../Modal/Modal'
 import logger from '../../utils/logger'
 import './Options.css'
@@ -15,6 +15,8 @@ const Options = () => {
   const [togglingNotif, setTogglingNotif] = useState(false)
 
   const emailNotifications = profile?.email_notifications ?? true
+  // La base tampoco la deja (delete_user, migración 0022 del juego).
+  const suspended = isUserBanned(profile)
 
   const handleToggleNotifications = async () => {
     setTogglingNotif(true)
@@ -149,7 +151,7 @@ const Options = () => {
           <div className="danger-item">
             <div className="danger-info">
               <h4>{t('options.deleteAccount')}</h4>
-              <p>{t('options.deleteAccountDesc')}</p>
+              <p>{t(suspended ? 'options.deleteSuspended' : 'options.deleteAccountDesc')}</p>
             </div>
             
             {error && (
@@ -161,7 +163,7 @@ const Options = () => {
             <button
               onClick={handleDeleteAccount}
               className="button-danger"
-              disabled={isLoading}
+              disabled={isLoading || suspended}
             >
               {isLoading ? t('options.deleting') : t('common.delete')}
             </button>

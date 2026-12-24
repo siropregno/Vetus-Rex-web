@@ -38,6 +38,38 @@ beforeEach(async () => {
 })
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); vi.clearAllMocks() })
 
+describe('sign up errors', () => {
+  const alert = () => host.querySelector('[role="alert"]')?.textContent ?? ''
+  const send = async () => { await act(async () => { field('agreement').click() }); await submit() }
+
+  it.each(['the-last-warrior', 'the last', 'ñandu', 'aria!'])('explains that %s is not a valid username, without sending it', async (name) => {
+    await type('username', name)
+    await send()
+    expect(signUp).not.toHaveBeenCalled()
+    expect(alert()).toContain(es.register.usernameInvalid)
+  })
+
+  it('accepts letters, numbers and underscores', async () => {
+    await type('username', 'The_Last_Warrior1')
+    await send()
+    expect(signUp).toHaveBeenCalledOnce()
+    expect(alert()).toBe('')
+  })
+
+  it.each([
+    ['the database rejects the account', { status: 500, message: '{}' }, es.register.rejected],
+    ['the server is down', { status: 503, message: '{}' }, es.register.unexpectedError],
+    ['there is no connection', { status: 0, message: 'Failed to fetch' }, es.register.unexpectedError],
+    ['the email is taken', { status: 422, code: 'user_already_exists', message: 'User already registered' }, es.register.emailTaken],
+    ['Supabase explains it', { status: 429, message: 'Too many requests' }, 'Too many requests'],
+  ])('says something readable when %s', async (_, error, text) => {
+    signUp.mockResolvedValue({ error })
+    await send()
+    expect(alert()).toContain(text)
+    expect(alert()).not.toContain('{}')
+  })
+})
+
 describe('user agreement at sign up', () => {
   it('starts unchecked and creates no account until it is accepted', async () => {
     expect(field('agreement').checked).toBe(false)

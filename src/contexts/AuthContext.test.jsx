@@ -147,6 +147,21 @@ describe('news email switch', () => {
   })
 })
 
+describe('delete account', () => {
+  const zone = () => host.querySelector('.danger-item')
+
+  it.each([
+    ['open', 'an account in good standing', null, false, es.options.deleteAccountDesc],
+    ['closed', 'a suspended account', FOREVER, true, es.options.deleteSuspended],
+    ['open', 'a suspension that ended', inDays(-1), false, es.options.deleteAccountDesc],
+  ])('is %s for %s', async (_, __, until, disabled, text) => {
+    db.rpc.mockResolvedValue(status(until))
+    await mount(<Options />)
+    expect(zone().querySelector('button').disabled).toBe(disabled)
+    expect(zone().textContent).toContain(text)
+  })
+})
+
 describe('sign in', () => {
   const signIn = async (who) => { let result; await act(async () => { result = await auth.signIn(who, 'secret') }); return result }
   beforeEach(async () => {

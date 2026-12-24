@@ -56,7 +56,7 @@
     "title": "Konto erstellen",
     "subtitle": "Tritt der Community bei",
     "usernamePlaceholder": "Benutzername",
-    "usernameHelp": "3-20 Zeichen, keine Leerzeichen",
+    "usernameHelp": "3-20 Zeichen: Buchstaben, Zahlen und _",
     "emailPlaceholder": "E-Mail",
     "passwordPlaceholder": "Passwort",
     "passwordHelp": "Mindestens 8 Zeichen",
@@ -66,7 +66,9 @@
     "signIn": "Anmelden",
     "backHome": "← Zurück zur Startseite",
     "usernameRequired": "Benutzername ist erforderlich",
-    "usernameNoSpaces": "Benutzername darf keine Leerzeichen enthalten",
+    "usernameInvalid": "Der Benutzername darf nur Buchstaben, Zahlen und _ enthalten",
+    "emailTaken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "rejected": "Das Konto konnte nicht erstellt werden. Versuche einen anderen Benutzernamen oder schreib an contact@vetusrex.online.",
     "unexpectedError": "Unerwarteter Fehler. Bitte versuche es erneut."
   },
   "profile": {
@@ -258,6 +260,7 @@
     "deleteForever": "Für immer löschen",
     "continue": "Weiter",
     "promptPlaceholder": "Gib \"DELETE\" ein",
+    "deleteSuspended": "Dein Konto ist gesperrt. Um es zu löschen, schreib an contact@vetusrex.online.",
     "unexpectedError": "Unerwarteter Fehler beim Löschen des Kontos"
   },
   "patchNotes": {
@@ -1096,7 +1099,8 @@
         "title": "Rechte des Nutzers",
         "clauses": [
           "Der Nutzer kann per E-Mail an contact@vetusrex.online Auskunft über seine Daten sowie deren Berichtigung oder Löschung verlangen.",
-          "Der Nutzer kann sein Konto unter Mein Profil > Optionen löschen."
+          "Der Nutzer kann sein Konto unter Mein Profil > Optionen löschen.",
+          "Ist das Konto gesperrt, muss die Löschung per E-Mail beantragt werden. TikiTiki Studios bewahrt einen Eintrag über die Sperre und eine Kennung der E-Mail-Adresse auf, um die Sperre durchzusetzen."
         ]
       },
       {
