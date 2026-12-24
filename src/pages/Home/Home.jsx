@@ -52,10 +52,10 @@ const Home = () => {
               {t('home.bannerText')}
             </p>
             <div className="home-banner-actions">
-              <Link to={langPath('/downloads')} className="button-a home-banner-cta">
+              <Link to={langPath('/downloads')} className="button-a">
                 {t('home.bannerCta')}
               </Link>
-              <a href={DISCORD_URL} className="button-discord home-banner-cta" target="_blank" rel="noopener noreferrer">
+              <a href={DISCORD_URL} className="button-discord" target="_blank" rel="noopener noreferrer">
                 <FontAwesomeIcon icon={faDiscord} /> Discord
               </a>
             </div>

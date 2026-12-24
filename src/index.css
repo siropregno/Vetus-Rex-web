@@ -482,7 +482,7 @@ body.modal-open {
 
 .button-danger { --face: var(--face-blood); color: #ffeee9; }
 
-.button-discord { --face: var(--face-discord); color: #fff; font-size: 20px; }
+.button-discord { --face: var(--face-discord); color: #fff; }
 
 /* ---------- Footer ---------- */
 
