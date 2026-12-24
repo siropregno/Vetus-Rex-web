@@ -11,8 +11,7 @@ import de from '../../i18n/de.json'
 
 vi.mock('../../lib/supabase', () => ({ supabase: {} }))
 
-const SECTIONS = ['stored', 'purpose', 'shared', 'rules', 'actions', 'more']
-const counts = (messages) => SECTIONS.map((key) => messages.agreement[key].items.length)
+const counts = (messages) => messages.agreement.sections.map(({ clauses }) => clauses.length)
 
 describe.each([['es', es], ['en', en], ['de', de]])('user agreement in %s', (lang, messages) => {
   let page
@@ -23,24 +22,30 @@ describe.each([['es', es], ['en', en], ['de', de]])('user agreement in %s', (lan
     page.innerHTML = renderToStaticMarkup(<App />)
   })
 
-  it('shows every section with all its lines', () => {
-    const cards = [...page.querySelectorAll('.agreement-section')]
-    expect(cards.map((card) => card.querySelector('h2').textContent)).toEqual(SECTIONS.map((key) => messages.agreement[key].title))
-    expect(cards.map((card) => card.querySelectorAll('li').length)).toEqual(counts(messages))
+  it('numbers every section and clause, so they can be cited', () => {
+    const { sections } = messages.agreement
+    expect([...page.querySelectorAll('.agreement h2')].map((h) => h.textContent)).toEqual(sections.map(({ title }, i) => `${i + 1}. ${title}`))
+    const numbers = [...page.querySelectorAll('.agreement-clause')].map((clause) => clause.firstChild.textContent)
+    expect(numbers).toEqual(sections.flatMap(({ clauses }, i) => clauses.map((_, j) => `${i + 1}.${j + 1}`)))
   })
 
-  it('says the same as in the other languages, line by line', () => {
+  it('has the same clauses as the other languages', () => {
     expect(counts(messages)).toEqual(counts(es))
+  })
+
+  it('reads as a plain document, without icons or cards', () => {
+    expect(page.querySelectorAll('.agreement svg, .agreement img, .agreement ul, .forum-rule-card')).toHaveLength(0)
   })
 
   it('names the studio, the date of the version and the days messages are kept', () => {
     const [year, , day] = AGREEMENT_VERSION.split('-')
-    const subtitle = page.querySelector('.content-header-subtitle').textContent
-    expect(subtitle).toContain('TikiTiki Studios')
-    expect(subtitle).toContain(year)
-    expect(subtitle).toContain(String(Number(day)))
-    expect(page.textContent).toContain('90')
-    expect(page.textContent).not.toContain('{{')
+    const date = page.querySelector('.agreement-date').textContent
+    expect(date).toContain(year)
+    expect(date).toContain(String(Number(day)))
+    const text = page.querySelector('.agreement').textContent
+    expect(text).toContain('TikiTiki Studios')
+    expect(text).toContain('90')
+    expect(text).not.toContain('{{')
   })
 
   it('is linked in the footer', () => {

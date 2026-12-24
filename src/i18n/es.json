@@ -1015,63 +1015,96 @@
     "pageTitle": "Vetus Rex | Acuerdo de usuario",
     "title": "Acuerdo de usuario",
     "checkbox": "Leí y acepto el <doc>Acuerdo de usuario</doc>",
-    "gate": "Dice qué datos guardamos y cuándo podemos suspender una cuenta. Si no lo aceptás, se cierra tu sesión.",
     "read": "Leer el acuerdo",
     "accept": "Acepto",
     "decline": "No acepto",
     "failed": "No se pudo guardar. Probá de nuevo.",
-    "stored": {
-      "title": "Qué guardamos",
-      "items": [
-        "Email, usuario, foto y contraseña (cifrada).",
-        "Tus personajes y su progreso.",
-        "Lo que escribís: foro, tickets, mensajes privados y el chat de nuestros servidores.",
-        "Tus amigos, tus bloqueos y si estás conectado.",
-        "Tu IP, al conectarte."
-      ]
-    },
-    "purpose": {
-      "title": "Para qué",
-      "items": [
-        "Para que el juego funcione, dar soporte y frenar trampas y abusos.",
-        "No vendemos tus datos ni mostramos publicidad.",
-        "Los mensajes privados se borran a los {{days}} días."
-      ]
-    },
-    "shared": {
-      "title": "Quién más los ve",
-      "items": [
-        "Los servicios que usamos: Supabase, Cloudflare, GitHub y Resend.",
-        "Son públicos tu usuario, lo que publicás en el foro y tus personajes en el ranking.",
-        "Tus amigos ven si estás conectado y, si abrís una partida, tu IP.",
-        "Los servidores de otros jugadores tienen su propio dueño, que ve tu IP y tu chat."
-      ]
-    },
-    "rules": {
-      "title": "Reglas",
-      "items": [
-        "Sin trampas, bots ni abuso de errores del juego.",
-        "Sin acoso, discriminación, spam ni contenido ilegal.",
-        "Sin vender cuentas, objetos ni oro por dinero real."
-      ]
-    },
-    "actions": {
-      "title": "Qué podemos hacer con tu cuenta",
-      "items": [
-        "Borrar publicaciones, renombrar personajes y quitar lo conseguido con trampas.",
-        "Suspenderla por un tiempo o para siempre, o eliminarla en casos graves.",
-        "Revisar chats, mensajes y registros del juego ante una denuncia o sospecha de trampa.",
-        "Si creés que fue un error, escribinos a contact@vetusrex.online."
-      ]
-    },
-    "more": {
-      "title": "Además",
-      "items": [
-        "Tenés que tener 13 años o más, y permiso de tus padres si sos menor de 16.",
-        "El juego está en desarrollo: puede haber errores, caídas y reinicios de progreso.",
-        "Podés eliminar tu cuenta en Mi Perfil > Opciones, o pedirnos ver, corregir o borrar tus datos: contact@vetusrex.online.",
-        "Si este acuerdo cambia, te vamos a pedir que lo aceptes de nuevo."
-      ]
-    }
+    "updated": "Última actualización: {{date}}",
+    "intro": "Este acuerdo se celebra entre el usuario y TikiTiki Studios, y regula el uso de la cuenta, el sitio web, el juego Vetus Rex y sus servidores oficiales.",
+    "gate": "El acuerdo detalla los datos que se almacenan y las medidas que pueden aplicarse a una cuenta. Si no se acepta, se cierra la sesión.",
+    "sections": [
+      {
+        "title": "Aceptación",
+        "clauses": [
+          "La cuenta solo puede usarse si se acepta este acuerdo.",
+          "El usuario debe tener al menos 13 años. Si es menor de 16, necesita la autorización de su madre, padre o tutor."
+        ]
+      },
+      {
+        "title": "Cuenta",
+        "clauses": [
+          "La cuenta es personal. El usuario es responsable de mantener segura su contraseña y de la actividad realizada desde su cuenta."
+        ]
+      },
+      {
+        "title": "Datos que se almacenan",
+        "clauses": [
+          "Datos de la cuenta: correo electrónico, nombre de usuario, foto de perfil, contraseña cifrada y preferencias.",
+          "Datos del juego: personajes, progreso, resultados de duelos e historial de guardado.",
+          "Comunicaciones: publicaciones y comentarios del foro, tickets de soporte, mensajes privados y chat de los servidores oficiales.",
+          "Actividad: amigos, bloqueos, estado de conexión y zona del juego en la que se encuentra.",
+          "Conexión: dirección IP, y horarios de ingreso y salida de los servidores oficiales."
+        ]
+      },
+      {
+        "title": "Uso y conservación de los datos",
+        "clauses": [
+          "Los datos se usan para operar el juego y el sitio, dar soporte, enviar correos de novedades y detectar incumplimientos de este acuerdo. Los correos de novedades pueden desactivarse en Mi Perfil > Opciones.",
+          "TikiTiki Studios no vende los datos del usuario ni muestra publicidad.",
+          "Los mensajes privados se eliminan a los {{days}} días."
+        ]
+      },
+      {
+        "title": "Acceso de terceros a los datos",
+        "clauses": [
+          "TikiTiki Studios utiliza los servicios de Supabase (base de datos y cuentas), Resend (correo), GitHub (sitio web y descargas) y Cloudflare (red), que procesan datos para prestar esos servicios.",
+          "Son públicos el nombre de usuario, la foto de perfil, las publicaciones y comentarios del foro, y los personajes que figuran en el ranking.",
+          "Los amigos aceptados pueden ver el estado de conexión y la zona del usuario y, cuando este aloja una partida, su dirección IP.",
+          "Los servidores operados por otros jugadores no dependen de TikiTiki Studios. Sus responsables pueden ver la dirección IP y el chat de quienes se conectan."
+        ]
+      },
+      {
+        "title": "Conducta",
+        "clauses": [
+          "Está prohibido usar trampas o bots y aprovechar errores del juego.",
+          "Está prohibido acosar o discriminar a otras personas, y publicar spam o contenido ilegal.",
+          "Está prohibido vender cuentas, objetos u oro por dinero real."
+        ]
+      },
+      {
+        "title": "Supervisión",
+        "clauses": [
+          "TikiTiki Studios registra el chat de los servidores oficiales y puede revisar el chat, los mensajes privados y los registros del juego ante una denuncia o un indicio de incumplimiento."
+        ]
+      },
+      {
+        "title": "Medidas sobre la cuenta",
+        "clauses": [
+          "Ante un incumplimiento, TikiTiki Studios puede eliminar publicaciones y comentarios, renombrar personajes y retirar lo obtenido de forma indebida.",
+          "También puede suspender la cuenta por un plazo determinado o de forma permanente y, en casos graves, eliminarla.",
+          "El usuario suspendido puede ver en su perfil el motivo y la duración de la suspensión.",
+          "El usuario puede pedir la revisión de una medida escribiendo a contact@vetusrex.online."
+        ]
+      },
+      {
+        "title": "Disponibilidad",
+        "clauses": [
+          "El juego está en desarrollo y se ofrece en su estado actual. Puede contener errores, interrumpirse o modificarse, y el progreso puede reiniciarse."
+        ]
+      },
+      {
+        "title": "Derechos del usuario",
+        "clauses": [
+          "El usuario puede pedir el acceso, la corrección o la eliminación de sus datos escribiendo a contact@vetusrex.online.",
+          "El usuario puede eliminar su cuenta en Mi Perfil > Opciones."
+        ]
+      },
+      {
+        "title": "Cambios en el acuerdo",
+        "clauses": [
+          "Si este acuerdo cambia, se pedirá una nueva aceptación para seguir usando la cuenta."
+        ]
+      }
+    ]
   }
 }

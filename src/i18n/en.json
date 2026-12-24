@@ -1015,63 +1015,96 @@
     "pageTitle": "Vetus Rex | User Agreement",
     "title": "User Agreement",
     "checkbox": "I have read and accept the <doc>User Agreement</doc>",
-    "gate": "It says what data we store and when we can suspend an account. If you do not accept it, you will be signed out.",
     "read": "Read the agreement",
     "accept": "I accept",
     "decline": "I do not accept",
     "failed": "Could not save. Please try again.",
-    "stored": {
-      "title": "What we store",
-      "items": [
-        "Email, username, photo and password (encrypted).",
-        "Your characters and their progress.",
-        "What you write: forum, tickets, private messages and the chat on our servers.",
-        "Your friends, your blocks and whether you are online.",
-        "Your IP address, when you connect."
-      ]
-    },
-    "purpose": {
-      "title": "What for",
-      "items": [
-        "To run the game, give support and stop cheating and abuse.",
-        "We do not sell your data or show ads.",
-        "Private messages are deleted after {{days}} days."
-      ]
-    },
-    "shared": {
-      "title": "Who else sees it",
-      "items": [
-        "The services we use: Supabase, Cloudflare, GitHub and Resend.",
-        "Your username, your forum posts and your characters in the ranking are public.",
-        "Your friends see whether you are online and, if you host a game, your IP address.",
-        "Servers run by other players have their own owner, who sees your IP address and your chat."
-      ]
-    },
-    "rules": {
-      "title": "Rules",
-      "items": [
-        "No cheats, bots or exploiting game bugs.",
-        "No harassment, discrimination, spam or illegal content.",
-        "No selling accounts, items or gold for real money."
-      ]
-    },
-    "actions": {
-      "title": "What we can do with your account",
-      "items": [
-        "Delete posts, rename characters and remove what was gained by cheating.",
-        "Suspend it for a time or permanently, or delete it in serious cases.",
-        "Review chats, messages and game logs after a report or suspected cheating.",
-        "If you think it was a mistake, write to contact@vetusrex.online."
-      ]
-    },
-    "more": {
-      "title": "Also",
-      "items": [
-        "You must be 13 or older, and have your parents' permission if you are under 16.",
-        "The game is in development: there may be bugs, downtime and progress resets.",
-        "You can delete your account in My Profile > Options, or ask us to see, correct or delete your data: contact@vetusrex.online.",
-        "If this agreement changes, we will ask you to accept it again."
-      ]
-    }
+    "updated": "Last updated: {{date}}",
+    "intro": "This agreement is between the user and TikiTiki Studios, and governs the use of the account, the website, the game Vetus Rex and its official servers.",
+    "gate": "The agreement sets out the data that is stored and the measures that may be applied to an account. If it is not accepted, you will be signed out.",
+    "sections": [
+      {
+        "title": "Acceptance",
+        "clauses": [
+          "The account may only be used if this agreement is accepted.",
+          "The user must be at least 13 years old. Users under 16 need the permission of a parent or guardian."
+        ]
+      },
+      {
+        "title": "Account",
+        "clauses": [
+          "The account is personal. The user is responsible for keeping their password secure and for the activity carried out from their account."
+        ]
+      },
+      {
+        "title": "Data stored",
+        "clauses": [
+          "Account data: email address, username, profile photo, encrypted password and preferences.",
+          "Game data: characters, progress, duel results and save history.",
+          "Communications: forum posts and comments, support tickets, private messages and chat on the official servers.",
+          "Activity: friends, blocks, online status and current game zone.",
+          "Connection: IP address, and times of joining and leaving the official servers."
+        ]
+      },
+      {
+        "title": "Use and retention of data",
+        "clauses": [
+          "Data is used to operate the game and the website, provide support, send news emails and detect breaches of this agreement. News emails can be turned off in My Profile > Options.",
+          "TikiTiki Studios does not sell the user's data or show advertising.",
+          "Private messages are deleted after {{days}} days."
+        ]
+      },
+      {
+        "title": "Third-party access to data",
+        "clauses": [
+          "TikiTiki Studios uses the services of Supabase (database and accounts), Resend (email), GitHub (website and downloads) and Cloudflare (network), which process data in order to provide those services.",
+          "The username, profile photo, forum posts and comments, and characters listed in the ranking are public.",
+          "Accepted friends can see the user's online status and zone and, when the user hosts a game, their IP address.",
+          "Servers operated by other players are not under the control of TikiTiki Studios. Their operators can see the IP address and chat of anyone who connects."
+        ]
+      },
+      {
+        "title": "Conduct",
+        "clauses": [
+          "Using cheats or bots and exploiting game bugs is prohibited.",
+          "Harassing or discriminating against others, and posting spam or illegal content, is prohibited.",
+          "Selling accounts, items or gold for real money is prohibited."
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "clauses": [
+          "TikiTiki Studios records the chat on the official servers and may review chat, private messages and game logs following a report or an indication of a breach."
+        ]
+      },
+      {
+        "title": "Account measures",
+        "clauses": [
+          "In the event of a breach, TikiTiki Studios may delete posts and comments, rename characters and remove anything improperly obtained.",
+          "It may also suspend the account for a set period or permanently and, in serious cases, delete it.",
+          "A suspended user can see the reason for the suspension and its duration in their profile.",
+          "The user may request a review of a measure by writing to contact@vetusrex.online."
+        ]
+      },
+      {
+        "title": "Availability",
+        "clauses": [
+          "The game is in development and is provided in its current state. It may contain errors, be interrupted or be modified, and progress may be reset."
+        ]
+      },
+      {
+        "title": "User rights",
+        "clauses": [
+          "The user may request access to, correction of or deletion of their data by writing to contact@vetusrex.online.",
+          "The user may delete their account in My Profile > Options."
+        ]
+      },
+      {
+        "title": "Changes to the agreement",
+        "clauses": [
+          "If this agreement changes, a new acceptance will be required to keep using the account."
+        ]
+      }
+    ]
   }
 }
