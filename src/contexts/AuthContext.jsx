@@ -4,6 +4,10 @@ import logger from '../utils/logger'
 
 const AuthContext = createContext({})
 
+// The only columns of profiles the client may read. Asking for any other one (or for *) makes the
+// database reject the whole query, updates included.
+const PROFILE_COLUMNS = 'id, username, avatar_url, role'
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [session, setSession] = useState(null)
@@ -76,13 +80,17 @@ export const AuthProvider = ({ children }) => {
     }
   }, [])
 
-  // The ban columns of profiles are not readable from the client, not even your own: this function
-  // returns only yours (the game uses it too). If it fails the profile still loads, just without the
-  // notice; the database is what stops a banned user from posting.
-  const loadBanStatus = async () => {
+  // Your own private fields (ban and email preference): this function returns only yours, the game
+  // uses it too. If it fails the profile still loads, just without them; the database is what stops
+  // a banned user from posting.
+  const loadPrivateFields = async () => {
     const { data, error } = await supabase.rpc('current_profile_status')
-    if (error) logger.error('Error loading ban status:', error)
-    return { banned_until: data?.banned_until ?? null, ban_reason: data?.ban_reason ?? null }
+    if (error) logger.error('Error loading private profile fields:', error)
+    return {
+      banned_until: data?.banned_until ?? null,
+      ban_reason: data?.ban_reason ?? null,
+      email_notifications: data?.email_notifications,
+    }
   }
 
   // Separate function to load profile
@@ -90,13 +98,13 @@ export const AuthProvider = ({ children }) => {
     try {
       logger.db('Loading profile for user', { userId })
       
-      const [{ data, error }, ban] = await Promise.all([
+      const [{ data, error }, privateFields] = await Promise.all([
         supabase
           .from('profiles')
-          .select('id, username, avatar_url, role')
+          .select(PROFILE_COLUMNS)
           .eq('id', userId)
           .single(),
-        loadBanStatus(),
+        loadPrivateFields(),
       ])
 
       if (error) {
@@ -108,7 +116,7 @@ export const AuthProvider = ({ children }) => {
         setProfile(null)
       } else {
         logger.success('Profile loaded successfully')
-        setProfile({ ...data, ...ban })
+        setProfile({ ...data, ...privateFields })
       }
     } catch (error) {
       logger.error('Exception loading profile:', error)
@@ -150,18 +158,15 @@ export const AuthProvider = ({ children }) => {
     try {
       let email = identifier
 
-      // If it doesn't look like an email, look up the email by username in profiles
+      // If it doesn't look like an email, look up the email by username (same function as the game)
       if (!identifier.includes('@')) {
-        const { data: profileData, error: lookupError } = await supabase
-          .from('profiles')
-          .select('email')
-          .eq('username', identifier)
-          .single()
+        const { data: foundEmail, error: lookupError } = await supabase
+          .rpc('get_email_by_username', { p_username: identifier })
 
-        if (lookupError || !profileData) {
+        if (lookupError || !foundEmail) {
           throw new Error('Invalid credentials')
         }
-        email = profileData.email
+        email = foundEmail
       }
 
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -210,12 +215,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const { data, error } = await supabase
         .from('profiles')
-        .update({
-          ...updates,
-          updated_at: new Date().toISOString()
-        })
+        .update(updates) // updated_at is set by the database
         .eq('id', user.id)
-        .select()
+        .select(PROFILE_COLUMNS)
         .single()
 
       if (error) throw error
@@ -232,7 +234,7 @@ export const AuthProvider = ({ children }) => {
         })
       }
 
-      setProfile((current) => ({ ...current, ...data }))
+      setProfile((current) => ({ ...current, ...updates, ...data }))
       return { data, error: null }
     } catch (error) {
       logger.error('Error updating profile:', error)

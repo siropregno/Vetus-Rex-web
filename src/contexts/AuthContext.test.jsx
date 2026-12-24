@@ -9,17 +9,19 @@ import en from '../i18n/en.json'
 import de from '../i18n/de.json'
 
 const PROFILE = { id: 'u1', username: 'aria', avatar_url: null, role: 'user' }
-const db = vi.hoisted(() => ({ rpc: vi.fn(), select: vi.fn(), updated: vi.fn() }))
+const db = vi.hoisted(() => ({ rpc: vi.fn(), select: vi.fn(), updated: vi.fn(), signIn: vi.fn() }))
 vi.mock('../lib/supabase', () => {
-  const session = { user: { id: 'u1', email: 'aria@example.com', user_metadata: {} } }
+  const session = { user: { id: 'u1', email: 'aria@example.com', user_metadata: {}, created_at: '2026-03-12T12:39:37Z' } }
   const table = {
     select: (columns) => { db.select(columns); return { eq: () => ({ single: () => db.select.result() }) } },
-    update: (values) => ({ eq: () => ({ select: () => ({ single: () => db.updated(values) }) }) }),
+    update: (values) => ({ eq: () => ({ select: (columns) => { db.select(columns ?? '*'); return { single: () => db.updated(values) } } }) }),
   }
   return { supabase: {
     auth: {
       getSession: async () => ({ data: { session }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      signInWithPassword: db.signIn,
+      updateUser: async () => ({ error: null }),
     },
     from: () => table,
     rpc: db.rpc,
@@ -31,6 +33,7 @@ const { useAuthContext } = await import('../hooks/useAuthContext')
 const { default: SupportCreate } = await import('../pages/Support/SupportCreate')
 const { default: ForumCreate } = await import('../pages/Forum/ForumCreate')
 const { default: Info } = await import('../Components/Info/Info')
+const { default: Options } = await import('../Components/Options/Options')
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -86,23 +89,84 @@ describe('ban notice', () => {
 })
 
 describe('profile', () => {
-  it('still loads when the ban status cannot be read', async () => {
+  it('still loads when the private fields cannot be read', async () => {
     db.rpc.mockResolvedValue({ data: null, error: { code: '42501', message: 'permission denied' } })
     await mount(<SupportCreate />)
     expect(auth.profile).toMatchObject({ username: 'aria', role: 'user', banned_until: null })
     expect(notice()).toBeNull()
   })
 
-  it('never asks the table for the ban columns: the database rejects the whole query', async () => {
-    await mount(null)
-    expect(db.select.mock.calls.flat().join()).not.toMatch(/ban|\*/)
+  it('shows since when you are a member', async () => {
+    await mount(<Info />)
+    const expected = new Date('2026-03-12T12:39:37Z').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+    expect(host.querySelector('.account-info .value').textContent).toBe(expected)
   })
 
-  it('keeps the ban after editing the profile', async () => {
+  it('only asks for readable columns, when loading and when saving', async () => {
+    db.updated.mockResolvedValue({ data: PROFILE, error: null })
+    await mount(null)
+    await act(async () => { await auth.updateProfile({ avatar_url: null }) })
+    expect(db.select.mock.calls.flat()).toEqual(Array(2).fill('id, username, avatar_url, role'))
+  })
+
+  it('saves only what changed and keeps the ban', async () => {
     db.rpc.mockResolvedValue(status(FOREVER, 'trampa'))
     db.updated.mockResolvedValue({ data: { ...PROFILE, username: 'nueva' }, error: null })
     await mount(null)
-    await act(async () => { await auth.updateProfile({ avatar_url: null }) })
+    await act(async () => { await auth.updateProfile({ username: 'nueva', full_name: 'nueva' }) })
+    expect(db.updated).toHaveBeenCalledWith({ username: 'nueva', full_name: 'nueva' })
     expect(auth.profile).toMatchObject({ username: 'nueva', banned_until: FOREVER, ban_reason: 'trampa' })
+  })
+})
+
+describe('news email switch', () => {
+  const toggle = () => host.querySelector('.toggle-switch input')
+
+  it('shows the saved preference and stays where you leave it', async () => {
+    db.rpc.mockResolvedValue({ data: { banned_until: null, ban_reason: null, role: 'user', email_notifications: false }, error: null })
+    db.updated.mockResolvedValue({ data: PROFILE, error: null })
+    await mount(<Options />)
+    expect(toggle().checked).toBe(false)
+    await act(async () => { toggle().click() })
+    expect(db.updated).toHaveBeenCalledWith({ email_notifications: true })
+    expect(toggle().checked).toBe(true)
+  })
+
+  it('goes back if the save fails', async () => {
+    db.updated.mockResolvedValue({ data: null, error: { code: '42501', message: 'permission denied' } })
+    await mount(<Options />)
+    await act(async () => { toggle().click() })
+    expect(toggle().checked).toBe(true)
+  })
+})
+
+describe('sign in', () => {
+  const signIn = async (who) => { let result; await act(async () => { result = await auth.signIn(who, 'secret') }); return result }
+  beforeEach(async () => {
+    db.signIn.mockResolvedValue({ data: {}, error: null })
+    await mount(null)
+    db.rpc.mockClear()
+  })
+
+  it('finds the email of a username', async () => {
+    db.rpc.mockResolvedValue({ data: 'aria@example.com', error: null })
+    expect((await signIn('aria')).error).toBeNull()
+    expect(db.rpc).toHaveBeenCalledWith('get_email_by_username', { p_username: 'aria' })
+    expect(db.signIn).toHaveBeenCalledWith({ email: 'aria@example.com', password: 'secret' })
+  })
+
+  it('goes straight in with an email', async () => {
+    await signIn('aria@example.com')
+    expect(db.rpc).not.toHaveBeenCalled()
+    expect(db.signIn).toHaveBeenCalledWith({ email: 'aria@example.com', password: 'secret' })
+  })
+
+  it('gives the same error for an unknown username as for a wrong password', async () => {
+    db.rpc.mockResolvedValue({ data: null, error: null })
+    const unknown = await signIn('nadie')
+    expect(db.signIn).not.toHaveBeenCalled()
+    db.rpc.mockResolvedValue({ data: 'aria@example.com', error: null })
+    db.signIn.mockResolvedValue({ data: null, error: { message: 'x' } })
+    expect((await signIn('aria')).error.message).toBe(unknown.error.message)
   })
 })

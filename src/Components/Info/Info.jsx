@@ -298,7 +298,7 @@ const Info = () => {
       <div className="account-info">
         <div className="info-item">
           <span className="label">{t('info.memberSince')}</span>
-          <span className="value">{formatDate(profile?.created_at)}</span>
+          <span className="value">{formatDate(user?.created_at)}</span>
         </div>
       </div>
 
