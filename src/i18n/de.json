@@ -398,7 +398,7 @@
       "linux": "{{distros}} oder neuer, 64 Bit"
     },
     "graphicsLabel": "Grafikkarte",
-    "graphics": "Mit Vulkan-Unterstützung (die meisten seit 2016)",
+    "graphics": "Vulkan (2016+)",
     "spaceLabel": "Speicherplatz",
     "space": "{{gb}} GB frei",
     "note": {

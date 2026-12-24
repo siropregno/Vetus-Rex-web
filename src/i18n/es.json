@@ -398,7 +398,7 @@
       "linux": "{{distros}} o más nuevos, de 64 bits"
     },
     "graphicsLabel": "Placa de video",
-    "graphics": "Compatible con Vulkan (casi todas desde 2016)",
+    "graphics": "Vulkan (2016+)",
     "spaceLabel": "Espacio",
     "space": "{{gb}} GB libre",
     "note": {

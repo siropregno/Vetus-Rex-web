@@ -398,7 +398,7 @@
       "linux": "{{distros}} or newer, 64-bit"
     },
     "graphicsLabel": "Graphics card",
-    "graphics": "Vulkan support (most cards since 2016)",
+    "graphics": "Vulkan (2016+)",
     "spaceLabel": "Storage",
     "space": "{{gb}} GB free",
     "note": {
