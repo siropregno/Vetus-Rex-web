@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
-import { getRanking, getUserCharacters } from '../../lib/database'
+import { getDuelRanking, getRanking, getUserCharacters } from '../../lib/database'
 import { RANKING_TAGS } from '../../utils/helpers'
+import { myRankingRows } from './rankingRows'
 import './Ranking.css'
 
 const Ranking = () => {
@@ -13,12 +14,16 @@ const Ranking = () => {
   const [myCharacters, setMyCharacters] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const wantedTag = useRef(activeTag)
 
   useEffect(() => { document.title = t('ranking.pageTitle') }, [t])
 
   const fetchRanking = useCallback(async (sortBy) => {
+    wantedTag.current = sortBy
     setLoading(true)
-    const { data, error: fetchError } = await getRanking(sortBy)
+    const { data, error: fetchError } = sortBy === 'duels' ? await getDuelRanking() : await getRanking(sortBy)
+    // Si mientras tanto se eligió otra pestaña, esta respuesta ya no va.
+    if (wantedTag.current !== sortBy) return
     if (fetchError) {
       setError(t('ranking.failedToLoad'))
     } else {
@@ -39,14 +44,14 @@ const Ranking = () => {
     })
   }, [isAuthenticated, user?.id])
 
-  const getValue = (char) => (activeTag === 'experience' ? char.experience : char.gold) || 0
+  const isDuels = activeTag === 'duels'
 
-  const getPosition = (playerName) => {
-    const idx = characters.findIndex(c => c.player_name === playerName)
-    return idx >= 0 ? idx + 1 : null
-  }
+  const valueText = (row) => (isDuels
+    ? t('ranking.duelsWon', { count: row.duels_won || 0 })
+    : (row[activeTag] || 0).toLocaleString())
 
   const top10 = characters.slice(0, 10)
+  const myRows = myRankingRows(activeTag, characters, myCharacters)
 
   return (
     <>
@@ -84,10 +89,11 @@ const Ranking = () => {
           </div>
         ) : characters.length === 0 ? (
           <div className="empty-state">
-            <p>{t('ranking.noCharacters')}</p>
+            <p>{t(isDuels ? 'ranking.noDuels' : 'ranking.noCharacters')}</p>
           </div>
         ) : (
           <>
+            {isDuels && <p className="ranking-note">{t('ranking.duelsNote')}</p>}
             <div className="ranking-list">
               {top10.map((char, index) => (
                 <div key={index} className={`ranking-item${index < 3 ? ` top-${index + 1}` : ''}`}>
@@ -99,28 +105,25 @@ const Ranking = () => {
                     </div>
                   </div>
                   <div className="ranking-right">
-                    <p className="ranking-value">{getValue(char).toLocaleString()}</p>
+                    <p className="ranking-value">{valueText(char)}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {isAuthenticated && myCharacters.length > 0 && (
+            {isAuthenticated && myRows.length > 0 && (
               <div className="my-chars-section">
                 <h2 className="my-chars-title">{t('ranking.myCharacters')}</h2>
                 <div className="my-chars-list">
-                  {myCharacters.map((char) => {
-                    const pos = getPosition(char.player_name)
-                    return (
-                      <div key={char.id} className="my-chars-row">
-                        <p className='my-chars-name'>{char.player_name} (Lvl. {char.level})</p>
-                        <div className="my-chars-sep"></div>
-                        <p>{getValue(char).toLocaleString()}</p>
-                        <div className="my-chars-sep"></div>
-                        <p className={`${pos ? '' : 'not-listed'}`}>{pos ? `#${pos}` : t('ranking.notListed')}</p>
-                      </div>
-                    )
-                  })}
+                  {myRows.map(({ char, row, position }) => (
+                    <div key={char.id} className="my-chars-row">
+                      <p className='my-chars-name'>{char.player_name} (Lvl. {char.level})</p>
+                      <div className="my-chars-sep"></div>
+                      <p>{valueText(row)}</p>
+                      <div className="my-chars-sep"></div>
+                      <p className={`${position ? '' : 'not-listed'}`}>{position ? `#${position}` : t('ranking.notListed')}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}

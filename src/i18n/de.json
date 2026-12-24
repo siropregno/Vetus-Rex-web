@@ -377,11 +377,16 @@
     "retry": "Erneut versuchen",
     "noCharacters": "Keine Charaktere gefunden.",
     "myCharacters": "Meine Charaktere",
-    "notListed": "Nicht gelistet"
+    "notListed": "Nicht gelistet",
+    "duelsWon_one": "{{count}} gewonnen",
+    "duelsWon_other": "{{count}} gewonnen",
+    "noDuels": "Noch keine gewonnenen Duelle.",
+    "duelsNote": "Gezählt werden Duelle auf dem offiziellen Server."
   },
   "rankingTags": {
     "gold": "Gold",
-    "experience": "Erfahrung"
+    "experience": "Erfahrung",
+    "duels": "Duelle"
   },
   "downloads": {
     "pageTitle": "Vetus Rex | Downloads",

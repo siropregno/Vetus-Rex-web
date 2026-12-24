@@ -110,6 +110,7 @@ export const getAuthorName = (profile) => profile?.username || 'Unknown'
 export const RANKING_TAGS = {
   gold: { label: 'rankingTags.gold', color: '#f59e0b' },
   experience: { label: 'rankingTags.experience', color: '#3b82f6' },
+  duels: { label: 'rankingTags.duels', color: '#ef4444' },
 }
 
 /**
