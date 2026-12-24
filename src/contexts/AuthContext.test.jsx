@@ -102,6 +102,13 @@ describe('profile', () => {
     expect(host.querySelector('.account-info .value').textContent).toBe(expected)
   })
 
+  it('shows the username and the email, and only lets you change the photo', async () => {
+    await mount(<Info />)
+    expect([...host.querySelectorAll('.field-value')].map((f) => f.textContent)).toEqual(['aria@example.com', 'aria'])
+    expect([...host.querySelectorAll('input')].map((i) => i.type)).toEqual(['file'])
+    expect(host.querySelectorAll('form, button')).toHaveLength(0)
+  })
+
   it('only asks for readable columns, when loading and when saving', async () => {
     db.updated.mockResolvedValue({ data: PROFILE, error: null })
     await mount(null)
@@ -111,11 +118,11 @@ describe('profile', () => {
 
   it('saves only what changed and keeps the ban', async () => {
     db.rpc.mockResolvedValue(status(FOREVER, 'trampa'))
-    db.updated.mockResolvedValue({ data: { ...PROFILE, username: 'nueva' }, error: null })
+    db.updated.mockResolvedValue({ data: { ...PROFILE, avatar_url: 'foto.png' }, error: null })
     await mount(null)
-    await act(async () => { await auth.updateProfile({ username: 'nueva', full_name: 'nueva' }) })
-    expect(db.updated).toHaveBeenCalledWith({ username: 'nueva', full_name: 'nueva' })
-    expect(auth.profile).toMatchObject({ username: 'nueva', banned_until: FOREVER, ban_reason: 'trampa' })
+    await act(async () => { await auth.updateProfile({ avatar_url: 'foto.png' }) })
+    expect(db.updated).toHaveBeenCalledWith({ avatar_url: 'foto.png' })
+    expect(auth.profile).toMatchObject({ avatar_url: 'foto.png', banned_until: FOREVER, ban_reason: 'trampa' })
   })
 })
 
