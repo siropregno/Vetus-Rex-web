@@ -3,7 +3,7 @@ import logger from '../utils/logger'
 import DOMPurify from 'dompurify'
 import { FORUM_CATEGORIES, NEWS_TAGS, TICKET_TAGS, TICKET_PRIORITIES, TICKET_STATUSES } from '../utils/helpers'
 import { validateNewsI18n, sanitizeI18nContent, MAX_NEWS_TITLE_LEN, MAX_NEWS_CONTENT_LEN } from './newsValidation'
-import { createFriendsApi } from './friends'
+import { createFriendsApi, isMissingFunction } from './friends'
 import { CHARACTER_COLUMNS } from './companion'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
@@ -365,6 +365,26 @@ export const getRanking = async (sortBy = 'gold') => {
     return { data: sorted, error: null }
   } catch (error) {
     logger.error('Unexpected error fetching ranking:', error)
+    return { data: null, error }
+  }
+}
+
+/**
+ * Ranking de duelos (migración 0018 del juego): [{ player_name, level, duels_won, is_mine }],
+ * ya ordenado por la base. Solo cuentan los duelos del servidor oficial. Si la base todavía no tiene la
+ * función, la lista viene vacía.
+ */
+export const getDuelRanking = async (client = supabase) => {
+  try {
+    const { data, error, status } = await client.rpc('get_duel_ranking')
+    if (error) {
+      if (isMissingFunction(error, status)) return { data: [], error: null }
+      logger.error('Error fetching duel ranking:', error)
+      return { data: null, error }
+    }
+    return { data: data || [], error: null }
+  } catch (error) {
+    logger.error('Unexpected error fetching duel ranking:', error)
     return { data: null, error }
   }
 }
