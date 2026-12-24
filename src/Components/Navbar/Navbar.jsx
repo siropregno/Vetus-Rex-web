@@ -190,6 +190,10 @@ const Navbar = () => {
                       )}
                     </button>
                     <div className="dropdown-divider"></div>
+                    <button onClick={() => { navigate(langPath('/companion')); setIsMenuOpen(false); }} className="dropdown-item">
+                      {t('companion.title')}
+                    </button>
+                    <div className="dropdown-divider"></div>
                     <button onClick={() => { navigate(langPath('/support')); setIsMenuOpen(false); }} className="dropdown-item">
                       {t('nav.support')}
                     </button>

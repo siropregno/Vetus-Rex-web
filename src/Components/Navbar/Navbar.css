@@ -474,7 +474,10 @@
     background: rgba(5, 4, 3, 0.94);
     backdrop-filter: blur(16px);
     flex-direction: column;
-    justify-content: center;
+    /* En pantallas bajas no entra todo: se desplaza, y empieza debajo del logo y la cruz */
+    justify-content: safe center;
+    overflow-y: auto;
+    padding-block: 64px var(--space-lg);
     align-items: center;
     gap: var(--space-xl);
     z-index: calc(var(--z-sticky) + 1);

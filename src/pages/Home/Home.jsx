@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import DOMPurify from 'dompurify'
 import { getLatestNews } from '../../lib/database'
 import NewsCard from '../../Components/NewsCard/NewsCard'
 import Separator from '../../Components/Separator/Separator'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import { faCrosshairs, faEarthAmericas, faGift } from '@fortawesome/free-solid-svg-icons'
 import { langPath } from '../../utils/helpers'
+import { DISCORD_URL } from '../../lib/discord'
 import logger from '../../utils/logger'
 import bannerImage from '../../assets/banner1.png'
 import './Home.css'
@@ -48,6 +51,14 @@ const Home = () => {
             <p className="home-banner-text">
               {t('home.bannerText')}
             </p>
+            <div className="home-banner-actions">
+              <Link to={langPath('/downloads')} className="button-a home-banner-cta">
+                {t('home.bannerCta')}
+              </Link>
+              <a href={DISCORD_URL} className="button-discord home-banner-cta" target="_blank" rel="noopener noreferrer">
+                <FontAwesomeIcon icon={faDiscord} /> Discord
+              </a>
+            </div>
           </div>
         </div>
       </section>

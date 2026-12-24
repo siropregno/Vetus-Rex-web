@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "eval:downloads": "node scripts/check_downloads.mjs",
-    "eval:studio": "node scripts/check_studio.mjs"
+    "eval:studio": "node scripts/check_studio.mjs",
+    "eval:discord": "node scripts/check_discord.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",

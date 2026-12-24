@@ -73,8 +73,12 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
             <input
-              type="email"
+              type="text"
               name="email"
+              inputMode="email"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
               value={formData.email}
               onChange={handleChange}
               className="input-field"
@@ -88,6 +92,7 @@ const Login = () => {
             <input
               type="password"
               name="password"
+              autoComplete="current-password"
               value={formData.password}
               onChange={handleChange}
               className="input-field"
