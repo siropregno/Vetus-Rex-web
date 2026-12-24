@@ -76,16 +76,28 @@ export const AuthProvider = ({ children }) => {
     }
   }, [])
 
+  // The ban columns of profiles are not readable from the client, not even your own: this function
+  // returns only yours (the game uses it too). If it fails the profile still loads, just without the
+  // notice; the database is what stops a banned user from posting.
+  const loadBanStatus = async () => {
+    const { data, error } = await supabase.rpc('current_profile_status')
+    if (error) logger.error('Error loading ban status:', error)
+    return { banned_until: data?.banned_until ?? null, ban_reason: data?.ban_reason ?? null }
+  }
+
   // Separate function to load profile
   const loadUserProfile = async (userId) => {
     try {
       logger.db('Loading profile for user', { userId })
       
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, username, avatar_url, role')
-        .eq('id', userId)
-        .single()
+      const [{ data, error }, ban] = await Promise.all([
+        supabase
+          .from('profiles')
+          .select('id, username, avatar_url, role')
+          .eq('id', userId)
+          .single(),
+        loadBanStatus(),
+      ])
 
       if (error) {
         if (error.code === 'PGRST116') {
@@ -96,7 +108,7 @@ export const AuthProvider = ({ children }) => {
         setProfile(null)
       } else {
         logger.success('Profile loaded successfully')
-        setProfile(data)
+        setProfile({ ...data, ...ban })
       }
     } catch (error) {
       logger.error('Exception loading profile:', error)
@@ -220,7 +232,7 @@ export const AuthProvider = ({ children }) => {
         })
       }
 
-      setProfile(data)
+      setProfile((current) => ({ ...current, ...data }))
       return { data, error: null }
     } catch (error) {
       logger.error('Error updating profile:', error)
