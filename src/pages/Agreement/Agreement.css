@@ -1,0 +1,19 @@
+/* Tarjetas de las reglas del foro, con una lista en vez de un párrafo */
+.agreement-section {
+  align-items: flex-start;
+}
+
+.agreement-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--light-grey);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.agreement-section li::marker {
+  color: var(--bronze);
+}

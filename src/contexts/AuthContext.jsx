@@ -1,6 +1,7 @@
 import React, { createContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import logger from '../utils/logger'
+import { acceptance } from '../lib/agreement'
 
 const AuthContext = createContext({})
 
@@ -126,7 +127,7 @@ export const AuthProvider = ({ children }) => {
     logger.db('loadUserProfile completed')
   }
 
-  // Register new user
+  // Register new user. The form does not submit without accepting the user agreement.
   const signUp = async (email, password, userData = {}) => {
     setLoading(true)
     try {
@@ -137,7 +138,8 @@ export const AuthProvider = ({ children }) => {
           data: {
             full_name: userData.username || '',
             username: userData.username || '',
-            avatar_url: userData.avatarUrl || ''
+            avatar_url: userData.avatarUrl || '',
+            ...acceptance()
           }
         }
       })
@@ -206,6 +208,19 @@ export const AuthProvider = ({ children }) => {
     }
     
     return { error: null }
+  }
+
+  // Save in the account that it accepted the current user agreement
+  const acceptAgreement = async () => {
+    try {
+      const { data, error } = await supabase.auth.updateUser({ data: acceptance() })
+      if (error) throw error
+      setUser(data.user)
+      return { error: null }
+    } catch (error) {
+      logger.error('Error accepting the agreement:', error)
+      return { error }
+    }
   }
 
   // Update user profile
@@ -354,6 +369,7 @@ export const AuthProvider = ({ children }) => {
     signUp,
     signIn,
     signOut,
+    acceptAgreement,
     updateProfile,
     uploadAvatar,
     deleteAvatar,

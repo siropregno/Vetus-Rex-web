@@ -28,6 +28,8 @@ import AdminUserDetail from './pages/Admin/AdminUserDetail'
 import AdminLog from './pages/Admin/AdminLog'
 import AdminTickets from './pages/Admin/AdminTickets'
 import AdminTicketDetail from './pages/Admin/AdminTicketDetail'
+import Agreement from './pages/Agreement/Agreement'
+import AgreementGate from './Components/AgreementGate/AgreementGate'
 import Support from './pages/Support/Support'
 import SupportCreate from './pages/Support/SupportCreate'
 import SupportDetail from './pages/Support/SupportDetail'
@@ -119,6 +121,7 @@ function AppContent() {
                 <Route path="forum/:id" element={<ForumDetail />} />
                 <Route path="support" element={<Support />} />
                 <Route path="support/create" element={<SupportCreate />} />
+                <Route path="agreement" element={<Agreement />} />
                 <Route path="support/:id" element={<SupportDetail />} />
               </Route>
             </Route>
@@ -157,6 +160,7 @@ function AppContent() {
                   <a href={wikiUrl()} target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
                   <a href={`/${getLang()}/companion`}>{t('companion.title')}</a>
                   <a href={`/${getLang()}/support`}>{t('nav.support')}</a>
+                  <a href={`/${getLang()}/agreement`}>{t('agreement.title')}</a>
                 </nav>
               </div>
             </div>
@@ -168,6 +172,7 @@ function AppContent() {
           </div>
         </footer>
       )}
+      <AgreementGate />
     </div>
   )
 }

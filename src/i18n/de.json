@@ -1010,5 +1010,68 @@
       "on": "Es hat begonnen.",
       "back": "Wieder ab dem {{date}}."
     }
+  },
+  "agreement": {
+    "pageTitle": "Vetus Rex | Nutzungsvereinbarung",
+    "title": "Nutzungsvereinbarung",
+    "checkbox": "Ich habe die <doc>Nutzungsvereinbarung</doc> gelesen und akzeptiere sie",
+    "gate": "Sie erklärt, welche Daten wir speichern und wann wir ein Konto sperren können. Wenn du sie nicht akzeptierst, wirst du abgemeldet.",
+    "read": "Vereinbarung lesen",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen",
+    "failed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+    "stored": {
+      "title": "Was wir speichern",
+      "items": [
+        "E-Mail, Benutzername, Foto und Passwort (verschlüsselt).",
+        "Deine Charaktere und ihren Fortschritt.",
+        "Was du schreibst: Forum, Tickets, private Nachrichten und den Chat auf unseren Servern.",
+        "Deine Freunde, deine Blockierungen und ob du online bist.",
+        "Deine IP-Adresse, wenn du dich verbindest."
+      ]
+    },
+    "purpose": {
+      "title": "Wofür",
+      "items": [
+        "Um das Spiel zu betreiben, Support zu leisten und Betrug und Missbrauch zu stoppen.",
+        "Wir verkaufen deine Daten nicht und zeigen keine Werbung.",
+        "Private Nachrichten werden nach {{days}} Tagen gelöscht."
+      ]
+    },
+    "shared": {
+      "title": "Wer sie noch sieht",
+      "items": [
+        "Die Dienste, die wir nutzen: Supabase, Cloudflare, GitHub und Resend.",
+        "Öffentlich sind dein Benutzername, deine Forenbeiträge und deine Charaktere im Ranking.",
+        "Deine Freunde sehen, ob du online bist, und deine IP-Adresse, wenn du ein Spiel hostest.",
+        "Server anderer Spieler haben eigene Betreiber, die deine IP-Adresse und deinen Chat sehen."
+      ]
+    },
+    "rules": {
+      "title": "Regeln",
+      "items": [
+        "Keine Cheats, Bots oder das Ausnutzen von Spielfehlern.",
+        "Keine Belästigung, Diskriminierung, kein Spam und keine illegalen Inhalte.",
+        "Kein Verkauf von Konten, Gegenständen oder Gold gegen echtes Geld."
+      ]
+    },
+    "actions": {
+      "title": "Was wir mit deinem Konto tun können",
+      "items": [
+        "Beiträge löschen, Charaktere umbenennen und durch Betrug Erlangtes entfernen.",
+        "Es zeitweise oder dauerhaft sperren oder in schweren Fällen löschen.",
+        "Chats, Nachrichten und Spielprotokolle nach einer Meldung oder bei Betrugsverdacht prüfen.",
+        "Wenn du das für einen Fehler hältst, schreib an contact@vetusrex.online."
+      ]
+    },
+    "more": {
+      "title": "Außerdem",
+      "items": [
+        "Du musst mindestens 13 Jahre alt sein und unter 16 die Erlaubnis deiner Eltern haben.",
+        "Das Spiel ist in Entwicklung: Fehler, Ausfälle und das Zurücksetzen des Fortschritts sind möglich.",
+        "Du kannst dein Konto unter Mein Profil > Optionen löschen oder deine Daten einsehen, korrigieren oder löschen lassen: contact@vetusrex.online.",
+        "Wenn sich diese Vereinbarung ändert, bitten wir dich erneut um deine Zustimmung."
+      ]
+    }
   }
 }

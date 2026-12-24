@@ -1010,5 +1010,68 @@
       "on": "Ya empezó.",
       "back": "Vuelve el {{date}}."
     }
+  },
+  "agreement": {
+    "pageTitle": "Vetus Rex | Acuerdo de usuario",
+    "title": "Acuerdo de usuario",
+    "checkbox": "Leí y acepto el <doc>Acuerdo de usuario</doc>",
+    "gate": "Dice qué datos guardamos y cuándo podemos suspender una cuenta. Si no lo aceptás, se cierra tu sesión.",
+    "read": "Leer el acuerdo",
+    "accept": "Acepto",
+    "decline": "No acepto",
+    "failed": "No se pudo guardar. Probá de nuevo.",
+    "stored": {
+      "title": "Qué guardamos",
+      "items": [
+        "Email, usuario, foto y contraseña (cifrada).",
+        "Tus personajes y su progreso.",
+        "Lo que escribís: foro, tickets, mensajes privados y el chat de nuestros servidores.",
+        "Tus amigos, tus bloqueos y si estás conectado.",
+        "Tu IP, al conectarte."
+      ]
+    },
+    "purpose": {
+      "title": "Para qué",
+      "items": [
+        "Para que el juego funcione, dar soporte y frenar trampas y abusos.",
+        "No vendemos tus datos ni mostramos publicidad.",
+        "Los mensajes privados se borran a los {{days}} días."
+      ]
+    },
+    "shared": {
+      "title": "Quién más los ve",
+      "items": [
+        "Los servicios que usamos: Supabase, Cloudflare, GitHub y Resend.",
+        "Son públicos tu usuario, lo que publicás en el foro y tus personajes en el ranking.",
+        "Tus amigos ven si estás conectado y, si abrís una partida, tu IP.",
+        "Los servidores de otros jugadores tienen su propio dueño, que ve tu IP y tu chat."
+      ]
+    },
+    "rules": {
+      "title": "Reglas",
+      "items": [
+        "Sin trampas, bots ni abuso de errores del juego.",
+        "Sin acoso, discriminación, spam ni contenido ilegal.",
+        "Sin vender cuentas, objetos ni oro por dinero real."
+      ]
+    },
+    "actions": {
+      "title": "Qué podemos hacer con tu cuenta",
+      "items": [
+        "Borrar publicaciones, renombrar personajes y quitar lo conseguido con trampas.",
+        "Suspenderla por un tiempo o para siempre, o eliminarla en casos graves.",
+        "Revisar chats, mensajes y registros del juego ante una denuncia o sospecha de trampa.",
+        "Si creés que fue un error, escribinos a contact@vetusrex.online."
+      ]
+    },
+    "more": {
+      "title": "Además",
+      "items": [
+        "Tenés que tener 13 años o más, y permiso de tus padres si sos menor de 16.",
+        "El juego está en desarrollo: puede haber errores, caídas y reinicios de progreso.",
+        "Podés eliminar tu cuenta en Mi Perfil > Opciones, o pedirnos ver, corregir o borrar tus datos: contact@vetusrex.online.",
+        "Si este acuerdo cambia, te vamos a pedir que lo aceptes de nuevo."
+      ]
+    }
   }
 }

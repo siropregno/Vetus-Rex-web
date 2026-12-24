@@ -1010,5 +1010,68 @@
       "on": "It has started.",
       "back": "Back on {{date}}."
     }
+  },
+  "agreement": {
+    "pageTitle": "Vetus Rex | User Agreement",
+    "title": "User Agreement",
+    "checkbox": "I have read and accept the <doc>User Agreement</doc>",
+    "gate": "It says what data we store and when we can suspend an account. If you do not accept it, you will be signed out.",
+    "read": "Read the agreement",
+    "accept": "I accept",
+    "decline": "I do not accept",
+    "failed": "Could not save. Please try again.",
+    "stored": {
+      "title": "What we store",
+      "items": [
+        "Email, username, photo and password (encrypted).",
+        "Your characters and their progress.",
+        "What you write: forum, tickets, private messages and the chat on our servers.",
+        "Your friends, your blocks and whether you are online.",
+        "Your IP address, when you connect."
+      ]
+    },
+    "purpose": {
+      "title": "What for",
+      "items": [
+        "To run the game, give support and stop cheating and abuse.",
+        "We do not sell your data or show ads.",
+        "Private messages are deleted after {{days}} days."
+      ]
+    },
+    "shared": {
+      "title": "Who else sees it",
+      "items": [
+        "The services we use: Supabase, Cloudflare, GitHub and Resend.",
+        "Your username, your forum posts and your characters in the ranking are public.",
+        "Your friends see whether you are online and, if you host a game, your IP address.",
+        "Servers run by other players have their own owner, who sees your IP address and your chat."
+      ]
+    },
+    "rules": {
+      "title": "Rules",
+      "items": [
+        "No cheats, bots or exploiting game bugs.",
+        "No harassment, discrimination, spam or illegal content.",
+        "No selling accounts, items or gold for real money."
+      ]
+    },
+    "actions": {
+      "title": "What we can do with your account",
+      "items": [
+        "Delete posts, rename characters and remove what was gained by cheating.",
+        "Suspend it for a time or permanently, or delete it in serious cases.",
+        "Review chats, messages and game logs after a report or suspected cheating.",
+        "If you think it was a mistake, write to contact@vetusrex.online."
+      ]
+    },
+    "more": {
+      "title": "Also",
+      "items": [
+        "You must be 13 or older, and have your parents' permission if you are under 16.",
+        "The game is in development: there may be bugs, downtime and progress resets.",
+        "You can delete your account in My Profile > Options, or ask us to see, correct or delete your data: contact@vetusrex.online.",
+        "If this agreement changes, we will ask you to accept it again."
+      ]
+    }
   }
 }

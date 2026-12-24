@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { langPath, nextPath, withNext } from '../../utils/helpers'
 import logger from '../../utils/logger'
@@ -134,6 +134,13 @@ const Register = () => {
               {t('register.passwordHelp')}
             </small>
           </div>
+
+          <label className="register-agreement">
+            <input type="checkbox" name="agreement" required disabled={loading} />
+            <span>
+              <Trans i18nKey="agreement.checkbox" components={{ doc: <a href={langPath('/agreement')} target="_blank" rel="noopener noreferrer" /> }} />
+            </span>
+          </label>
 
           {error && (
             <div className="error-message" role="alert" aria-live="polite">
