@@ -1012,21 +1012,21 @@
     }
   },
   "agreement": {
-    "pageTitle": "Vetus Rex | Acuerdo de usuario",
-    "title": "Acuerdo de usuario",
-    "checkbox": "Leí y acepto el <doc>Acuerdo de usuario</doc>",
-    "read": "Leer el acuerdo",
+    "pageTitle": "Vetus Rex | Términos y condiciones",
+    "title": "Términos y condiciones",
+    "checkbox": "Leí y acepto los <doc>Términos y condiciones</doc>",
+    "read": "Leer los términos",
     "accept": "Acepto",
     "decline": "No acepto",
     "failed": "No se pudo guardar. Probá de nuevo.",
     "updated": "Última actualización: {{date}}",
-    "intro": "Este acuerdo se celebra entre el usuario y TikiTiki Studios, y regula el uso de la cuenta, el sitio web, el juego Vetus Rex y sus servidores oficiales.",
-    "gate": "El acuerdo detalla los datos que se almacenan y las medidas que pueden aplicarse a una cuenta. Si no se acepta, se cierra la sesión.",
+    "intro": "Estos términos se acuerdan entre el usuario y TikiTiki Studios, y regulan el uso de la cuenta, el sitio web, el juego Vetus Rex y sus servidores oficiales.",
+    "gate": "Detallan los datos que se almacenan y las medidas que pueden aplicarse a una cuenta. Si no se aceptan, se cierra la sesión.",
     "sections": [
       {
         "title": "Aceptación",
         "clauses": [
-          "La cuenta solo puede usarse si se acepta este acuerdo.",
+          "La cuenta solo puede usarse si se aceptan estos términos.",
           "El usuario debe tener al menos 13 años. Si es menor de 16, necesita la autorización de su madre, padre o tutor."
         ]
       },
@@ -1049,7 +1049,7 @@
       {
         "title": "Uso y conservación de los datos",
         "clauses": [
-          "Los datos se usan para operar el juego y el sitio, dar soporte, enviar correos de novedades y detectar incumplimientos de este acuerdo. Los correos de novedades pueden desactivarse en Mi Perfil > Opciones.",
+          "Los datos se usan para operar el juego y el sitio, dar soporte, enviar correos de novedades y detectar incumplimientos de estos términos. Los correos de novedades pueden desactivarse en Mi Perfil > Opciones.",
           "TikiTiki Studios no vende los datos del usuario ni muestra publicidad.",
           "Los mensajes privados se eliminan a los {{days}} días."
         ]
@@ -1100,9 +1100,9 @@
         ]
       },
       {
-        "title": "Cambios en el acuerdo",
+        "title": "Cambios en los términos",
         "clauses": [
-          "Si este acuerdo cambia, se pedirá una nueva aceptación para seguir usando la cuenta."
+          "Si estos términos cambian, se pedirá una nueva aceptación para seguir usando la cuenta."
         ]
       }
     ]

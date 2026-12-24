@@ -17,7 +17,7 @@ describe.each([['es', es], ['en', en], ['de', de]])('user agreement in %s', (lan
   let page
   beforeEach(async () => {
     await i18n.changeLanguage(lang)
-    window.history.pushState({}, '', `/${lang}/agreement`)
+    window.history.pushState({}, '', `/${lang}/terms`)
     page = document.createElement('div')
     page.innerHTML = renderToStaticMarkup(<App />)
   })
@@ -46,9 +46,10 @@ describe.each([['es', es], ['en', en], ['de', de]])('user agreement in %s', (lan
     expect(text).toContain('TikiTiki Studios')
     expect(text).toContain('90')
     expect(text).not.toContain('{{')
+    expect(text).not.toMatch(/acuerdo\b|agreement|vereinbarung/i)
   })
 
   it('is linked in the footer', () => {
-    expect(page.querySelector(`.footer-links a[href="/${lang}/agreement"]`).textContent).toBe(messages.agreement.title)
+    expect(page.querySelector(`.footer-links a[href="/${lang}/terms"]`).textContent).toBe(messages.agreement.title)
   })
 })

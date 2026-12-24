@@ -1,4 +1,4 @@
-// Revisa que el acuerdo de usuario siga diciendo la verdad sobre lo que guarda la base: compara con las
+// Revisa que los términos y condiciones sigan diciendo la verdad sobre lo que guarda la base: compara con las
 // migraciones del repo del juego (al lado de este, o la carpeta que se le pase).
 //   npm run eval:agreement [-- ruta/a/supabase/migrations]
 import { readFileSync, readdirSync } from 'node:fs'

@@ -1,5 +1,5 @@
 /**
- * Acuerdo de usuario. Los textos están en src/i18n (agreement) y la página en src/pages/Agreement.
+ * Términos y condiciones (/terms). Los textos están en src/i18n (agreement) y la página en src/pages/Agreement.
  * Si cambia algo de fondo (qué se guarda, qué se puede hacer con una cuenta), poner la fecha nueva:
  * a todos se les vuelve a pedir que lo acepten.
  */

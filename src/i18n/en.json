@@ -1012,21 +1012,21 @@
     }
   },
   "agreement": {
-    "pageTitle": "Vetus Rex | User Agreement",
-    "title": "User Agreement",
-    "checkbox": "I have read and accept the <doc>User Agreement</doc>",
-    "read": "Read the agreement",
+    "pageTitle": "Vetus Rex | Terms and Conditions",
+    "title": "Terms and Conditions",
+    "checkbox": "I have read and accept the <doc>Terms and Conditions</doc>",
+    "read": "Read the terms",
     "accept": "I accept",
     "decline": "I do not accept",
     "failed": "Could not save. Please try again.",
     "updated": "Last updated: {{date}}",
-    "intro": "This agreement is between the user and TikiTiki Studios, and governs the use of the account, the website, the game Vetus Rex and its official servers.",
-    "gate": "The agreement sets out the data that is stored and the measures that may be applied to an account. If it is not accepted, you will be signed out.",
+    "intro": "These terms are agreed between the user and TikiTiki Studios, and govern the use of the account, the website, the game Vetus Rex and its official servers.",
+    "gate": "They set out the data that is stored and the measures that may be applied to an account. If they are not accepted, you will be signed out.",
     "sections": [
       {
         "title": "Acceptance",
         "clauses": [
-          "The account may only be used if this agreement is accepted.",
+          "The account may only be used if these terms are accepted.",
           "The user must be at least 13 years old. Users under 16 need the permission of a parent or guardian."
         ]
       },
@@ -1049,7 +1049,7 @@
       {
         "title": "Use and retention of data",
         "clauses": [
-          "Data is used to operate the game and the website, provide support, send news emails and detect breaches of this agreement. News emails can be turned off in My Profile > Options.",
+          "Data is used to operate the game and the website, provide support, send news emails and detect breaches of these terms. News emails can be turned off in My Profile > Options.",
           "TikiTiki Studios does not sell the user's data or show advertising.",
           "Private messages are deleted after {{days}} days."
         ]
@@ -1100,9 +1100,9 @@
         ]
       },
       {
-        "title": "Changes to the agreement",
+        "title": "Changes to the terms",
         "clauses": [
-          "If this agreement changes, a new acceptance will be required to keep using the account."
+          "If these terms change, a new acceptance will be required to keep using the account."
         ]
       }
     ]

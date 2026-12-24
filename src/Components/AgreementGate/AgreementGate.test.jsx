@@ -57,7 +57,7 @@ describe('user agreement dialog', () => {
   it.each([
     ['a visitor', null, '/es'],
     ['who already accepted', account({ agreement_version: AGREEMENT_VERSION }), '/es'],
-    ['who is reading it', account(), '/es/agreement'],
+    ['who is reading it', account(), '/es/terms'],
   ])('leaves alone %s', async (_, user, path) => {
     await mount(user, path)
     expect(dialog()).toBeNull()

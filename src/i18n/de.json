@@ -1012,21 +1012,21 @@
     }
   },
   "agreement": {
-    "pageTitle": "Vetus Rex | Nutzungsvereinbarung",
-    "title": "Nutzungsvereinbarung",
-    "checkbox": "Ich habe die <doc>Nutzungsvereinbarung</doc> gelesen und akzeptiere sie",
-    "read": "Vereinbarung lesen",
+    "pageTitle": "Vetus Rex | Nutzungsbedingungen",
+    "title": "Nutzungsbedingungen",
+    "checkbox": "Ich habe die <doc>Nutzungsbedingungen</doc> gelesen und akzeptiere sie",
+    "read": "Bedingungen lesen",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "failed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
     "updated": "Letzte Aktualisierung: {{date}}",
-    "intro": "Diese Vereinbarung wird zwischen dem Nutzer und TikiTiki Studios geschlossen und regelt die Nutzung des Kontos, der Website, des Spiels Vetus Rex und seiner offiziellen Server.",
-    "gate": "Die Vereinbarung legt fest, welche Daten gespeichert werden und welche Maßnahmen ein Konto betreffen können. Bei Ablehnung erfolgt die Abmeldung.",
+    "intro": "Diese Bedingungen werden zwischen dem Nutzer und TikiTiki Studios vereinbart und regeln die Nutzung des Kontos, der Website, des Spiels Vetus Rex und seiner offiziellen Server.",
+    "gate": "Sie legen fest, welche Daten gespeichert werden und welche Maßnahmen ein Konto betreffen können. Bei Ablehnung erfolgt die Abmeldung.",
     "sections": [
       {
         "title": "Zustimmung",
         "clauses": [
-          "Das Konto darf nur genutzt werden, wenn diese Vereinbarung akzeptiert wurde.",
+          "Das Konto darf nur genutzt werden, wenn diese Bedingungen akzeptiert wurden.",
           "Der Nutzer muss mindestens 13 Jahre alt sein. Unter 16 Jahren ist die Erlaubnis eines Elternteils oder Vormunds erforderlich."
         ]
       },
@@ -1049,7 +1049,7 @@
       {
         "title": "Verwendung und Speicherdauer",
         "clauses": [
-          "Die Daten werden verwendet, um das Spiel und die Website zu betreiben, Support zu leisten, Neuigkeiten per E-Mail zu versenden und Verstöße gegen diese Vereinbarung zu erkennen. Die E-Mails können unter Mein Profil > Optionen deaktiviert werden.",
+          "Die Daten werden verwendet, um das Spiel und die Website zu betreiben, Support zu leisten, Neuigkeiten per E-Mail zu versenden und Verstöße gegen diese Bedingungen zu erkennen. Die E-Mails können unter Mein Profil > Optionen deaktiviert werden.",
           "TikiTiki Studios verkauft die Daten des Nutzers nicht und zeigt keine Werbung.",
           "Private Nachrichten werden nach {{days}} Tagen gelöscht."
         ]
@@ -1100,9 +1100,9 @@
         ]
       },
       {
-        "title": "Änderungen der Vereinbarung",
+        "title": "Änderungen der Bedingungen",
         "clauses": [
-          "Wenn sich diese Vereinbarung ändert, ist für die weitere Nutzung des Kontos eine erneute Zustimmung erforderlich."
+          "Wenn sich diese Bedingungen ändern, ist für die weitere Nutzung des Kontos eine erneute Zustimmung erforderlich."
         ]
       }
     ]

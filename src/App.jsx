@@ -121,7 +121,7 @@ function AppContent() {
                 <Route path="forum/:id" element={<ForumDetail />} />
                 <Route path="support" element={<Support />} />
                 <Route path="support/create" element={<SupportCreate />} />
-                <Route path="agreement" element={<Agreement />} />
+                <Route path="terms" element={<Agreement />} />
                 <Route path="support/:id" element={<SupportDetail />} />
               </Route>
             </Route>
@@ -160,7 +160,7 @@ function AppContent() {
                   <a href={wikiUrl()} target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
                   <a href={`/${getLang()}/companion`}>{t('companion.title')}</a>
                   <a href={`/${getLang()}/support`}>{t('nav.support')}</a>
-                  <a href={`/${getLang()}/agreement`}>{t('agreement.title')}</a>
+                  <a href={`/${getLang()}/terms`}>{t('agreement.title')}</a>
                 </nav>
               </div>
             </div>

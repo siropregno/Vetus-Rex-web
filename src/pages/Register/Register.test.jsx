@@ -54,7 +54,7 @@ describe('user agreement at sign up', () => {
     expect(label.textContent).toBe(messages.agreement.checkbox.replace(/<\/?doc>/g, ''))
     const link = label.querySelector('a')
     expect(link.textContent).toBe(messages.agreement.title)
-    expect(link.getAttribute('href')).toMatch(/^\/[a-z]{2}\/agreement$/)
+    expect(link.getAttribute('href')).toMatch(/^\/[a-z]{2}\/terms$/)
     expect(link.target).toBe('_blank')
   })
 })

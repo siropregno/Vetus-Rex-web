@@ -8,7 +8,7 @@ import '../Modal/Modal.css'
 import './AgreementGate.css'
 
 /**
- * Pide aceptar el acuerdo a quien ya tenía cuenta, o a todos si cambió la versión. Aceptar lo guarda en
+ * Pide aceptar los términos y condiciones a quien ya tenía cuenta, o a todos si cambió la versión. Aceptar lo guarda en
  * la cuenta; no aceptar cierra la sesión. No usa Modal: ahí Escape o un click afuera valen como "No".
  */
 const AgreementGate = () => {
@@ -18,7 +18,7 @@ const AgreementGate = () => {
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  const reading = /^\/[a-z]{2}\/agreement\/?$/.test(pathname)
+  const reading = /^\/[a-z]{2}\/terms\/?$/.test(pathname)
   const open = Boolean(user) && !hasAccepted(user) && !reading
 
   useEffect(() => {
@@ -43,7 +43,7 @@ const AgreementGate = () => {
         <h3 id="agreement-gate-title" className="modal-title">{t('agreement.title')}</h3>
         <div className="modal-body">
           <p className="modal-message">{t('agreement.gate')}</p>
-          <a className="agreement-gate-link" href={langPath('/agreement')} target="_blank" rel="noopener noreferrer">{t('agreement.read')}</a>
+          <a className="agreement-gate-link" href={langPath('/terms')} target="_blank" rel="noopener noreferrer">{t('agreement.read')}</a>
           {failed && <p className="agreement-gate-error" role="alert">{t('agreement.failed')}</p>}
         </div>
         <div className="modal-actions">

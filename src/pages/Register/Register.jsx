@@ -138,7 +138,7 @@ const Register = () => {
           <label className="register-agreement">
             <input type="checkbox" name="agreement" required disabled={loading} />
             <span>
-              <Trans i18nKey="agreement.checkbox" components={{ doc: <a href={langPath('/agreement')} target="_blank" rel="noopener noreferrer" /> }} />
+              <Trans i18nKey="agreement.checkbox" components={{ doc: <a href={langPath('/terms')} target="_blank" rel="noopener noreferrer" /> }} />
             </span>
           </label>
 
