@@ -402,7 +402,7 @@
     "spaceLabel": "Speicherplatz",
     "space": "{{gb}} GB frei",
     "note": {
-      "windows": "Windows-Warnung? „Weitere Informationen“ > „Trotzdem ausführen“.",
+      "windows": "Bei einer Warnung von Windows Defender: „Weitere Informationen“ > „Trotzdem ausführen“.",
       "linux": "NVIDIA: empfohlenen Treiber installieren. Kein Paket für Fedora, Arch oder Steam Deck."
     },
     "general": [

@@ -402,7 +402,7 @@
     "spaceLabel": "Storage",
     "space": "{{gb}} GB free",
     "note": {
-      "windows": "Windows warning? \"More info\" > \"Run anyway\".",
+      "windows": "If you got a Windows Defender alert: \"More info\" > \"Run anyway\".",
       "linux": "NVIDIA: install the recommended driver. No Fedora, Arch or Steam Deck package."
     },
     "general": [

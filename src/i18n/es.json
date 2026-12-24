@@ -402,7 +402,7 @@
     "spaceLabel": "Espacio",
     "space": "{{gb}} GB libre",
     "note": {
-      "windows": "¿Aviso de Windows? \"Más información\" > \"Ejecutar de todas formas\".",
+      "windows": "Si recibiste una alerta de Windows Defender: \"Más información\" > \"Ejecutar de todas formas\".",
       "linux": "NVIDIA: instalá el driver recomendado. Sin paquete para Fedora, Arch ni Steam Deck."
     },
     "general": [
