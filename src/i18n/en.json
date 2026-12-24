@@ -391,7 +391,26 @@
     "button": "Download",
     "buttonFor": "Download for {{os}}",
     "windows": "Installer (.exe)",
-    "linux": "Package for Debian and Ubuntu (.deb)"
+    "linux": "Package for Debian and Ubuntu (.deb)",
+    "systemLabel": "System",
+    "system": {
+      "windows": "Windows 10 or 11, 64-bit",
+      "linux": "{{distros}} or newer, 64-bit"
+    },
+    "graphicsLabel": "Graphics card",
+    "graphics": "Vulkan support (most cards since 2016)",
+    "spaceLabel": "Storage",
+    "space": "{{gb}} GB free",
+    "note": {
+      "windows": "If Windows says it protected your PC, click \"More info\" and then \"Run anyway\": the installer is not digitally signed yet.",
+      "linux": "With an NVIDIA card, first install the driver your system recommends. There is no package for Fedora, Arch or Steam Deck yet."
+    },
+    "general": [
+      "You need a Vetus Rex account and an internet connection.",
+      "With integrated graphics (many laptops) the game starts on Low quality; you can change it in Options.",
+      "It is played with keyboard and mouse. There is no gamepad support yet.",
+      "There is no macOS version."
+    ]
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Gallery",
