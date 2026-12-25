@@ -154,12 +154,6 @@ const Options = () => {
               <p>{t(suspended ? 'options.deleteSuspended' : 'options.deleteAccountDesc')}</p>
             </div>
             
-            {error && (
-              <div className="message error">
-                {error}
-              </div>
-            )}
-            
             <button
               onClick={handleDeleteAccount}
               className="button-danger"
@@ -168,6 +162,7 @@ const Options = () => {
               {isLoading ? t('options.deleting') : t('common.delete')}
             </button>
           </div>
+          {error && <p className="error-message" role="alert">{error}</p>}
         </div>
       </div>
 

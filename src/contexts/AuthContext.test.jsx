@@ -126,6 +126,16 @@ describe('profile', () => {
   })
 })
 
+it('says why a photo was not accepted, as plain text', async () => {
+  await mount(<Info />)
+  const input = host.querySelector('input[type="file"]')
+  Object.defineProperty(input, 'files', { value: [new File(['x'], 'nota.txt', { type: 'text/plain' })] })
+  await act(async () => { input.dispatchEvent(new Event('change', { bubbles: true })) })
+  const alert = host.querySelector('[role="alert"]')
+  expect(alert.textContent).toBe(es.info.invalidImage)
+  expect(alert.className).toBe('error-message')
+})
+
 describe('news email switch', () => {
   const toggle = () => host.querySelector('.toggle-switch input')
 

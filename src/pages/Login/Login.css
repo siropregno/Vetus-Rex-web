@@ -63,12 +63,6 @@
 }
 
 
-.error-message {
-  width: 100%;
-  color: var(--error-text);
-  font-size: 0.95rem;
-}
-
 .btn-spinner {
   width: 16px;
   height: 16px;

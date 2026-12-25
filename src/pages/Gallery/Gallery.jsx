@@ -272,9 +272,7 @@ const Gallery = () => {
                   rows={3}
                 />
               </div>
-              {uploadError && (
-                <div className="message error">{uploadError}</div>
-              )}
+              {uploadError && <p className="error-message" role="alert">{uploadError}</p>}
               <div className="gallery-upload-actions">
                 <button type="submit" className="button-a" disabled={uploading || !uploadFile}>
                   {uploading ? t('gallery.uploading') : t('gallery.publish')}

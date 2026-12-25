@@ -644,6 +644,13 @@ body.modal-open {
     to { transform: rotate(360deg); }
 }
 
+/* Error de un formulario: solo texto */
+.error-message {
+    width: 100%;
+    color: var(--error-text);
+    font-size: 0.95rem;
+}
+
 .message {
     padding: 0.75rem 1rem;
     border-radius: var(--radius-xs);
@@ -790,18 +797,8 @@ body.modal-open {
 }
 
 .toast-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background: transparent;
   color: var(--success-text);
-  box-shadow: inset 0 0 0 1px var(--success-border);
-  border-radius: var(--radius-circle);
-  font-size: 12px;
   font-weight: bold;
-  flex-shrink: 0;
 }
 
 .toast-message {

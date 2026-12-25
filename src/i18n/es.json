@@ -49,6 +49,7 @@
     "noAccount": "¿No tienes una cuenta?",
     "createAccount": "Crear Cuenta",
     "backHome": "← Volver al Inicio",
+    "invalid": "Usuario o contraseña incorrectos.",
     "unexpectedError": "Error inesperado. Inténtalo de nuevo."
   },
   "register": {

@@ -48,7 +48,7 @@ const Login = () => {
     try {
       const { error } = await signIn(formData.email.trim(), formData.password)
       if (error) {
-        setError(error.message)
+        setError(t('login.invalid'))
       } else {
         navigate(next, { replace: true })
       }

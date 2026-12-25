@@ -174,11 +174,7 @@ const Info = () => {
           <span className="field-value">{username}</span>
         </div>
 
-        {error && (
-          <div className="message error" role="alert" aria-live="polite">
-            {error}
-          </div>
-        )}
+        {error && <p className="error-message" role="alert">{error}</p>}
       </div>
 
 

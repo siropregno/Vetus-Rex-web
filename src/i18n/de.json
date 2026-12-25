@@ -49,6 +49,7 @@
     "noAccount": "Noch kein Konto?",
     "createAccount": "Konto erstellen",
     "backHome": "← Zurück zur Startseite",
+    "invalid": "Benutzername oder Passwort falsch.",
     "unexpectedError": "Unerwarteter Fehler. Bitte versuche es erneut."
   },
   "register": {

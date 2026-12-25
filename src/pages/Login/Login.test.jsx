@@ -51,6 +51,15 @@ describe('login form', () => {
     expect(signIn).not.toHaveBeenCalled()
   })
 
+  it.each([['es', es], ['en', en], ['de', de]])('says in %s that the user or the password is wrong', async (lang, messages) => {
+    await act(async () => { await i18n.changeLanguage(lang) })
+    signIn.mockResolvedValue({ error: new Error('Invalid credentials') })
+    await type('email', 'aria')
+    await type('password', 'secreta1')
+    await submit()
+    expect(host.querySelector('[role="alert"]').textContent).toBe(messages.login.invalid)
+  })
+
   it('tells password managers which field is which', () => {
     expect(field('email').autocomplete).toBe('username')
     expect(field('password').autocomplete).toBe('current-password')
