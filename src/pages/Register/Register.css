@@ -19,7 +19,7 @@
 
 .register-title {
   margin: 0 0 var(--space-sm) 0;
-  font-size: clamp(1.8rem, 4vw, 2.2rem);
+  font-size: 1.3rem;
   background: var(--bronze-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
