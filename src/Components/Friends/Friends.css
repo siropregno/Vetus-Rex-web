@@ -24,9 +24,7 @@
 }
 
 .friends-notice.info {
-  background: var(--wht-3);
   color: var(--bone);
-  box-shadow: inset 0 0 0 1px var(--border-color);
 }
 
 .friends-section {

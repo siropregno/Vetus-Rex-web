@@ -198,7 +198,16 @@ describe('sign in', () => {
     const unknown = await signIn('nadie')
     expect(db.signIn).not.toHaveBeenCalled()
     db.rpc.mockResolvedValue({ data: 'aria@example.com', error: null })
-    db.signIn.mockResolvedValue({ data: null, error: { message: 'x' } })
+    db.signIn.mockResolvedValue({ data: null, error: { status: 400, code: 'invalid_credentials', message: 'Invalid login credentials' } })
     expect((await signIn('aria')).error.message).toBe(unknown.error.message)
+  })
+
+  it('keeps the real error when it is not about the password', async () => {
+    const down = { status: 503, message: '{}' }
+    db.signIn.mockResolvedValue({ data: null, error: down })
+    expect((await signIn('aria@example.com')).error).toBe(down)
+    const offline = { code: '', message: 'TypeError: Failed to fetch' }
+    db.rpc.mockResolvedValue({ data: null, error: offline })
+    expect((await signIn('aria')).error).toBe(offline)
   })
 })

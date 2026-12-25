@@ -50,6 +50,7 @@
     "createAccount": "Create Account",
     "backHome": "← Back to Home",
     "invalid": "Incorrect username or password.",
+    "noConnection": "Could not connect to the server. Try again later.",
     "unexpectedError": "Unexpected error. Please try again."
   },
   "register": {

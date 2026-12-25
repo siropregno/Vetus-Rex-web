@@ -165,9 +165,8 @@ export const AuthProvider = ({ children }) => {
         const { data: foundEmail, error: lookupError } = await supabase
           .rpc('get_email_by_username', { p_username: identifier })
 
-        if (lookupError || !foundEmail) {
-          throw new Error('Invalid credentials')
-        }
+        if (lookupError) throw lookupError
+        if (!foundEmail) throw new Error('Invalid credentials')
         email = foundEmail
       }
 
@@ -176,7 +175,8 @@ export const AuthProvider = ({ children }) => {
         password
       })
 
-      if (error) throw new Error('Invalid credentials')
+      // 400 is a wrong email or password; anything else is not the user's fault
+      if (error) throw error.status === 400 ? new Error('Invalid credentials') : error
       return { data, error: null }
     } catch (error) {
       logger.error('Error in signIn:', error)

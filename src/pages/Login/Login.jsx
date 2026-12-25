@@ -40,6 +40,11 @@ const Login = () => {
     if (error) setError('')
   }
 
+  const errorText = ({ message, status }) => {
+    if (message === 'Invalid credentials') return t('login.invalid')
+    return t(!status || status >= 500 ? 'login.noConnection' : 'login.unexpectedError')
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -48,7 +53,7 @@ const Login = () => {
     try {
       const { error } = await signIn(formData.email.trim(), formData.password)
       if (error) {
-        setError(t('login.invalid'))
+        setError(errorText(error))
       } else {
         navigate(next, { replace: true })
       }

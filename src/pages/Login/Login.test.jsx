@@ -60,6 +60,19 @@ describe('login form', () => {
     expect(host.querySelector('[role="alert"]').textContent).toBe(messages.login.invalid)
   })
 
+  it.each([
+    ['there is no connection', { status: 0, message: 'Failed to fetch' }, es.login.noConnection],
+    ['the username lookup fails', { code: '', message: 'TypeError: Failed to fetch' }, es.login.noConnection],
+    ['the server is down', { status: 503, message: '{}' }, es.login.noConnection],
+    ['there were too many attempts', { status: 429, message: 'Request rate limit reached' }, es.login.unexpectedError],
+  ])('does not blame the password when %s', async (_, error, text) => {
+    signIn.mockResolvedValue({ error })
+    await type('email', 'aria')
+    await type('password', 'secreta1')
+    await submit()
+    expect(host.querySelector('[role="alert"]').textContent).toBe(text)
+  })
+
   it('tells password managers which field is which', () => {
     expect(field('email').autocomplete).toBe('username')
     expect(field('password').autocomplete).toBe('current-password')
