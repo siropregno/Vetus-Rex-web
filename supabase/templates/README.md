@@ -4,6 +4,9 @@ Se pegan a mano en Supabase → Authentication → Email Templates. Este repo es
 
 ## reset-password.html → Reset password
 
+No se edita a mano: sale de `build.mjs`, con el mismo aspecto que los otros emails
+(`supabase/functions/_shared/email.ts`). Después de cambiar algo, `node supabase/templates/build.mjs` y pegarlo de nuevo.
+
 Asunto (sale en el idioma de la página desde donde se pidió):
 
 ```

@@ -45,7 +45,7 @@ const ChangePassword = () => {
     <div className="content-container">
       <div className="login-card">
         <div className="login-header">
-          <h2 className="login-title login-title-long">{t('changePassword.title')}</h2>
+          <h2 className="login-title">{t('changePassword.title')}</h2>
         </div>
 
         {done && <p className="message success" role="status">{t('changePassword.done')}</p>}
