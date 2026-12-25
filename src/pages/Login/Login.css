@@ -101,10 +101,6 @@
   gap: var(--space-sm);
 }
 
-.toggle-text + .toggle-text {
-  margin-top: var(--space-md);
-}
-
 .toggle-btn {
   background: none;
   border: none;

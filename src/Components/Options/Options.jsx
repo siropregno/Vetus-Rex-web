@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { isUserBanned, langPath } from '../../utils/helpers'
+import { downloadMyData } from '../../lib/exportData'
 import Modal from '../Modal/Modal'
 import logger from '../../utils/logger'
 import './Options.css'
@@ -15,6 +16,8 @@ const Options = () => {
   const [error, setError] = useState('')
   const [modal, setModal] = useState({ isOpen: false, type: 'alert', title: '', message: '', step: null })
   const [togglingNotif, setTogglingNotif] = useState(false)
+  const [exporting, setExporting] = useState(false)
+  const [exportFailed, setExportFailed] = useState(false)
 
   const emailNotifications = profile?.email_notifications ?? true
   // La base tampoco la deja (delete_user, migración 0022 del juego).
@@ -32,6 +35,14 @@ const Options = () => {
     } finally {
       setTogglingNotif(false)
     }
+  }
+
+  const handleExport = async () => {
+    setExporting(true)
+    setExportFailed(false)
+    const { error } = await downloadMyData()
+    setExportFailed(Boolean(error))
+    setExporting(false)
   }
 
   const handleDeleteAccount = () => {
@@ -116,18 +127,8 @@ const Options = () => {
             <h4>{t('options.changePassword')}</h4>
             <p>{t('options.changePasswordDesc')}</p>
           </div>
-          <button className="button-b" onClick={() => navigate(langPath('/reset-password'))}>
+          <button className="button-b" onClick={() => navigate(langPath('/change-password'))}>
             {t('options.change')}
-          </button>
-        </div>
-        
-        <div className="option-item">
-          <div className="option-info">
-            <h4>{t('options.twoFactor')}</h4>
-            <p>{t('options.twoFactorDesc')}</p>
-          </div>
-          <button className="button-b" disabled>
-            {t('options.comingSoon')}
           </button>
         </div>
       </div>
@@ -140,10 +141,11 @@ const Options = () => {
             <h4>{t('options.exportData')}</h4>
             <p>{t('options.exportDataDesc')}</p>
           </div>
-          <button className="button-b" disabled>
-            {t('options.comingSoon')}
+          <button className="button-b" onClick={handleExport} disabled={exporting}>
+            {t(exporting ? 'options.downloading' : 'options.download')}
           </button>
         </div>
+        {exportFailed && <p className="error-message" role="alert">{t('options.exportFailed')}</p>}
       </div>
 
 

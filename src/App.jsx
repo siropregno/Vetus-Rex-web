@@ -30,7 +30,7 @@ import AdminTickets from './pages/Admin/AdminTickets'
 import AdminTicketDetail from './pages/Admin/AdminTicketDetail'
 import Agreement from './pages/Agreement/Agreement'
 import AgreementGate from './Components/AgreementGate/AgreementGate'
-import ResetPassword from './pages/ResetPassword/ResetPassword'
+import ChangePassword from './pages/ChangePassword/ChangePassword'
 import Support from './pages/Support/Support'
 import SupportCreate from './pages/Support/SupportCreate'
 import SupportDetail from './pages/Support/SupportDetail'
@@ -106,7 +106,7 @@ function AppContent() {
                 <Route path="friends" element={<FriendsRedirect />} />
                 <Route path="login" element={<Login />} />
                 <Route path="register" element={<Register />} />
-                <Route path="reset-password" element={<ResetPassword />} />
+                <Route path="change-password" element={<ChangePassword />} />
                 <Route path="news" element={<News />} />
                 <Route path="ranking" element={<Ranking />} />
                 <Route path="gallery" element={<Gallery />} />

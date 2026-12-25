@@ -18,9 +18,8 @@ const AgreementGate = () => {
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  // Ni mientras los lee ni en medio de recuperar la contraseña: ahí espera a la página siguiente.
-  const later = /^\/[a-z]{2}\/(terms|reset-password)\/?$/.test(pathname)
-  const open = Boolean(user) && !hasAccepted(user) && !later
+  const reading = /^\/[a-z]{2}\/terms\/?$/.test(pathname)
+  const open = Boolean(user) && !hasAccepted(user) && !reading
 
   useEffect(() => {
     if (!open) return undefined
