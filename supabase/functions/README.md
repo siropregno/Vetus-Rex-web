@@ -1,5 +1,9 @@
 # Supabase Edge Functions
 
+The look of every email (logo, panel, button, colors of the website) is in `_shared/email.ts`; each
+function has its own content in `email.ts`. Tests: `npx vitest run supabase`. After changing the look,
+deploy both functions and paste the reset password email again (`supabase/templates/README.md`).
+
 ## send-news-notification
 
 Triggered by a Database Webhook on `INSERT` into the `news` table.
