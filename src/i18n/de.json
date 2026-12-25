@@ -49,9 +49,16 @@
     "noAccount": "Noch kein Konto?",
     "createAccount": "Konto erstellen",
     "backHome": "← Zurück zur Startseite",
+    "forgot": "Passwort vergessen?",
     "invalid": "Benutzername oder Passwort falsch.",
     "noConnection": "Keine Verbindung zum Server. Versuche es später erneut.",
     "unexpectedError": "Unerwarteter Fehler. Bitte versuche es erneut."
+  },
+  "reset": {
+    "title": "Passwort zurücksetzen",
+    "send": "Link senden",
+    "sent": "Falls das Konto existiert, haben wir dir einen Link per E-Mail gesendet.",
+    "expired": "Der Link ist abgelaufen oder wurde bereits verwendet. Fordere einen neuen an."
   },
   "changePassword": {
     "pageTitle": "Vetus Rex | Passwort",

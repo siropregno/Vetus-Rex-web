@@ -2,6 +2,7 @@ import React, { createContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import logger from '../utils/logger'
 import { acceptance } from '../lib/agreement'
+import { langPath } from '../utils/helpers'
 
 const AuthContext = createContext({})
 
@@ -15,6 +16,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
   const [profile, setProfile] = useState(null)
   const signingOutRef = useRef(false)
+  const usedLinkRef = useRef(null)
 
   useEffect(() => {
     logger.auth('Initializing AuthContext')
@@ -210,17 +212,56 @@ export const AuthProvider = ({ children }) => {
     return { error: null }
   }
 
-  // Change the password, checking the current one first, and sign out the other devices
+  // Save the new password of the current session and sign out the other devices
+  const savePassword = async (password) => {
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) throw error
+    await supabase.auth.signOut({ scope: 'others' })
+    return { error: null }
+  }
+
+  // Change the password, checking the current one first
   const changePassword = async (current, password) => {
     try {
       const { error: wrong } = await supabase.auth.signInWithPassword({ email: user.email, password: current })
       if (wrong) throw wrong.status === 400 ? new Error('Invalid credentials') : wrong
-      const { error } = await supabase.auth.updateUser({ password })
-      if (error) throw error
-      await supabase.auth.signOut({ scope: 'others' })
-      return { error: null }
+      return await savePassword(password)
     } catch (error) {
       logger.error('Error changing password:', error)
+      return { error }
+    }
+  }
+
+  // Email a link to choose a new password. Supabase does not say whether the account exists.
+  const requestPasswordReset = async (email) => {
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + langPath('/reset-password')
+      })
+      // Asked twice in a minute: the link is already on its way. Only accounts that exist get this
+      // error, so showing it would tell.
+      if (error && !/after \d+ seconds/.test(error.message)) throw error
+      return { error: null }
+    } catch (error) {
+      logger.error('Error requesting password reset:', error)
+      return { error }
+    }
+  }
+
+  // Choose a new password with the code of the emailed link. The code works once: if saving fails
+  // after using it, trying again goes straight to saving.
+  const resetPassword = async (token, password) => {
+    try {
+      if (usedLinkRef.current !== token) {
+        const { error } = await supabase.auth.verifyOtp({ token_hash: token, type: 'recovery' })
+        if (error) throw error.status >= 400 && error.status < 500 && error.status !== 429 ? new Error('Invalid link') : error
+        usedLinkRef.current = token
+      }
+      const result = await savePassword(password)
+      usedLinkRef.current = null
+      return result
+    } catch (error) {
+      logger.error('Error resetting password:', error)
       return { error }
     }
   }
@@ -385,6 +426,8 @@ export const AuthProvider = ({ children }) => {
     signIn,
     signOut,
     changePassword,
+    requestPasswordReset,
+    resetPassword,
     acceptAgreement,
     updateProfile,
     uploadAvatar,

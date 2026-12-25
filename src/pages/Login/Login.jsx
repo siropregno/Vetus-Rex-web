@@ -129,6 +129,9 @@ const Login = () => {
 
         <div className="login-footer">
           <p className="toggle-text">
+            <a href={langPath('/reset-password')} className="toggle-btn">{t('login.forgot')}</a>
+          </p>
+          <p className="toggle-text">
             {t('login.noAccount')}
             <a href={withNext(langPath('/register'), nextParam)} className="toggle-btn">
               {t('login.createAccount')}
