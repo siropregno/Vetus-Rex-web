@@ -27,6 +27,11 @@
   filter: drop-shadow(0 2px 0 #140d07);
 }
 
+/* Títulos largos: entran en un renglón. */
+.login-title-long {
+  font-size: 1.3rem;
+}
+
 .login-subtitle {
   color: var(--light-grey);
   margin: 0;
