@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { isUserBanned, langPath } from '../../utils/helpers'
@@ -8,6 +9,7 @@ import './Options.css'
 
 const Options = () => {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { deleteAccount, profile, updateProfile } = useAuthContext()
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -114,8 +116,8 @@ const Options = () => {
             <h4>{t('options.changePassword')}</h4>
             <p>{t('options.changePasswordDesc')}</p>
           </div>
-          <button className="button-b" disabled>
-            {t('options.comingSoon')}
+          <button className="button-b" onClick={() => navigate(langPath('/reset-password'))}>
+            {t('options.change')}
           </button>
         </div>
         

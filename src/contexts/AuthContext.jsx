@@ -2,6 +2,7 @@ import React, { createContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import logger from '../utils/logger'
 import { acceptance } from '../lib/agreement'
+import { langPath } from '../utils/helpers'
 
 const AuthContext = createContext({})
 
@@ -154,21 +155,20 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  // The email of an email or username (same function as the game); null if there is no such username
+  const findEmail = async (identifier) => {
+    if (identifier.includes('@')) return identifier
+    const { data, error } = await supabase.rpc('get_email_by_username', { p_username: identifier })
+    if (error) throw error
+    return data
+  }
+
   // Sign in (accepts email or username)
   const signIn = async (identifier, password) => {
     setLoading(true)
     try {
-      let email = identifier
-
-      // If it doesn't look like an email, look up the email by username (same function as the game)
-      if (!identifier.includes('@')) {
-        const { data: foundEmail, error: lookupError } = await supabase
-          .rpc('get_email_by_username', { p_username: identifier })
-
-        if (lookupError) throw lookupError
-        if (!foundEmail) throw new Error('Invalid credentials')
-        email = foundEmail
-      }
+      const email = await findEmail(identifier)
+      if (!email) throw new Error('Invalid credentials')
 
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -208,6 +208,40 @@ export const AuthProvider = ({ children }) => {
     }
     
     return { error: null }
+  }
+
+  // Email a link to choose a new password. An unknown username is not an error: the page says the same
+  // either way, so nobody can use it to find out who has an account.
+  const requestPasswordReset = async (identifier) => {
+    try {
+      const email = await findEmail(identifier)
+      if (!email) return { error: null }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + langPath('/reset-password'),
+      })
+      if (error) throw error
+      return { error: null }
+    } catch (error) {
+      logger.error('Error requesting password reset:', error)
+      return { error }
+    }
+  }
+
+  // Change the password, checking the current one first if given, and sign out the other devices
+  const changePassword = async (password, current) => {
+    try {
+      if (current !== undefined) {
+        const { error } = await supabase.auth.signInWithPassword({ email: user.email, password: current })
+        if (error) throw error.status === 400 ? new Error('Invalid credentials') : error
+      }
+      const { error } = await supabase.auth.updateUser({ password })
+      if (error) throw error
+      await supabase.auth.signOut({ scope: 'others' })
+      return { error: null }
+    } catch (error) {
+      logger.error('Error changing password:', error)
+      return { error }
+    }
   }
 
   // Save in the account that it accepted the current user agreement
@@ -369,6 +403,8 @@ export const AuthProvider = ({ children }) => {
     signUp,
     signIn,
     signOut,
+    requestPasswordReset,
+    changePassword,
     acceptAgreement,
     updateProfile,
     uploadAvatar,
