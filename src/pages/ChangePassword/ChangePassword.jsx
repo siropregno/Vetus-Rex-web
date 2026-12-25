@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { langPath } from '../../utils/helpers'
+import { passwordErrorText } from '../../utils/passwordError'
 import '../Login/Login.css'
 
 const ChangePassword = () => {
@@ -21,14 +22,6 @@ const ChangePassword = () => {
     if (!loading && !user) navigate(langPath('/login'), { replace: true })
   }, [loading, user, navigate])
 
-  const errorText = ({ message, code, status }) => {
-    if (message === 'Invalid credentials') return t('changePassword.wrongCurrent')
-    if (code === 'same_password') return t('changePassword.same')
-    if (code === 'weak_password') return t('changePassword.weak')
-    if (status === 429) return t('changePassword.wait')
-    return t(!status || status >= 500 ? 'login.noConnection' : 'login.unexpectedError')
-  }
-
   const handleChange = ({ target }) => {
     setValues((all) => ({ ...all, [target.name]: target.value }))
     setError('')
@@ -39,7 +32,7 @@ const ChangePassword = () => {
     setSaving(true)
     setError('')
     const result = await changePassword(values.current, values.next)
-    if (result.error) setError(errorText(result.error))
+    if (result.error) setError(passwordErrorText(t, result.error))
     else setDone(true)
     setSaving(false)
   }
