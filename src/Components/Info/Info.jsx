@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import Modal from '../Modal/Modal'
-import logger from '../../utils/logger'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { isUserBanned, getBanExpiry, isBanPermanent } from '../../utils/helpers'
@@ -10,28 +9,15 @@ import './Info.css'
 
 const Info = () => {
   const { t } = useTranslation()
-  const { user, profile, updateProfile, uploadAvatar, deleteAvatar } = useAuthContext()
-  const [formData, setFormData] = useState({
-    username: '',
-    email: ''
-  })
-  const [isEditing, setIsEditing] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const { user, profile, uploadAvatar, deleteAvatar } = useAuthContext()
+  const username = profile?.username || user?.user_metadata?.username || ''
+  const email = user?.email || ''
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
   const [error, setError] = useState('')
   const [showToast, setShowToast] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [avatarPreview, setAvatarPreview] = useState(null)
   const [showDeleteAvatarModal, setShowDeleteAvatarModal] = useState(false)
-
-  useEffect(() => {
-    if (user) {
-      setFormData({
-        username: profile?.username || user.user_metadata?.username || '',
-        email: user.email || ''
-      })
-    }
-  }, [user, profile])
 
   const showSuccessToast = (message) => {
     setToastMessage(message)
@@ -40,50 +26,6 @@ const Info = () => {
       setShowToast(false)
       setTimeout(() => setToastMessage(''), 300) // Time for exit animation
     }, 3000)
-  }
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
-    setIsLoading(true)
-
-    try {
-      const { error } = await updateProfile({
-        username: formData.username,
-        full_name: formData.username
-      })
-
-      if (error) {
-        setError(error.message)
-      } else {
-        showSuccessToast(t('info.profileUpdated'))
-        setIsEditing(false)
-      }
-    } catch (err) {
-      setError(t('info.unexpectedError'))
-      logger.error('Error updating profile:', err)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const cancelEdit = () => {
-    setIsEditing(false)
-    setError('')
-    if (user && profile) {
-      setFormData({
-        username: profile.username || '',
-        email: user.email || ''
-      })
-    }
   }
 
   const getInitials = (name, email) => {
@@ -179,12 +121,12 @@ const Info = () => {
           ) : profile?.avatar_url ? (
             <img 
               src={profile.avatar_url} 
-              alt={formData.username || t('info.avatar', 'User avatar')}
+              alt={username || t('info.avatar', 'User avatar')}
               className="avatar-img"
             />
           ) : (
             <span className="avatar-initials">
-              {getInitials(formData.username, formData.email)}
+              {getInitials(username, email)}
             </span>
           )}
           {isUploadingAvatar && (
@@ -221,84 +163,25 @@ const Info = () => {
       </div>
 
 
-      <form onSubmit={handleSubmit} className="profile-form">
+      <div className="profile-form">
         <div className="form-group">
           <label>{t('info.email')}</label>
-          {isEditing ? (
-            <input
-              type="email"
-              className="input-field"
-              value={formData.email}
-              disabled
-              readOnly
-            />
-          ) : (
-            <span className="field-value">{formData.email}</span>
-          )}
+          <span className="field-value">{email}</span>
         </div>
 
         <div className="form-group">
           <label>{t('info.username')}</label>
-          {isEditing ? (
-            <input
-              type="text"
-              className="input-field"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              placeholder={t('info.usernamePlaceholder')}
-              disabled={isLoading}
-              required
-            />
-          ) : (
-            <span className="field-value">{formData.username}</span>
-          )}
+          <span className="field-value">{username}</span>
         </div>
 
-        {error && (
-          <div className="message error" role="alert" aria-live="polite">
-            {error}
-          </div>
-        )}
-
-
-
-        <div className="form-actions">
-          {!isEditing ? (
-            <button
-              type="button"
-              onClick={() => setIsEditing(true)}
-              className="button-a"
-            >
-              {t('info.editProfile')}
-            </button>
-          ) : (
-            <div className="button-group">
-              <button
-                type="submit"
-                className="button-a"
-                disabled={isLoading}
-              >
-                {isLoading ? t('info.saving') : t('info.save')}
-              </button>
-              <button
-                type="button"
-                onClick={cancelEdit}
-                className="button-b"
-                disabled={isLoading}
-              >
-                {t('info.cancel')}
-              </button>
-            </div>
-          )}
-        </div>
-      </form>
+        {error && <p className="error-message" role="alert">{error}</p>}
+      </div>
 
 
       <div className="account-info">
         <div className="info-item">
           <span className="label">{t('info.memberSince')}</span>
-          <span className="value">{formatDate(profile?.created_at)}</span>
+          <span className="value">{formatDate(user?.created_at)}</span>
         </div>
       </div>
 

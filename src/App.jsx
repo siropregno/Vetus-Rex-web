@@ -28,15 +28,19 @@ import AdminUserDetail from './pages/Admin/AdminUserDetail'
 import AdminLog from './pages/Admin/AdminLog'
 import AdminTickets from './pages/Admin/AdminTickets'
 import AdminTicketDetail from './pages/Admin/AdminTicketDetail'
+import Agreement from './pages/Agreement/Agreement'
+import AgreementGate from './Components/AgreementGate/AgreementGate'
+import ChangePassword from './pages/ChangePassword/ChangePassword'
 import Support from './pages/Support/Support'
 import SupportCreate from './pages/Support/SupportCreate'
 import SupportDetail from './pages/Support/SupportDetail'
 import NotFound from './pages/NotFound/NotFound'
 import { SUPPORTED_LANGS, getLang, wikiUrl } from './utils/helpers'
 import { STUDIO_URL } from './lib/studio'
+import { DISCORD_URL } from './lib/discord'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
-import { faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons'
+import { faDiscord, faXTwitter, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons'
 
 // El companion para el celular: aparte, para no sumarle peso al resto de la web.
 const Companion = lazy(() => import('./pages/Companion/Companion'))
@@ -102,6 +106,7 @@ function AppContent() {
                 <Route path="friends" element={<FriendsRedirect />} />
                 <Route path="login" element={<Login />} />
                 <Route path="register" element={<Register />} />
+                <Route path="change-password" element={<ChangePassword />} />
                 <Route path="news" element={<News />} />
                 <Route path="ranking" element={<Ranking />} />
                 <Route path="gallery" element={<Gallery />} />
@@ -118,6 +123,7 @@ function AppContent() {
                 <Route path="forum/:id" element={<ForumDetail />} />
                 <Route path="support" element={<Support />} />
                 <Route path="support/create" element={<SupportCreate />} />
+                <Route path="terms" element={<Agreement />} />
                 <Route path="support/:id" element={<SupportDetail />} />
               </Route>
             </Route>
@@ -131,6 +137,7 @@ function AppContent() {
             <div className="footer-col">
                 <h3 className="footer-heading">{t('footer.followUs')}</h3>
                 <div className="footer-socials">
+                  <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" aria-label="Discord"><FontAwesomeIcon icon={faDiscord} /></a>
                   <a href="https://x.com/vetusrex" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><FontAwesomeIcon icon={faXTwitter} /></a>
                   <a href="https://instagram.com/vetusrexofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FontAwesomeIcon icon={faInstagram} /></a>
                   <a href="https://youtube.com/@vetusrexofficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FontAwesomeIcon icon={faYoutube} /></a>
@@ -153,7 +160,9 @@ function AppContent() {
                   <a href={`/${getLang()}/gallery`}>{t('nav.gallery')}</a>
                   <a href={`/${getLang()}/forum`}>{t('nav.forum')}</a>
                   <a href={wikiUrl()} target="_blank" rel="noopener noreferrer">{t('nav.wiki')}</a>
+                  <a href={`/${getLang()}/companion`}>{t('companion.title')}</a>
                   <a href={`/${getLang()}/support`}>{t('nav.support')}</a>
+                  <a href={`/${getLang()}/terms`}>{t('agreement.title')}</a>
                 </nav>
               </div>
             </div>
@@ -165,6 +174,7 @@ function AppContent() {
           </div>
         </footer>
       )}
+      <AgreementGate />
     </div>
   )
 }

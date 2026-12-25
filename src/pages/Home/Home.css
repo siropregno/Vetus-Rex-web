@@ -73,6 +73,13 @@
   line-height: var(--leading-relaxed);
 }
 
+.home-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-sm);
+}
+
 
 .home-news {
   display: flex;

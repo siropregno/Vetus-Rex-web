@@ -27,6 +27,7 @@
     "pageTitle": "Vetus Rex - Begib dich auf ein unvergessliches Abenteuer",
     "bannerTitle": "Begib dich auf ein <accent>unvergessliches</accent> Abenteuer",
     "bannerText": "Betritt eine weite, unerforschte Welt und enthülle die Geheimnisse, die in den rätselhaften Ländern des Alten Königs verborgen sind. Erhebe dich als Held, der das Schicksal der Welt, wie wir sie kennen, formen wird. Bist du bereit?",
+    "bannerCta": "Spiel herunterladen",
     "epicCombat": "Epische Kämpfe",
     "epicCombatDesc": "Meistere Tab-Target-basierte Schlachten gegen furchterregende Kreaturen",
     "vastWorld": "Weite Welt",
@@ -41,21 +42,35 @@
   "login": {
     "pageTitle": "Vetus Rex | Anmelden",
     "title": "Anmelden",
-    "emailPlaceholder": "E-Mail",
+    "emailPlaceholder": "E-Mail oder Benutzername",
     "passwordPlaceholder": "Passwort",
     "submitLoading": "Anmeldung...",
     "submit": "Anmelden",
     "noAccount": "Noch kein Konto?",
     "createAccount": "Konto erstellen",
     "backHome": "← Zurück zur Startseite",
+    "invalid": "Benutzername oder Passwort falsch.",
+    "noConnection": "Keine Verbindung zum Server. Versuche es später erneut.",
     "unexpectedError": "Unerwarteter Fehler. Bitte versuche es erneut."
+  },
+  "changePassword": {
+    "pageTitle": "Vetus Rex | Passwort",
+    "title": "Passwort ändern",
+    "current": "Aktuelles Passwort",
+    "new": "Neues Passwort",
+    "save": "Speichern",
+    "done": "Passwort aktualisiert. Deine anderen Geräte wurden abgemeldet.",
+    "wrongCurrent": "Das aktuelle Passwort ist nicht korrekt.",
+    "same": "Das neue Passwort ist mit dem aktuellen identisch.",
+    "weak": "Wähle ein sichereres Passwort.",
+    "wait": "Warte eine Minute, bevor du es erneut versuchst."
   },
   "register": {
     "pageTitle": "Vetus Rex | Registrieren",
     "title": "Konto erstellen",
     "subtitle": "Tritt der Community bei",
     "usernamePlaceholder": "Benutzername",
-    "usernameHelp": "3-20 Zeichen, keine Leerzeichen",
+    "usernameHelp": "3-20 Zeichen: Buchstaben, Zahlen und _",
     "emailPlaceholder": "E-Mail",
     "passwordPlaceholder": "Passwort",
     "passwordHelp": "Mindestens 8 Zeichen",
@@ -65,7 +80,9 @@
     "signIn": "Anmelden",
     "backHome": "← Zurück zur Startseite",
     "usernameRequired": "Benutzername ist erforderlich",
-    "usernameNoSpaces": "Benutzername darf keine Leerzeichen enthalten",
+    "usernameInvalid": "Der Benutzername darf nur Buchstaben, Zahlen und _ enthalten",
+    "emailTaken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "rejected": "Das Konto konnte nicht erstellt werden. Versuche einen anderen Benutzernamen oder schreib an contact@vetusrex.online.",
     "unexpectedError": "Unerwarteter Fehler. Bitte versuche es erneut."
   },
   "profile": {
@@ -84,18 +101,11 @@
     "delete": "Löschen",
     "email": "E-Mail:",
     "username": "Benutzername:",
-    "usernamePlaceholder": "Dein Benutzername",
-    "editProfile": "Profil bearbeiten",
-    "saving": "Speichern...",
-    "save": "Speichern",
-    "cancel": "Abbrechen",
     "memberSince": "Mitglied seit",
     "dateNotAvailable": "Datum nicht verfügbar",
-    "profileUpdated": "Profil erfolgreich aktualisiert",
     "avatarUpdated": "Avatar erfolgreich aktualisiert",
     "avatarDeleted": "Avatar erfolgreich gelöscht",
     "profileCreated": "Profil erfolgreich erstellt",
-    "unexpectedError": "Unerwarteter Fehler beim Aktualisieren des Profils",
     "invalidImage": "Bitte wähle ein gültiges Bild aus",
     "imageTooLarge": "Bild muss kleiner als 5MB sein",
     "uploadError": "Fehler beim Hochladen des Bildes",
@@ -113,6 +123,8 @@
     "loadingChars": "Charaktere werden geladen...",
     "noChars": "Du hast noch keine Charaktere. Erstelle deinen ersten Charakter im Spiel.",
     "charCount": "Deine Charaktere ({{count}}/5)",
+    "companionDesc": "Karte, Inventar und Quests deiner Charaktere, auch auf dem Handy.",
+    "openCompanion": "Companion öffnen",
     "level": "Stufe {{level}}",
     "deleteTitle": "Charakter löschen",
     "deleteMessage": "Bist du sicher, dass du diesen Charakter löschen möchtest?",
@@ -240,15 +252,16 @@
     "notificationsDesc": "Eine E-Mail erhalten, wenn ein neuer Artikel veröffentlicht wird",
     "language": "Sprache",
     "languageDesc": "Anwendungssprache ändern",
-    "comingSoon": "Demnächst",
     "privacySecurity": "Datenschutz & Sicherheit",
     "changePassword": "Passwort ändern",
-    "changePasswordDesc": "Wir schicken Dir eine E-Mail an Deine E-Mailadresse",
-    "twoFactor": "Zwei-Faktor-Authentifizierung",
-    "twoFactorDesc": "Zwei-Faktor-Authentifizierung einrichten",
+    "change": "Ändern",
+    "changePasswordDesc": "Dein Zugangspasswort ändern",
     "data": "Daten",
     "exportData": "Daten exportieren",
-    "exportDataDesc": "Eine Kopie aller deiner Daten herunterladen",
+    "exportDataDesc": "Eine Kopie deiner Daten herunterladen",
+    "download": "Herunterladen",
+    "downloading": "Wird vorbereitet...",
+    "exportFailed": "Deine Daten konnten nicht heruntergeladen werden. Versuche es später erneut.",
     "dangerZone": "Gefahrenzone",
     "deleteAccount": "Konto löschen",
     "deleteAccountDesc": "Diese Aktion löscht dein Konto und alle zugehörigen Daten dauerhaft. Dies kann nicht rückgängig gemacht werden.",
@@ -262,6 +275,7 @@
     "deleteForever": "Für immer löschen",
     "continue": "Weiter",
     "promptPlaceholder": "Gib \"DELETE\" ein",
+    "deleteSuspended": "Dein Konto ist gesperrt. Um es zu löschen, schreib an contact@vetusrex.online.",
     "unexpectedError": "Unerwarteter Fehler beim Löschen des Kontos"
   },
   "patchNotes": {
@@ -395,7 +409,25 @@
     "button": "Herunterladen",
     "buttonFor": "Für {{os}} herunterladen",
     "windows": "Installationsprogramm (.exe)",
-    "linux": "Paket für Debian und Ubuntu (.deb)"
+    "linux": "Paket für Debian und Ubuntu (.deb)",
+    "systemLabel": "System",
+    "system": {
+      "windows": "Windows 10 oder 11, 64 Bit",
+      "linux": "{{distros}} oder neuer, 64 Bit"
+    },
+    "graphicsLabel": "Grafikkarte",
+    "graphics": "Vulkan (2016+)",
+    "spaceLabel": "Speicherplatz",
+    "space": "{{gb}} GB frei",
+    "note": {
+      "windows": "Bei einer Warnung von Windows Defender: „Weitere Informationen“ > „Trotzdem ausführen“.",
+      "linux": "NVIDIA: empfohlenen Treiber installieren. Kein Paket für Fedora, Arch oder Steam Deck."
+    },
+    "general": [
+      "Konto und Internet erforderlich.",
+      "Keine Gamepad-Unterstützung.",
+      "macOS-Version geplant."
+    ]
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Galerie",
@@ -996,5 +1028,102 @@
       "on": "Es hat begonnen.",
       "back": "Wieder ab dem {{date}}."
     }
+  },
+  "agreement": {
+    "pageTitle": "Vetus Rex | Nutzungsbedingungen",
+    "title": "Nutzungsbedingungen",
+    "checkbox": "Ich habe die <doc>Nutzungsbedingungen</doc> gelesen und akzeptiere sie",
+    "read": "Bedingungen lesen",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen",
+    "failed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+    "updated": "Letzte Aktualisierung: {{date}}",
+    "intro": "Diese Bedingungen werden zwischen dem Nutzer und TikiTiki Studios vereinbart und regeln die Nutzung des Kontos, der Website, des Spiels Vetus Rex und seiner offiziellen Server.",
+    "gate": "Sie legen fest, welche Daten gespeichert werden und welche Maßnahmen ein Konto betreffen können. Bei Ablehnung erfolgt die Abmeldung.",
+    "sections": [
+      {
+        "title": "Zustimmung",
+        "clauses": [
+          "Das Konto darf nur genutzt werden, wenn diese Bedingungen akzeptiert wurden.",
+          "Der Nutzer muss mindestens 13 Jahre alt sein. Unter 16 Jahren ist die Erlaubnis eines Elternteils oder Vormunds erforderlich."
+        ]
+      },
+      {
+        "title": "Konto",
+        "clauses": [
+          "Das Konto ist persönlich. Der Nutzer ist für die Sicherheit seines Passworts und für die über sein Konto ausgeführten Aktivitäten verantwortlich."
+        ]
+      },
+      {
+        "title": "Gespeicherte Daten",
+        "clauses": [
+          "Kontodaten: E-Mail-Adresse, Benutzername, Profilfoto, verschlüsseltes Passwort und Einstellungen.",
+          "Spieldaten: Charaktere, Fortschritt, Duellergebnisse und Speicherverlauf.",
+          "Kommunikation: Beiträge und Kommentare im Forum, Support-Tickets, private Nachrichten und Chat auf den offiziellen Servern.",
+          "Aktivität: Freunde, Blockierungen, Online-Status und aktuelle Spielzone.",
+          "Verbindung: IP-Adresse sowie Zeitpunkte des Betretens und Verlassens der offiziellen Server."
+        ]
+      },
+      {
+        "title": "Verwendung und Speicherdauer",
+        "clauses": [
+          "Die Daten werden verwendet, um das Spiel und die Website zu betreiben, Support zu leisten, Neuigkeiten per E-Mail zu versenden und Verstöße gegen diese Bedingungen zu erkennen. Die E-Mails können unter Mein Profil > Optionen deaktiviert werden.",
+          "TikiTiki Studios verkauft die Daten des Nutzers nicht und zeigt keine Werbung.",
+          "Private Nachrichten werden nach {{days}} Tagen gelöscht."
+        ]
+      },
+      {
+        "title": "Zugriff Dritter auf die Daten",
+        "clauses": [
+          "TikiTiki Studios nutzt die Dienste von Supabase (Datenbank und Konten), Resend (E-Mail), GitHub (Website und Downloads) und Cloudflare (Netzwerk), die Daten zur Erbringung dieser Dienste verarbeiten.",
+          "Öffentlich sind der Benutzername, das Profilfoto, die Beiträge und Kommentare im Forum sowie die im Ranking aufgeführten Charaktere.",
+          "Akzeptierte Freunde können den Online-Status und die Zone des Nutzers sehen und, wenn dieser ein Spiel hostet, seine IP-Adresse.",
+          "Von anderen Spielern betriebene Server unterliegen nicht der Kontrolle von TikiTiki Studios. Ihre Betreiber können die IP-Adresse und den Chat aller Verbundenen sehen."
+        ]
+      },
+      {
+        "title": "Verhalten",
+        "clauses": [
+          "Cheats, Bots und das Ausnutzen von Spielfehlern sind verboten.",
+          "Belästigung und Diskriminierung anderer sowie Spam und illegale Inhalte sind verboten.",
+          "Der Verkauf von Konten, Gegenständen oder Gold gegen echtes Geld ist verboten."
+        ]
+      },
+      {
+        "title": "Überwachung",
+        "clauses": [
+          "TikiTiki Studios zeichnet den Chat auf den offiziellen Servern auf und kann Chat, private Nachrichten und Spielprotokolle nach einer Meldung oder bei Anzeichen eines Verstoßes prüfen."
+        ]
+      },
+      {
+        "title": "Maßnahmen gegen das Konto",
+        "clauses": [
+          "Bei einem Verstoß kann TikiTiki Studios Beiträge und Kommentare löschen, Charaktere umbenennen und unrechtmäßig Erlangtes entfernen.",
+          "Das Konto kann außerdem für eine bestimmte Zeit oder dauerhaft gesperrt und in schweren Fällen gelöscht werden.",
+          "Ein gesperrter Nutzer kann den Grund und die Dauer der Sperre in seinem Profil einsehen.",
+          "Der Nutzer kann die Überprüfung einer Maßnahme per E-Mail an contact@vetusrex.online beantragen."
+        ]
+      },
+      {
+        "title": "Verfügbarkeit",
+        "clauses": [
+          "Das Spiel befindet sich in Entwicklung und wird in seinem aktuellen Zustand angeboten. Es kann Fehler enthalten, unterbrochen oder geändert werden, und der Fortschritt kann zurückgesetzt werden."
+        ]
+      },
+      {
+        "title": "Rechte des Nutzers",
+        "clauses": [
+          "Der Nutzer kann per E-Mail an contact@vetusrex.online Auskunft über seine Daten sowie deren Berichtigung oder Löschung verlangen.",
+          "Der Nutzer kann sein Konto unter Mein Profil > Optionen löschen.",
+          "Ist das Konto gesperrt, muss die Löschung per E-Mail beantragt werden. TikiTiki Studios bewahrt einen Eintrag über die Sperre und eine Kennung der E-Mail-Adresse auf, um die Sperre durchzusetzen."
+        ]
+      },
+      {
+        "title": "Änderungen der Bedingungen",
+        "clauses": [
+          "Wenn sich diese Bedingungen ändern, ist für die weitere Nutzung des Kontos eine erneute Zustimmung erforderlich."
+        ]
+      }
+    ]
   }
 }

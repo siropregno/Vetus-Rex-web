@@ -118,9 +118,7 @@ const Ranking = () => {
                   {myRows.map(({ char, row, position }) => (
                     <div key={char.id} className="my-chars-row">
                       <p className='my-chars-name'>{char.player_name} (Lvl. {char.level})</p>
-                      <div className="my-chars-sep"></div>
                       <p>{valueText(row)}</p>
-                      <div className="my-chars-sep"></div>
                       <p className={`${position ? '' : 'not-listed'}`}>{position ? `#${position}` : t('ranking.notListed')}</p>
                     </div>
                   ))}

@@ -482,7 +482,7 @@ body.modal-open {
 
 .button-danger { --face: var(--face-blood); color: #ffeee9; }
 
-.button-discord { --face: var(--face-discord); color: #fff; font-size: 20px; }
+.button-discord { --face: var(--face-discord); color: #fff; }
 
 /* ---------- Footer ---------- */
 
@@ -644,22 +644,24 @@ body.modal-open {
     to { transform: rotate(360deg); }
 }
 
+/* Error de un formulario: solo texto */
+.error-message {
+    width: 100%;
+    color: var(--error-text);
+    font-size: 0.95rem;
+}
+
+/* Aviso de Amigos y del chat: solo texto, con el color según cómo salió */
 .message {
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-xs);
-    font-weight: 500;
+    font-size: 0.95rem;
 }
 
 .message.error {
-    background: var(--error-bg);
     color: var(--error-text);
-    box-shadow: inset 0 0 0 1px var(--error-border);
 }
 
 .message.success {
-    background: var(--success-bg);
     color: var(--success-text);
-    box-shadow: inset 0 0 0 1px var(--success-border);
 }
 
 .page-container {
@@ -790,18 +792,8 @@ body.modal-open {
 }
 
 .toast-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background: transparent;
   color: var(--success-text);
-  box-shadow: inset 0 0 0 1px var(--success-border);
-  border-radius: var(--radius-circle);
-  font-size: 12px;
   font-weight: bold;
-  flex-shrink: 0;
 }
 
 .toast-message {

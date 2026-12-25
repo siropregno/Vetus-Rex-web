@@ -179,6 +179,7 @@ const Navbar = () => {
                     <button onClick={handleProfile} className="dropdown-item">
                       {t('nav.myProfile')}
                     </button>
+                    <div className="dropdown-divider"></div>
                     <button onClick={() => { navigate(langPath('/profile?tab=friends')); setIsMenuOpen(false); }} className="dropdown-item">
                       {t('nav.friends')}
                       {friendsNews > 0 && (
@@ -187,6 +188,10 @@ const Navbar = () => {
                           <span className="nav-news-sr">{t('nav.friendsNews', { count: friendsNews })}</span>
                         </span>
                       )}
+                    </button>
+                    <div className="dropdown-divider"></div>
+                    <button onClick={() => { navigate(langPath('/companion')); setIsMenuOpen(false); }} className="dropdown-item">
+                      {t('companion.title')}
                     </button>
                     <div className="dropdown-divider"></div>
                     <button onClick={() => { navigate(langPath('/support')); setIsMenuOpen(false); }} className="dropdown-item">

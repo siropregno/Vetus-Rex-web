@@ -1,0 +1,46 @@
+/* Documento: texto corrido, sin tarjetas ni adornos */
+.agreement {
+  width: min(720px, 100% - 2rem);
+  padding-block: var(--space-4xl);
+  color: var(--text);
+  text-align: left;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.agreement h1,
+.agreement h2 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.agreement h1 {
+  font-size: 1.75rem;
+}
+
+.agreement h2 {
+  margin: var(--space-2xl) 0 var(--space-sm);
+  font-size: 1.1rem;
+}
+
+.agreement p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.agreement .agreement-date {
+  margin-bottom: var(--space-xl);
+  color: var(--light-grey);
+}
+
+.agreement-clause {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 768px) {
+  .agreement {
+    padding-block: var(--space-3xl);
+  }
+}

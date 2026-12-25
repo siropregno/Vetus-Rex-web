@@ -40,6 +40,11 @@ const Login = () => {
     if (error) setError('')
   }
 
+  const errorText = ({ message, status }) => {
+    if (message === 'Invalid credentials') return t('login.invalid')
+    return t(!status || status >= 500 ? 'login.noConnection' : 'login.unexpectedError')
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -48,7 +53,7 @@ const Login = () => {
     try {
       const { error } = await signIn(formData.email.trim(), formData.password)
       if (error) {
-        setError(error.message)
+        setError(errorText(error))
       } else {
         navigate(next, { replace: true })
       }
@@ -73,8 +78,12 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
             <input
-              type="email"
+              type="text"
               name="email"
+              inputMode="email"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
               value={formData.email}
               onChange={handleChange}
               className="input-field"
@@ -88,6 +97,7 @@ const Login = () => {
             <input
               type="password"
               name="password"
+              autoComplete="current-password"
               value={formData.password}
               onChange={handleChange}
               className="input-field"
@@ -98,12 +108,7 @@ const Login = () => {
             />
           </div>
 
-          {error && (
-            <div className="error-message" role="alert" aria-live="polite">
-              <span className="error-icon">⚠️</span>
-              {error}
-            </div>
-          )}
+          {error && <p className="error-message" role="alert">{error}</p>}
 
           <button
             type="submit"

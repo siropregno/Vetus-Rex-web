@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTrash } from '@fortawesome/free-solid-svg-icons'
 import { useAuthContext } from '../../hooks/useAuthContext'
 import { getUserCharacters, deleteCharacter } from '../../lib/database'
+import { langPath } from '../../utils/helpers'
 import Modal from '../Modal/Modal'
 import logger from '../../utils/logger'
 import './Chars.css'
@@ -111,6 +113,10 @@ const Chars = () => {
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="chars-companion">
+              <p>{t('chars.companionDesc')}</p>
+              <Link to={langPath('/companion')} className="button-b">{t('chars.openCompanion')}</Link>
             </div>
           </>
         )}

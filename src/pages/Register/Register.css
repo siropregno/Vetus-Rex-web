@@ -46,6 +46,25 @@
   width: 100%;
 }
 
+.register-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  color: var(--light-grey);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.register-agreement input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.register-agreement a {
+  color: var(--accent);
+}
+
 
 @media (max-width: 768px) {
   .register-card {

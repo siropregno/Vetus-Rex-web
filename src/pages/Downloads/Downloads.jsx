@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DOWNLOADS } from '../../lib/downloads'
+import { DOWNLOADS, FREE_SPACE_GB, LINUX_MIN } from '../../lib/downloads'
 import windowsIcon from '../../assets/os-windows.png'
 import linuxIcon from '../../assets/os-linux.png'
 import './Downloads.css'
 
 const ICONS = { windows: windowsIcon, linux: linuxIcon }
+const DISTROS = Object.entries(LINUX_MIN).map(([name, version]) => `${name} ${version}`).join(', ')
 
 const Downloads = () => {
   const { t } = useTranslation()
@@ -29,8 +30,22 @@ const Downloads = () => {
               <a href={url} className="button-a download-button" aria-label={t('downloads.buttonFor', { os: name })}>
                 {t('downloads.button')}
               </a>
+              <div className="download-needs">
+                <dl>
+                  <dt>{t('downloads.systemLabel')}</dt>
+                  <dd>{t(`downloads.system.${os}`, { distros: DISTROS })}</dd>
+                  <dt>{t('downloads.graphicsLabel')}</dt>
+                  <dd>{t('downloads.graphics')}</dd>
+                  <dt>{t('downloads.spaceLabel')}</dt>
+                  <dd>{t('downloads.space', { gb: FREE_SPACE_GB })}</dd>
+                </dl>
+                <p>{t(`downloads.note.${os}`)}</p>
+              </div>
             </section>
           ))}
+          <ul className="downloads-general">
+            {t('downloads.general', { returnObjects: true }).map((note) => <li key={note}>{note}</li>)}
+          </ul>
         </div>
       </div>
     </>

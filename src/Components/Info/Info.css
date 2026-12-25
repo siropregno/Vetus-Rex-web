@@ -102,19 +102,6 @@
   font-size: 1em;
 }
 
-.profile-form .form-group .input-field {
-  flex: 1;
-}
-
-
-
-
-
-.button-group {
-  display: flex;
-  gap: var(--space-md);
-}
-
 .account-info {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
   box-shadow: var(--panel-bevel);
@@ -204,11 +191,6 @@
 
   .profile-form .form-group label {
     text-align: left;
-  }
-
-  .button-group {
-    flex-direction: column;
-    width: 100%;
   }
 
   }

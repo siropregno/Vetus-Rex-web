@@ -153,30 +153,31 @@
     border-radius: var(--radius-xs);
     background-color: var(--panel);
     box-shadow: var(--panel-bevel);
-  width: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-items: center;
+  gap: var(--space-md) clamp(var(--space-lg), 9vw, 8rem);
 }
 
+/* Las filas comparten las tres columnas: nombre al centro, cantidad y puesto contra su borde derecho */
 .my-chars-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3xl);
-  flex-wrap: wrap;
+  display: contents;
+}
+
+.my-chars-row p {
+  text-align: right;
+}
+
+.my-chars-row .my-chars-name {
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .my-chars-level {
   font-family: var(--font-ui);
   font-size: 0.85rem;
   color: var(--wht-60);
-}
-
-.my-chars-sep {
-  width: var(--space-2xl);
-  font-size: 0.8rem;
-  user-select: none;
 }
 
 .my-chars-value {

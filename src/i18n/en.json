@@ -27,6 +27,7 @@
     "pageTitle": "Vetus Rex - Embark on an Unforgettable Adventure",
     "bannerTitle": "Embark on an <accent>Unforgettable</accent> Adventure",
     "bannerText": "Step into a vast, unexplored world and uncover the secrets hidden within the enigmatic lands of the Old King. Rise as the hero who will shape the fate of the world as we know it. Are you ready?",
+    "bannerCta": "Download the game",
     "epicCombat": "Epic Combat",
     "epicCombatDesc": "Master tab target-based battles against fearsome creatures",
     "vastWorld": "Vast World",
@@ -41,21 +42,35 @@
   "login": {
     "pageTitle": "Vetus Rex | Sign In",
     "title": "Sign In",
-    "emailPlaceholder": "Email",
+    "emailPlaceholder": "Email or username",
     "passwordPlaceholder": "Password",
     "submitLoading": "Signing in...",
     "submit": "Sign In",
     "noAccount": "Don't have an account?",
     "createAccount": "Create Account",
     "backHome": "← Back to Home",
+    "invalid": "Incorrect username or password.",
+    "noConnection": "Could not connect to the server. Try again later.",
     "unexpectedError": "Unexpected error. Please try again."
+  },
+  "changePassword": {
+    "pageTitle": "Vetus Rex | Password",
+    "title": "Change Password",
+    "current": "Current password",
+    "new": "New password",
+    "save": "Save",
+    "done": "Password updated. Your other devices were signed out.",
+    "wrongCurrent": "The current password is not correct.",
+    "same": "The new password is the same as the current one.",
+    "weak": "Choose a stronger password.",
+    "wait": "Wait a minute before trying again."
   },
   "register": {
     "pageTitle": "Vetus Rex | Register",
     "title": "Create Account",
     "subtitle": "Join the community",
     "usernamePlaceholder": "Username",
-    "usernameHelp": "3-20 characters, no spaces",
+    "usernameHelp": "3-20 characters: letters, numbers and _",
     "emailPlaceholder": "Email",
     "passwordPlaceholder": "Password",
     "passwordHelp": "Minimum 8 characters",
@@ -65,7 +80,9 @@
     "signIn": "Sign In",
     "backHome": "← Back to Home",
     "usernameRequired": "Username is required",
-    "usernameNoSpaces": "Username cannot contain spaces",
+    "usernameInvalid": "Username can only contain letters, numbers and _",
+    "emailTaken": "An account with that email already exists.",
+    "rejected": "The account could not be created. Try another username or write to contact@vetusrex.online.",
     "unexpectedError": "Unexpected error. Please try again."
   },
   "profile": {
@@ -84,18 +101,11 @@
     "delete": "Delete",
     "email": "Email:",
     "username": "Username:",
-    "usernamePlaceholder": "Your username",
-    "editProfile": "Edit profile",
-    "saving": "Saving...",
-    "save": "Save",
-    "cancel": "Cancel",
     "memberSince": "Member since",
     "dateNotAvailable": "Date not available",
-    "profileUpdated": "Profile updated successfully",
     "avatarUpdated": "Avatar updated successfully",
     "avatarDeleted": "Avatar deleted successfully",
     "profileCreated": "Profile created successfully",
-    "unexpectedError": "Unexpected error while updating profile",
     "invalidImage": "Please select a valid image",
     "imageTooLarge": "Image must be less than 5MB",
     "uploadError": "Error uploading image",
@@ -113,6 +123,8 @@
     "loadingChars": "Loading characters...",
     "noChars": "You don't have any characters yet. Create your first character in the game.",
     "charCount": "Your characters ({{count}}/5)",
+    "companionDesc": "Your characters' map, inventory and quests, on your phone too.",
+    "openCompanion": "Open the Companion",
     "level": "Level {{level}}",
     "deleteTitle": "Delete Character",
     "deleteMessage": "Are you sure you want to delete this character?",
@@ -240,15 +252,16 @@
     "notificationsDesc": "Receive an email when a new article is published",
     "language": "Language",
     "languageDesc": "Change application language",
-    "comingSoon": "Coming Soon",
     "privacySecurity": "Privacy & Security",
     "changePassword": "Change Password",
+    "change": "Change",
     "changePasswordDesc": "Update your access password",
-    "twoFactor": "Two-Factor Authentication",
-    "twoFactorDesc": "Set up two-factor authentication",
     "data": "Data",
     "exportData": "Export Data",
-    "exportDataDesc": "Download a copy of all your data",
+    "exportDataDesc": "Download a copy of your data",
+    "download": "Download",
+    "downloading": "Preparing...",
+    "exportFailed": "Your data could not be downloaded. Try again later.",
     "dangerZone": "Danger Zone",
     "deleteAccount": "Delete Account",
     "deleteAccountDesc": "This action will permanently delete your account and all associated data. It cannot be undone.",
@@ -262,6 +275,7 @@
     "deleteForever": "Delete Forever",
     "continue": "Continue",
     "promptPlaceholder": "Type \"DELETE\"",
+    "deleteSuspended": "Your account is suspended. To delete it, write to contact@vetusrex.online.",
     "unexpectedError": "Unexpected error while deleting account"
   },
   "patchNotes": {
@@ -395,7 +409,25 @@
     "button": "Download",
     "buttonFor": "Download for {{os}}",
     "windows": "Installer (.exe)",
-    "linux": "Package for Debian and Ubuntu (.deb)"
+    "linux": "Package for Debian and Ubuntu (.deb)",
+    "systemLabel": "System",
+    "system": {
+      "windows": "Windows 10 or 11, 64-bit",
+      "linux": "{{distros}} or newer, 64-bit"
+    },
+    "graphicsLabel": "Graphics card",
+    "graphics": "Vulkan (2016+)",
+    "spaceLabel": "Storage",
+    "space": "{{gb}} GB free",
+    "note": {
+      "windows": "If you got a Windows Defender alert: \"More info\" > \"Run anyway\".",
+      "linux": "NVIDIA: install the recommended driver. No Fedora, Arch or Steam Deck package."
+    },
+    "general": [
+      "Account and internet required.",
+      "No gamepad support.",
+      "macOS version planned."
+    ]
   },
   "gallery": {
     "pageTitle": "Vetus Rex | Gallery",
@@ -996,5 +1028,102 @@
       "on": "It has started.",
       "back": "Back on {{date}}."
     }
+  },
+  "agreement": {
+    "pageTitle": "Vetus Rex | Terms and Conditions",
+    "title": "Terms and Conditions",
+    "checkbox": "I have read and accept the <doc>Terms and Conditions</doc>",
+    "read": "Read the terms",
+    "accept": "I accept",
+    "decline": "I do not accept",
+    "failed": "Could not save. Please try again.",
+    "updated": "Last updated: {{date}}",
+    "intro": "These terms are agreed between the user and TikiTiki Studios, and govern the use of the account, the website, the game Vetus Rex and its official servers.",
+    "gate": "They set out the data that is stored and the measures that may be applied to an account. If they are not accepted, you will be signed out.",
+    "sections": [
+      {
+        "title": "Acceptance",
+        "clauses": [
+          "The account may only be used if these terms are accepted.",
+          "The user must be at least 13 years old. Users under 16 need the permission of a parent or guardian."
+        ]
+      },
+      {
+        "title": "Account",
+        "clauses": [
+          "The account is personal. The user is responsible for keeping their password secure and for the activity carried out from their account."
+        ]
+      },
+      {
+        "title": "Data stored",
+        "clauses": [
+          "Account data: email address, username, profile photo, encrypted password and preferences.",
+          "Game data: characters, progress, duel results and save history.",
+          "Communications: forum posts and comments, support tickets, private messages and chat on the official servers.",
+          "Activity: friends, blocks, online status and current game zone.",
+          "Connection: IP address, and times of joining and leaving the official servers."
+        ]
+      },
+      {
+        "title": "Use and retention of data",
+        "clauses": [
+          "Data is used to operate the game and the website, provide support, send news emails and detect breaches of these terms. News emails can be turned off in My Profile > Options.",
+          "TikiTiki Studios does not sell the user's data or show advertising.",
+          "Private messages are deleted after {{days}} days."
+        ]
+      },
+      {
+        "title": "Third-party access to data",
+        "clauses": [
+          "TikiTiki Studios uses the services of Supabase (database and accounts), Resend (email), GitHub (website and downloads) and Cloudflare (network), which process data in order to provide those services.",
+          "The username, profile photo, forum posts and comments, and characters listed in the ranking are public.",
+          "Accepted friends can see the user's online status and zone and, when the user hosts a game, their IP address.",
+          "Servers operated by other players are not under the control of TikiTiki Studios. Their operators can see the IP address and chat of anyone who connects."
+        ]
+      },
+      {
+        "title": "Conduct",
+        "clauses": [
+          "Using cheats or bots and exploiting game bugs is prohibited.",
+          "Harassing or discriminating against others, and posting spam or illegal content, is prohibited.",
+          "Selling accounts, items or gold for real money is prohibited."
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "clauses": [
+          "TikiTiki Studios records the chat on the official servers and may review chat, private messages and game logs following a report or an indication of a breach."
+        ]
+      },
+      {
+        "title": "Account measures",
+        "clauses": [
+          "In the event of a breach, TikiTiki Studios may delete posts and comments, rename characters and remove anything improperly obtained.",
+          "It may also suspend the account for a set period or permanently and, in serious cases, delete it.",
+          "A suspended user can see the reason for the suspension and its duration in their profile.",
+          "The user may request a review of a measure by writing to contact@vetusrex.online."
+        ]
+      },
+      {
+        "title": "Availability",
+        "clauses": [
+          "The game is in development and is provided in its current state. It may contain errors, be interrupted or be modified, and progress may be reset."
+        ]
+      },
+      {
+        "title": "User rights",
+        "clauses": [
+          "The user may request access to, correction of or deletion of their data by writing to contact@vetusrex.online.",
+          "The user may delete their account in My Profile > Options.",
+          "If the account is suspended, its deletion must be requested by email. TikiTiki Studios keeps a record of the suspension and an identifier of the email address in order to enforce it."
+        ]
+      },
+      {
+        "title": "Changes to the terms",
+        "clauses": [
+          "If these terms change, a new acceptance will be required to keep using the account."
+        ]
+      }
+    ]
   }
 }

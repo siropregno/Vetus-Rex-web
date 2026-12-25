@@ -44,6 +44,19 @@
   margin-bottom: var(--space-2xl);
 }
 
+/* Acceso al companion, debajo de los personajes */
+.chars-companion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.chars-companion p {
+  margin: 0;
+  color: var(--light-grey);
+}
+
 .character-card {
   display: flex;
   align-items: center;

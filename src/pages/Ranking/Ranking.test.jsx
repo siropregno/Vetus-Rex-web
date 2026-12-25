@@ -71,6 +71,14 @@ describe('Ranking', () => {
     expect(rows).toEqual(['Aria (Lvl. 9)1 ganado#3', 'Zoe (Lvl. 1)0 ganadosNo listado'])
   })
 
+  // Las filas se alinean en una grilla de tres columnas: una celda de más o de menos las corre a todas.
+  it('gives each of your characters its name, amount and place, in that order', async () => {
+    auth.value = { user: { id: 'u' }, isAuthenticated: true }
+    await mount()
+    const cells = [...host.querySelectorAll('.my-chars-row')].map((row) => [...row.children].map((c) => c.textContent))
+    expect(cells).toEqual([['Aria (Lvl. 9)', (1200).toLocaleString(), '#1'], ['Zoe (Lvl. 1)', '0', es.ranking.notListed]])
+  })
+
   it('ignores a slow answer from another tab', async () => {
     let late
     await mount()
