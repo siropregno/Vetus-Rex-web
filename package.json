@@ -13,8 +13,7 @@
     "eval:downloads": "node scripts/check_downloads.mjs",
     "eval:studio": "node scripts/check_studio.mjs",
     "eval:discord": "node scripts/check_discord.mjs",
-    "eval:agreement": "node scripts/check_agreement.mjs",
-    "eval:export": "node scripts/check_export.mjs"
+    "eval:agreement": "node scripts/check_agreement.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
