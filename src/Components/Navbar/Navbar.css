@@ -586,10 +586,17 @@
     max-width: 160px;
   }
 
+  /* Se ve y se toca solo con el menú abierto. Con `visible` quedaba invisible sobre toda la página.
+     También con :hover: en el celular sigue puesto después de tocar. */
+  .dropdown-menu,
+  .user-dropdown:hover .dropdown-menu {
+    visibility: inherit;
+    transition: none;
+  }
+
   .dropdown-menu {
     position: static;
     opacity: 1;
-    visibility: visible;
     transform: none;
     background: var(--wht-6);
     border: 1px solid var(--wht-10);
