@@ -31,15 +31,16 @@
   white-space: nowrap;
 }
 
-/* Tabla de categorías: panel tallado con filas separadas por surcos */
+/* Tabla de categorías: una ventana con las filas separadas por líneas */
 .forum-category-list {
   width: 100%;
   display: flex;
   justify-content: space-between;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   overflow: hidden;
 }
 
@@ -48,11 +49,9 @@
   grid-template-columns: minmax(0, 1fr) 90px minmax(0, 0.8fr);
   gap: var(--space-xl);
   padding: var(--space-md) var(--space-lg);
-  box-shadow: inset 0 -2px 0 #050403, inset 0 -3px 0 rgba(255, 255, 255, 0.05);
-  font-family: var(--font-ui);
+  border-bottom: var(--line);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  color: var(--light-grey);
+  color: var(--g-muted);
   padding-inline: var(--space-xl);
 }
 
@@ -78,12 +77,12 @@
   left: var(--space-lg);
   right: var(--space-lg);
   top: -1px;
-  height: 2px;
-  background: var(--groove);
+  height: 1px;
+  background: var(--g-separator);
 }
 
 .forum-category-row:hover {
-  background: var(--wht-3);
+  background: var(--g-row-hover);
 }
 
 .forum-col-category {
@@ -95,18 +94,7 @@
 
 /* Ícono de categoría en un medallón; el ícono toma el color de la categoría */
 .forum-category-icon {
-  --tag-color: var(--accent);
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-circle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-  color: var(--tag-color);
-  background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-  box-shadow: var(--medal-shadow);
+  --size: 46px;
 }
 
 .forum-category-info {
@@ -117,16 +105,14 @@
 }
 
 .forum-category-name {
-  font-family: var(--font-ui);
+  font-family: var(--g-font-title);
+  font-weight: 700;
   font-size: 1.05rem;
-  letter-spacing: 0.05em;
-  color: var(--bone);
 }
 
 .forum-category-desc {
-  font-family: var(--font-body);
   font-size: 0.9rem;
-  color: var(--light-grey);
+  color: var(--g-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,16 +127,14 @@
 }
 
 .forum-stat-number {
-  font-family: var(--font-ui);
   font-size: 1.3rem;
-  color: var(--bone);
+  color: var(--g-text-soft);
   font-variant-numeric: tabular-nums;
 }
 
 .forum-stat-label {
-  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: var(--light-grey);
+  color: var(--g-muted);
 }
 
 .forum-col-last {
@@ -162,19 +146,18 @@
 }
 
 .forum-last-title {
-  font-family: var(--font-body);
+  font-family: var(--g-font);
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text);
+  color: var(--g-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .forum-last-meta {
-  font-family: var(--font-body);
   font-size: 0.82rem;
-  color: var(--light-grey);
+  color: var(--g-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -187,12 +170,12 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-3xl);
-  color: var(--light-grey);
+  color: var(--g-muted);
   gap: var(--space-lg);
 }
 
 .forum-error p {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 @media (max-width: 768px) {

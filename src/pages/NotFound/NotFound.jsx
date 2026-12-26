@@ -12,7 +12,7 @@ const NotFound = () => {
 
   return (
     <div className="notfound">
-      <FontAwesomeIcon icon={faSpider} className="notfound-icon" />
+      <FontAwesomeIcon icon={faSpider} className="medallion notfound-icon" />
       <p className="notfound-message" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(t('notFound.message')) }} />
       <p className="notfound-hint">{t('notFound.hint')}</p>
       <a href={langPath('/')} className="button-a notfound-home">{t('notFound.returnHome')}</a>

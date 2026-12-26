@@ -215,7 +215,7 @@ const NewsCreate = () => {
 
   return (
     <div className="news-create-page">
-      <button className="news-detail-back" onClick={() => { navigate(isEditMode ? langPath(`/news/${id}`) : langPath('/news')) }}>
+      <button className="text-link news-detail-back" onClick={() => { navigate(isEditMode ? langPath(`/news/${id}`) : langPath('/news')) }}>
         {t(isEditMode ? 'newsCreate.backToArticle' : 'newsCreate.backToNews')}
       </button>
 
@@ -231,7 +231,7 @@ const NewsCreate = () => {
           <label htmlFor="news-tag">{t('newsCreate.categoryLabel')}</label>
           <select
             id="news-tag"
-            className="input-field"
+            className="select-field"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
           >
@@ -249,7 +249,7 @@ const NewsCreate = () => {
           {coverPreview ? (
             <div className="cover-preview">
               <img src={coverPreview} alt="Cover preview" />
-              <button type="button" className="cover-remove" onClick={removeCover}>
+              <button type="button" className="button-b cover-remove" onClick={removeCover}>
                 {t('newsCreate.removeCover')}
               </button>
             </div>
@@ -278,7 +278,7 @@ const NewsCreate = () => {
               type="button"
               role="tab"
               aria-selected={activeLang === lang}
-              className={`news-lang-tab ${activeLang === lang ? 'active' : ''} ${isLangComplete(lang) ? 'complete' : 'incomplete'}`}
+              className={`button-b news-lang-tab ${activeLang === lang ? 'active' : ''} ${isLangComplete(lang) ? 'complete' : 'incomplete'}`}
               onClick={() => setActiveLang(lang)}
             >
               {t(`newsCreate.langNames.${lang}`)}
@@ -293,7 +293,7 @@ const NewsCreate = () => {
           <div
             key={lang}
             className="news-lang-panel"
-            style={{ display: activeLang === lang ? 'block' : 'none' }}
+            style={{ display: activeLang === lang ? 'flex' : 'none' }}
           >
             <div className="form-group">
               <label htmlFor={`news-title-${lang}`}>

@@ -205,7 +205,7 @@ const Conversation = ({ username, status, onClose, onChanged }) => {
   return (
     <section className="friends-chat" aria-label={t('friends.chat.title', { name: shown })}>
       <header className="friends-chat-head">
-        <button type="button" className="friends-icon-btn friends-chat-back" onClick={onClose} title={t('friends.chat.back')} aria-label={t('friends.chat.back')}>
+        <button type="button" className="icon-btn friends-chat-back" onClick={onClose} title={t('friends.chat.back')} aria-label={t('friends.chat.back')}>
           <FontAwesomeIcon icon={faArrowLeft} />
         </button>
         <div className="friends-who">

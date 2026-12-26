@@ -26,7 +26,7 @@ const DUELS = [
 
 let host, root
 const mount = async () => { await act(async () => { root.render(<Ranking />) }) }
-const tab = (name) => [...host.querySelectorAll('.tag-filter-btn')].find((b) => b.textContent === name)
+const tab = (name) => [...host.querySelectorAll('.news-tags-filter button')].find((b) => b.textContent === name)
 const open = async (name) => { await act(async () => { tab(name).click() }) }
 
 beforeEach(async () => {
@@ -43,7 +43,7 @@ afterEach(async () => { await act(async () => root.unmount()); host.remove(); vi
 describe('Ranking', () => {
   it('keeps gold as the first tab', async () => {
     await mount()
-    expect([...host.querySelectorAll('.tag-filter-btn')].map((b) => b.textContent)).toEqual(['Oro', 'Experiencia', 'Duelos'])
+    expect([...host.querySelectorAll('.news-tags-filter button')].map((b) => b.textContent)).toEqual(['Oro', 'Experiencia', 'Duelos'])
     expect(db.getDuelRanking).not.toHaveBeenCalled()
     expect(host.querySelector('.ranking-value').textContent).toBe((1200).toLocaleString())
   })

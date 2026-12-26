@@ -1,8 +1,15 @@
 # Supabase Edge Functions
 
-The look of every email (logo, panel, button, colors of the website) is in `_shared/email.ts`; each
-function has its own content in `email.ts`. Tests: `npx vitest run supabase`. After changing the look,
-deploy both functions and paste the reset password email again (`supabase/templates/README.md`).
+Every email looks like the game, same as the website: `_shared/email.ts` builds the pieces (`gameWindow`,
+`card`, `button`, `tag`) with tables, and each function has its own content in `email.ts`. The colors and
+sizes are in `_shared/game_ui.ts` and the images in `public/game-ui/email-*`: `npm run game-ui` writes both
+from the game, so don't edit them by hand.
+
+- Tests: `npx vitest run supabase`. `npm run eval:emails` draws every email as Apple Mail, Gmail and Outlook
+  show it, and with images blocked (`-- --shots folder` saves the pictures).
+- After changing the look: publish the website first (the emails load their images from it), check them with
+  `npm run eval:emails -- --live`, then deploy both functions and paste the reset password email again
+  (`supabase/templates/README.md`).
 
 ## send-news-notification
 

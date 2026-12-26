@@ -11,9 +11,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  font-family: var(--font-ui);
   font-size: 0.9rem;
-  letter-spacing: 0.06em;
 }
 
 .forum-crumbs li {
@@ -21,7 +19,6 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
-  font-family: var(--font-ui);
 }
 
 .forum-crumbs a,
@@ -31,17 +28,17 @@
 }
 
 .forum-crumbs a {
-  color: var(--accent);
+  color: var(--g-gold-bright);
   text-decoration: none;
   transition: color var(--transition-base);
 }
 
 .forum-crumbs a:hover {
-  color: var(--bone);
+  color: var(--g-text-soft);
 }
 
 .forum-crumbs span {
-  color: var(--light-grey);
+  color: var(--g-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -49,6 +46,6 @@
 }
 
 .forum-crumbs-sep {
-  color: var(--bronze-dk);
+  color: var(--g-bronze);
   font-size: 0.65rem;
 }

@@ -7,8 +7,8 @@
   "start_url": "/en/companion",
   "scope": "/en/companion",
   "display": "standalone",
-  "background_color": "#050403",
-  "theme_color": "#050403",
+  "background_color": "#050302",
+  "theme_color": "#050302",
   "icons": [
     {
       "src": "/companion-app/icon-192.png",

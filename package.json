@@ -10,6 +10,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "game-ui": "python scripts/game_ui.py",
+    "eval:game-ui": "python scripts/game_ui.py --check",
+    "eval:ui": "node scripts/check_ui.mjs",
+    "eval:emails": "node supabase/functions/check_emails.mjs",
     "eval:downloads": "node scripts/check_downloads.mjs",
     "eval:studio": "node scripts/check_studio.mjs",
     "eval:discord": "node scripts/check_discord.mjs",
@@ -49,6 +53,7 @@
     "eslint-plugin-react-refresh": "^0.4.22",
     "globals": "^16.4.0",
     "jsdom": "^29.1.1",
+    "playwright-core": "^1.66.1",
     "vite": "^7.1.7",
     "vitest": "^4.1.10"
   },

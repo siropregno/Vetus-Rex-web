@@ -64,7 +64,7 @@ const ChangePassword = () => {
         )}
 
         <div className="back-home">
-          <button type="button" className="back-btn" onClick={() => navigate(langPath('/'))}>{t('login.backHome')}</button>
+          <button type="button" className="text-link" onClick={() => navigate(langPath('/'))}>{t('login.backHome')}</button>
         </div>
       </div>
     </div>

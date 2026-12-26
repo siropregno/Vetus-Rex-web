@@ -61,13 +61,13 @@ const AdminUsers = () => {
       <div className="admin-search-bar">
         <input
           type="text"
-          className="admin-search-input"
+          className="input-field admin-search-input"
           placeholder={t('admin.searchPlaceholder')}
           value={search}
           onChange={handleSearch}
         />
         <select
-          className="admin-filter-select"
+          className="select-field"
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
         >
@@ -77,7 +77,7 @@ const AdminUsers = () => {
           <option value="admin">{t('admin.roles.admin')}</option>
         </select>
         <select
-          className="admin-filter-select"
+          className="select-field"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
@@ -140,12 +140,12 @@ const AdminUsers = () => {
 
           <div className="admin-pagination">
             {page > 0 && (
-              <button className="admin-btn" onClick={() => setPage(page - 1)}>
+              <button className="button-b" onClick={() => setPage(page - 1)}>
                 ← {t('admin.prev')}
               </button>
             )}
             {hasMore && (
-              <button className="admin-btn" onClick={() => setPage(page + 1)}>
+              <button className="button-b" onClick={() => setPage(page + 1)}>
                 {t('admin.next')} →
               </button>
             )}

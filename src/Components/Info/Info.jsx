@@ -115,7 +115,7 @@ const Info = () => {
     <div className="info-container">
 
       <div className="avatar-section">
-        <div className="avatar-circle">
+        <div className="medallion avatar-circle">
           {avatarPreview ? (
             <img src={avatarPreview} alt={t('info.avatarPreview', 'Avatar preview')} className="avatar-img" />
           ) : profile?.avatar_url ? (

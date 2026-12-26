@@ -97,7 +97,7 @@ const NewsDetail = () => {
     return (
       <div className="news-detail-page">
         <div className="notfound">
-          <FontAwesomeIcon icon={faSpider} className="notfound-icon" />
+          <FontAwesomeIcon icon={faSpider} className="medallion notfound-icon" />
           <p className="notfound-message" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(t('newsDetail.devoured')) }} />
           <p className="notfound-hint">{t('newsDetail.devouredHint')}</p>
           <a href={langPath('/news')} className="button-a notfound-home">{t('newsDetail.backToNews')}</a>
@@ -112,7 +112,7 @@ const NewsDetail = () => {
 
   return (
     <div className="news-detail-page">
-      <button className="news-detail-back" onClick={() => { navigate(langPath('/news')) }}>
+      <button className="text-link news-detail-back" onClick={() => { navigate(langPath('/news')) }}>
         {t('newsDetail.backToNews')}
       </button>
 
@@ -125,7 +125,7 @@ const NewsDetail = () => {
       <div className="news-detail-header">
         {tag && (
           <span
-            className="news-detail-tag"
+            className="tag news-detail-tag"
             style={{ '--tag-color': tag.color }}
           >
             {t(tag.label)}
@@ -140,10 +140,10 @@ const NewsDetail = () => {
               <img
                 src={article.profiles.avatar_url}
                 alt=""
-                className="news-detail-avatar"
+                className="medallion news-detail-avatar"
               />
             ) : (
-              <span className="news-detail-avatar-fallback">
+              <span className="medallion news-detail-avatar-fallback">
                 {article.profiles?.username?.charAt(0)?.toUpperCase() || '?'}
               </span>
             )}

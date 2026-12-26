@@ -104,7 +104,7 @@ const Chars = () => {
                   </div>
                   <div className="character-actions">
                     <button 
-                      className="delete-btn"
+                      className="icon-btn danger"
                       onClick={() => handleDelete(character.id)}
                       title="Delete character"
                     >

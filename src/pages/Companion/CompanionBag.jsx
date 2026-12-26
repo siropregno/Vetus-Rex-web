@@ -83,18 +83,18 @@ const CompanionBag = ({ game, character, onOpen }) => {
       <h3 className="cmp-h3">{t('companion.bag.title')}</h3>
       <div className="cmp-chips" role="group" aria-label={t('companion.bag.category')}>
         {CATEGORIES.filter((c) => c === 'all' || counts[c] > 0).map((c) => (
-          <button key={c} type="button" className={`cmp-chip${category === c ? ' is-on' : ''}`} aria-pressed={category === c} onClick={() => setCategory(c)}>
+          <button key={c} type="button" className={`button-b cmp-filter${category === c ? ' active' : ''}`} aria-pressed={category === c} onClick={() => setCategory(c)}>
             {t(`companion.cat.${c}`)} <b>{counts[c]}</b>
           </button>
         ))}
       </div>
       <div className="cmp-sortbar">
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('companion.bag.search')} aria-label={t('companion.bag.search')} />
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t('companion.bag.sort')}>
+        <input type="search" className="input-field" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('companion.bag.search')} aria-label={t('companion.bag.search')} />
+        <select className="select-field" value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t('companion.bag.sort')}>
           <option value="slots">{t('companion.sort.slots')}</option>
           {SORTS.map((s) => <option key={s} value={s}>{t(`companion.sort.${s}`)}</option>)}
         </select>
-        <button type="button" className="cmp-icon-btn" disabled={sort === 'slots'} onClick={() => setReverse((r) => !r)}
+        <button type="button" className="icon-btn cmp-icon-btn" disabled={sort === 'slots'} onClick={() => setReverse((r) => !r)}
           aria-pressed={reverse} aria-label={t('companion.bag.reverse')}>
           <FontAwesomeIcon icon={reverse ? faArrowUpWideShort : faArrowDownWideShort} />
         </button>

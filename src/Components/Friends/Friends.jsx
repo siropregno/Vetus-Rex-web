@@ -240,7 +240,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
               )}
               {state?.canHide && (
                 <label className="friends-hide">
-                  <input type="checkbox" checked={state.appearOffline} disabled={busy === 'hide'}
+                  <input type="checkbox" className="check-field" checked={state.appearOffline} disabled={busy === 'hide'}
                     onChange={(e) => handleHide(e.target.checked)} />
                   <span>
                     <b>{t('friends.appearOffline')}</b>
@@ -261,7 +261,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                         <span className="friends-status">{t('friends.inviteHint')}</span>
                       </div>
                       <div className="friends-actions">
-                        <button className="button-b friends-btn" onClick={() => handleDismiss(i.username)}>
+                        <button className="button-b" onClick={() => handleDismiss(i.username)}>
                           {t('friends.dismiss')}
                         </button>
                       </div>
@@ -283,14 +283,14 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                       </div>
                       <div className="friends-actions">
                         <button
-                          className="button-a friends-btn"
+                          className="button-a"
                           disabled={busy !== ''}
                           onClick={() => run(`accept:${f.username}`, () => friendsApi.accept(f.username))}
                         >
                           {t('friends.accept')}
                         </button>
                         <button
-                          className="button-b friends-btn"
+                          className="button-b"
                           disabled={busy !== ''}
                           onClick={() => run(`decline:${f.username}`, () => friendsApi.decline(f.username))}
                         >
@@ -298,7 +298,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                         </button>
                         {canBlock && (
                           <button
-                            className="friends-icon-btn"
+                            className="icon-btn"
                             disabled={busy !== ''}
                             onClick={() => setConfirmBlock(f.username)}
                             title={t('friends.block')}
@@ -339,7 +339,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                           <span className="friends-name" translate="no">
                             {f.username}
                             {f.unread > 0 && (
-                              <span className="friends-unread">
+                              <span className="count-badge friends-unread">
                                 <span aria-hidden="true">{f.unread}</span>
                                 <span className="friends-sr">{t('friends.unread', { count: f.unread })}</span>
                               </span>
@@ -356,7 +356,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                       <div className="friends-actions">
                         {canBlock && (
                           <button
-                            className="friends-icon-btn"
+                            className="icon-btn"
                             disabled={busy !== ''}
                             onClick={() => setConfirmBlock(f.username)}
                             title={t('friends.block')}
@@ -366,7 +366,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                           </button>
                         )}
                         <button
-                          className="friends-icon-btn"
+                          className="icon-btn"
                           disabled={busy !== ''}
                           onClick={() => setConfirmRemove(f.username)}
                           title={t('friends.remove')}
@@ -393,7 +393,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                       </div>
                       <div className="friends-actions">
                         <button
-                          className="button-b friends-btn"
+                          className="button-b"
                           disabled={busy !== ''}
                           onClick={() => run(`cancel:${f.username}`, () => friendsApi.remove(f.username))}
                         >
@@ -418,7 +418,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
                       </div>
                       <div className="friends-actions">
                         <button
-                          className="button-b friends-btn"
+                          className="button-b"
                           disabled={busy !== ''}
                           onClick={() => run(`unblock:${username}`, () => friendsApi.unblock(username))}
                         >
@@ -433,7 +433,7 @@ const Friends = ({ chatWith: chatWithProp, onChatChange } = {}) => {
 
             <p className="friends-footnote">
               {refreshFailed ? t('friends.refreshFailed') : t('friends.autoRefresh')}
-              <button className="friends-refresh" onClick={refresh}>
+              <button className="text-link friends-refresh" onClick={refresh}>
                 <FontAwesomeIcon icon={faRotateRight} /> {t('friends.refresh')}
               </button>
             </p>

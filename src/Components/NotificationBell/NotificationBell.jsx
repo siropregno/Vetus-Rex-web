@@ -102,13 +102,13 @@ const NotificationBell = () => {
   return (
     <div className="notification-bell" ref={dropdownRef}>
       <button
-        className="notification-bell-btn"
+        className="icon-btn"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t('notifications.title')}
       >
         <FontAwesomeIcon icon={faBell} />
         {unreadCount > 0 && (
-          <span className="notification-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+          <span className="count-badge notification-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
         )}
       </button>
 
@@ -117,7 +117,7 @@ const NotificationBell = () => {
           <div className="notification-dropdown-header">
             <span>{t('notifications.title')}</span>
             {unreadCount > 0 && (
-              <button className="notification-mark-all" onClick={handleMarkAllRead}>
+              <button className="text-link notification-mark-all" onClick={handleMarkAllRead}>
                 {t('notifications.markAllRead')}
               </button>
             )}
@@ -133,7 +133,7 @@ const NotificationBell = () => {
                   className={`notification-item ${!n.is_read ? 'unread' : ''}`}
                   onClick={() => handleNotificationClick(n)}
                 >
-                  <div className="notification-item-avatar">
+                  <div className="medallion notification-item-avatar">
                     {n.type === 'ticket_reply' ? (
                       <img src={supportAvatar} alt="" />
                     ) : n.profiles?.avatar_url ? (

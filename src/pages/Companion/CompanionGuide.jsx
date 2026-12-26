@@ -84,7 +84,7 @@ const CompanionGuide = ({ game, character, onOpenItem, onShowNpc, santa = null }
       {eventsNow && eventsCard}
       <section className="cmp-card">
         <h3 className="cmp-h3">{t('companion.guide.where')}</h3>
-        <input type="search" className="cmp-search" value={query} onChange={(e) => setQuery(e.target.value)}
+        <input type="search" className="input-field cmp-search" value={query} onChange={(e) => setQuery(e.target.value)}
           placeholder={t('companion.guide.wherePlaceholder')} aria-label={t('companion.guide.where')} />
         {found.length > 0 && (
           <ul className="cmp-found">

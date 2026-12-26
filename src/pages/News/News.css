@@ -1,17 +1,3 @@
-/* Debajo del subtítulo: a las notas del parche (/patch-notes) */
-.news-patch-notes-link {
-  color: var(--accent);
-  text-decoration: none;
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  transition: color var(--transition-base);
-}
-
-.news-patch-notes-link:hover {
-  color: var(--bone);
-}
-
 .news-tags-filter {
   display: flex;
   align-items: center;
@@ -22,42 +8,11 @@
   max-width: 100%;
 }
 
-/* Filtro por etiqueta: botones tallados; el activo toma el color de su etiqueta */
-.tag-filter-btn {
-  --tag-color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-xs);
-  border: 0;
-  background: var(--input-bg);
-  box-shadow: inset 0 0 0 1px var(--slot-ring);
-  color: var(--light-grey);
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
-}
-
-.tag-filter-btn:hover {
-  color: var(--bone);
-}
-
-.tag-filter-btn.active {
-  color: var(--tag-color);
-  background: color-mix(in srgb, var(--tag-color) 10%, var(--input-bg));
-  box-shadow: inset 0 0 0 1px var(--tag-color);
-}
-
-
 .news-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: var(--space-xl);
 }
-
 
 .news-error {
   display: flex;
@@ -65,32 +20,29 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-3xl);
-  color: var(--light-grey);
+  color: var(--g-muted);
   gap: var(--space-lg);
 }
 
 .news-error p {
-  color: var(--danger);
+  color: var(--g-danger);
 }
-
 
 .news-create-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(45deg, #0a0907 0 10px, #0c0a08 10px 20px);
-  box-shadow: inset 0 2px 6px #000, 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-  border: 0;
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: var(--g-inset-bg);
+  border: var(--g-inset-border);
+  border-radius: var(--g-inset-radius);
+  border-image: var(--g-inset-frame);
+  cursor: var(--g-pointer);
   min-height: 240px;
 }
 
 .news-create-card:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 0 2px 6px #000, 0 0 0 1px #000, 0 0 0 2px var(--bronze);
+  border-image: var(--g-thin-frame);
 }
 
 .news-create-card-content {
@@ -101,32 +53,16 @@
 }
 
 .news-create-card-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-  box-shadow: var(--medal-shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: var(--accent);
-  transition: box-shadow var(--transition-base);
-}
-
-.news-create-card:hover .news-create-card-icon {
-  box-shadow: var(--medal-shadow-lit);
+  --size: 64px;
 }
 
 .news-create-card-label {
-  color: var(--light-grey);
-  font-family: var(--font-ui);
-  letter-spacing: 0.08em;
+  color: var(--g-muted);
   transition: color var(--transition-base);
 }
 
 .news-create-card:hover .news-create-card-label {
-  color: var(--accent);
+  color: var(--g-gold-bright);
 }
 
 .news-load-more {
@@ -134,7 +70,6 @@
   justify-content: center;
   padding: var(--space-lg) 0;
 }
-
 
 @media (max-width: 768px) {
   .news-grid {
@@ -144,19 +79,10 @@
   .news-tags-filter {
     gap: var(--space-sm);
   }
-
-  .tag-filter-btn {
-    padding: 5px 12px;
-    font-size: 0.8rem;
-  }
 }
 
 @media (max-width: 480px) {
   .news-tags-filter {
     justify-content: center;
-  }
-
-  .tag-filter-btn {
-    white-space: nowrap;
   }
 }

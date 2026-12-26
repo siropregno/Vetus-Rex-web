@@ -72,13 +72,13 @@ const News = () => {
         <p className="content-header-subtitle">
           {t('news.subtitle')}
         </p>
-        <Link to={langPath('/patch-notes')} className="news-patch-notes-link">{t('patchNotes.title')} →</Link>
+        <Link to={langPath('/patch-notes')} className="text-link">{t('patchNotes.title')} →</Link>
       </div>
 
       <div className="content-body">
         <div className="news-tags-filter">
           <button
-            className={`tag-filter-btn ${activeTag === null ? 'active' : ''}`}
+            className={`button-b ${activeTag === null ? 'active' : ''}`}
             onClick={() => setActiveTag(null)}
           >
             {t('news.all')}
@@ -86,7 +86,7 @@ const News = () => {
           {Object.entries(NEWS_TAGS).map(([key, tag]) => (
             <button
               key={key}
-              className={`tag-filter-btn ${activeTag === key ? 'active' : ''}`}
+              className={`button-b ${activeTag === key ? 'active' : ''}`}
               style={{ '--tag-color': tag.color }}
               onClick={() => setActiveTag(key)}
             >
@@ -114,7 +114,7 @@ const News = () => {
                 className="news-create-card"
                 onClick={() => { navigate(langPath('/news/create')) }}
               >
-                <span className="news-create-card-icon">+</span>
+                <span className="medallion news-create-card-icon">+</span>
                 <span className="news-create-card-label">{t('news.createNews')}</span>
               </button>
             )}
@@ -128,7 +128,7 @@ const News = () => {
                   onClick={() => { navigate(langPath('/news/create')) }}
                 >
                   <div className="news-create-card-content">
-                    <span className="news-create-card-icon">+</span>
+                    <span className="medallion news-create-card-icon">+</span>
                     <span className="news-create-card-label">{t('news.createNews')}</span>
                   </div>
                 </button>

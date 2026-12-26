@@ -11,14 +11,9 @@
 
 .error-boundary-title {
   font-size: clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--bronze-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 2px 0 #140d07);
 }
 
 .error-boundary-message {
-  color: var(--light-grey);
+  color: var(--g-muted);
   max-width: 420px;
 }

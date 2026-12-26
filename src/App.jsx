@@ -139,10 +139,10 @@ function AppContent() {
             <div className="footer-col">
                 <h3 className="footer-heading">{t('footer.followUs')}</h3>
                 <div className="footer-socials">
-                  <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" aria-label="Discord"><FontAwesomeIcon icon={faDiscord} /></a>
-                  <a href="https://x.com/vetusrex" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><FontAwesomeIcon icon={faXTwitter} /></a>
-                  <a href="https://instagram.com/vetusrexofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FontAwesomeIcon icon={faInstagram} /></a>
-                  <a href="https://youtube.com/@vetusrexofficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FontAwesomeIcon icon={faYoutube} /></a>
+                  <a href={DISCORD_URL} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Discord"><FontAwesomeIcon icon={faDiscord} /></a>
+                  <a href="https://x.com/vetusrex" className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><FontAwesomeIcon icon={faXTwitter} /></a>
+                  <a href="https://instagram.com/vetusrexofficial" className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FontAwesomeIcon icon={faInstagram} /></a>
+                  <a href="https://youtube.com/@vetusrexofficial" className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FontAwesomeIcon icon={faYoutube} /></a>
                 </div>
               </div>
               <div className="footer-col">

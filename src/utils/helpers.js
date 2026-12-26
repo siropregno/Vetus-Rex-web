@@ -73,9 +73,9 @@ export const isProfileStaff = (profile) => profile?.role === 'admin' || profile?
 export const canAccessAdmin = (profile) => isProfileStaff(profile)
 
 export const ROLE_COLORS = {
-  user: '#6b7280',
-  moderator: '#3b82f6',
-  admin: '#f59e0b',
+  user: '#b8a694',
+  moderator: '#8fb0cf',
+  admin: '#ff7221',
 }
 
 export const ROLE_LABELS = {
@@ -108,9 +108,9 @@ export const getAuthorName = (profile) => profile?.username || 'Unknown'
  * News tag definitions with labels and colors
  */
 export const RANKING_TAGS = {
-  gold: { label: 'rankingTags.gold', color: '#f59e0b' },
-  experience: { label: 'rankingTags.experience', color: '#3b82f6' },
-  duels: { label: 'rankingTags.duels', color: '#ef4444' },
+  gold: { label: 'rankingTags.gold', color: '#ffd966' },
+  experience: { label: 'rankingTags.experience', color: '#8fb0cf' },
+  duels: { label: 'rankingTags.duels', color: '#ed3b2b' },
 }
 
 /**
@@ -155,19 +155,19 @@ export const getLocalizedNews = (article, lang = getLang()) => {
 }
 
 export const NEWS_TAGS = {
-  update: { label: 'tags.update', color: '#3b82f6' },
-  patch: { label: 'tags.patch', color: '#8b5cf6' },
-  event: { label: 'tags.event', color: '#f59e0b' },
-  announcement: { label: 'tags.announcement', color: '#ef4444' },
-  community: { label: 'tags.community', color: '#10b981' },
+  update: { label: 'tags.update', color: '#8fb0cf' },
+  patch: { label: 'tags.patch', color: '#e094f2' },
+  event: { label: 'tags.event', color: '#ff8f00' },
+  announcement: { label: 'tags.announcement', color: '#ed3b2b' },
+  community: { label: 'tags.community', color: '#4cdb42' },
 }
 
 export const FORUM_CATEGORIES = {
-  welcome: { label: 'forumCategories.welcome', desc: 'forumCategories.welcomeDesc', color: '#10b981', icon: faShieldHalved },
-  general: { label: 'forumCategories.general', desc: 'forumCategories.generalDesc', color: '#3b82f6', icon: faComments },
-  images: { label: 'forumCategories.images', desc: 'forumCategories.imagesDesc', color: '#8b5cf6', icon: faPalette },
-  tavern: { label: 'forumCategories.tavern', desc: 'forumCategories.tavernDesc', color: '#f59e0b', icon: faMugHot },
-  support: { label: 'forumCategories.support', desc: 'forumCategories.supportDesc', color: '#ef4444', icon: faGamepad },
+  welcome: { label: 'forumCategories.welcome', desc: 'forumCategories.welcomeDesc', color: '#4cdb42', icon: faShieldHalved },
+  general: { label: 'forumCategories.general', desc: 'forumCategories.generalDesc', color: '#8fb0cf', icon: faComments },
+  images: { label: 'forumCategories.images', desc: 'forumCategories.imagesDesc', color: '#e094f2', icon: faPalette },
+  tavern: { label: 'forumCategories.tavern', desc: 'forumCategories.tavernDesc', color: '#ff8f00', icon: faMugHot },
+  support: { label: 'forumCategories.support', desc: 'forumCategories.supportDesc', color: '#ed3b2b', icon: faGamepad },
 }
 
 export const timeAgo = (dateString) => {
@@ -186,23 +186,23 @@ export const timeAgo = (dateString) => {
 }
 
 export const TICKET_TAGS = {
-  bug: { label: 'support.tags.bug', color: '#ef4444', icon: faBug },
-  feature_request: { label: 'support.tags.featureRequest', color: '#8b5cf6', icon: faLightbulb },
-  account_issue: { label: 'support.tags.accountIssue', color: '#f59e0b', icon: faUserShield },
-  gameplay: { label: 'support.tags.gameplay', color: '#3b82f6', icon: faGamepad },
-  other: { label: 'support.tags.other', color: '#6b7280', icon: faEllipsis },
+  bug: { label: 'support.tags.bug', color: '#ed3b2b', icon: faBug },
+  feature_request: { label: 'support.tags.featureRequest', color: '#e094f2', icon: faLightbulb },
+  account_issue: { label: 'support.tags.accountIssue', color: '#ff8f00', icon: faUserShield },
+  gameplay: { label: 'support.tags.gameplay', color: '#8fb0cf', icon: faGamepad },
+  other: { label: 'support.tags.other', color: '#b8a694', icon: faEllipsis },
 }
 
 export const TICKET_STATUSES = {
-  open: { label: 'support.status.open', color: '#3b82f6' },
-  in_progress: { label: 'support.status.inProgress', color: '#f59e0b' },
-  resolved: { label: 'support.status.resolved', color: '#10b981' },
-  closed: { label: 'support.status.closed', color: '#6b7280' },
+  open: { label: 'support.status.open', color: '#8fb0cf' },
+  in_progress: { label: 'support.status.inProgress', color: '#ff8f00' },
+  resolved: { label: 'support.status.resolved', color: '#4cdb42' },
+  closed: { label: 'support.status.closed', color: '#b8a694' },
 }
 
 export const TICKET_PRIORITIES = {
-  low: { label: 'support.priority.low', color: '#6b7280' },
-  normal: { label: 'support.priority.normal', color: '#3b82f6' },
-  high: { label: 'support.priority.high', color: '#f59e0b' },
-  critical: { label: 'support.priority.critical', color: '#ef4444' },
+  low: { label: 'support.priority.low', color: '#b8a694' },
+  normal: { label: 'support.priority.normal', color: '#8fb0cf' },
+  high: { label: 'support.priority.high', color: '#ff8f00' },
+  critical: { label: 'support.priority.critical', color: '#ed3b2b' },
 }

@@ -226,7 +226,7 @@ const AdminUserDetail = () => {
 
       {/* User Header */}
       <div className="admin-user-header">
-        <div className="admin-user-avatar">
+        <div className="medallion admin-user-avatar">
           {userProfile.avatar_url ? (
             <img src={userProfile.avatar_url} alt={userProfile.username} />
           ) : (
@@ -247,7 +247,7 @@ const AdminUserDetail = () => {
           </h2>
           <p>{userProfile.email} · {t('admin.memberSince')} {formatDate(userProfile.created_at)}</p>
           {banned && userProfile.ban_reason && (
-            <p style={{ color: '#fca5a5' }}>
+            <p style={{ color: 'var(--g-danger)' }}>
               {t('admin.banReason')}: {userProfile.ban_reason}
             </p>
           )}
@@ -263,7 +263,7 @@ const AdminUserDetail = () => {
           <div className="admin-field-group">
             <div className="admin-field-label">{t('admin.changeRole')}</div>
             <select
-              className="admin-role-select"
+              className="select-field"
               value={userProfile.role}
               onChange={(e) => handleChangeRole(e.target.value)}
             >
@@ -277,7 +277,7 @@ const AdminUserDetail = () => {
         {/* Ban / Unban */}
         {banned ? (
           <div className="admin-actions">
-            <button className="admin-btn admin-btn-success" onClick={handleUnban}>
+            <button className="button-a" onClick={handleUnban}>
               {t('admin.unban')}
             </button>
           </div>
@@ -286,7 +286,7 @@ const AdminUserDetail = () => {
             <div className="admin-inline-form admin-ban-form">
               <input
                 type="number"
-                className="admin-inline-input admin-input-days"
+                className="input-field admin-inline-input admin-input-days"
                 min="1"
                 max="365"
                 value={banDays}
@@ -297,18 +297,18 @@ const AdminUserDetail = () => {
               </span>
               <input
                 type="text"
-                className="admin-inline-input admin-input-flex"
+                className="input-field admin-inline-input admin-input-flex"
                 placeholder={t('admin.banReasonPlaceholder')}
                 value={banReason}
                 onChange={(e) => setBanReason(e.target.value)}
               />
             </div>
             <div className="admin-actions">
-              <button className="admin-btn admin-btn-warn" onClick={handleBan}>
+              <button className="button-b" onClick={handleBan}>
                 {t('admin.banTemp')}
               </button>
               {isAdmin && (
-                <button className="admin-btn admin-btn-danger" onClick={handlePermaBan}>
+                <button className="button-danger" onClick={handlePermaBan}>
                   {t('admin.banPerm')}
                 </button>
               )}
@@ -319,7 +319,7 @@ const AdminUserDetail = () => {
         {/* Delete Account - Admin only */}
         {isAdmin && (
           <div className="admin-danger-zone">
-            <button className="admin-btn admin-btn-danger" onClick={handleDeleteAccount}>
+            <button className="button-danger" onClick={handleDeleteAccount}>
               {t('admin.deleteAccount')}
             </button>
           </div>
@@ -342,22 +342,22 @@ const AdminUserDetail = () => {
                     <div className="admin-inline-form">
                       <input
                         type="text"
-                        className="admin-inline-input"
+                        className="input-field admin-inline-input"
                         value={renameName}
                         onChange={(e) => setRenameName(e.target.value)}
                         placeholder={t('admin.newName')}
                       />
                       <input
                         type="text"
-                        className="admin-inline-input"
+                        className="input-field admin-inline-input"
                         value={renameReason}
                         onChange={(e) => setRenameReason(e.target.value)}
                         placeholder={t('admin.reason')}
                       />
-                      <button className="admin-btn admin-btn-primary" onClick={handleRename}>
+                      <button className="button-a" onClick={handleRename}>
                         {t('admin.save')}
                       </button>
-                      <button className="admin-btn" onClick={() => setRenameCharId(null)}>
+                      <button className="button-b" onClick={() => setRenameCharId(null)}>
                         {t('admin.cancel')}
                       </button>
                     </div>
@@ -372,7 +372,7 @@ const AdminUserDetail = () => {
                 </div>
                 {renameCharId !== char.id && (
                   <button
-                    className="admin-btn"
+                    className="button-b"
                     onClick={() => {
                       setRenameCharId(char.id)
                       setRenameName(char.player_name)
@@ -395,7 +395,7 @@ const AdminUserDetail = () => {
           <div className="admin-search-bar" style={{ marginBottom: 12 }}>
             <input
               type="text"
-              className="admin-search-input"
+              className="input-field admin-search-input"
               placeholder={t('admin.searchPosts')}
               value={postSearch}
               onChange={(e) => setPostSearch(e.target.value)}
@@ -424,16 +424,14 @@ const AdminUserDetail = () => {
                   href={langPath(`/forum/${post.id}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="admin-btn"
-                  style={{ fontSize: '0.75rem', padding: '4px 10px' }}
-                >
+                  className="button-b"
+                  >
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </a>
                 <button
-                  className="admin-btn admin-btn-danger"
+                  className="button-danger"
                   onClick={() => handleDeletePost(post.id)}
-                  style={{ fontSize: '0.75rem', padding: '4px 10px' }}
-                >
+                  >
                   {t('admin.delete')}
                 </button>
               </div>
@@ -449,7 +447,7 @@ const AdminUserDetail = () => {
           <div className="admin-search-bar" style={{ marginBottom: 12 }}>
             <input
               type="text"
-              className="admin-search-input"
+              className="input-field admin-search-input"
               placeholder={t('admin.searchComments')}
               value={commentSearch}
               onChange={(e) => setCommentSearch(e.target.value)}
@@ -482,17 +480,15 @@ const AdminUserDetail = () => {
                     href={langPath(`/forum/${comment.post_id}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="admin-btn"
-                    style={{ fontSize: '0.75rem', padding: '4px 10px' }}
-                  >
+                    className="button-b"
+                    >
                     <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                   </a>
                 )}
                 <button
-                  className="admin-btn admin-btn-danger"
+                  className="button-danger"
                   onClick={() => handleDeleteComment(comment.id)}
-                  style={{ fontSize: '0.75rem', padding: '4px 10px' }}
-                >
+                  >
                   {t('admin.delete')}
                 </button>
               </div>
