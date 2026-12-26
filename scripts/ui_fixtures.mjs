@@ -81,5 +81,7 @@ export function answer(url, headers) {
   let rows = TABLES[table] ?? []
   for (const [key, value] of searchParams) if (value.startsWith('eq.') && key in (rows[0] ?? {})) rows = rows.filter((r) => String(r[key]) === value.slice(3))
   if ((headers.accept ?? '').includes('pgrst.object')) return json(rows[0] ?? null)
-  return json(rows, { 'content-range': `0-${Math.max(0, rows.length - 1)}/${rows.length}` })
+  // como Supabase: la página que se pidió, y el total aparte
+  const from = Number(searchParams.get('offset') ?? 0), page = rows.slice(from, from + Number(searchParams.get('limit') ?? rows.length))
+  return json(page, { 'content-range': `${from}-${Math.max(from, from + page.length - 1)}/${rows.length}` })
 }
