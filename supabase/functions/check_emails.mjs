@@ -2,8 +2,9 @@
 // revisa que nada se salga, que se lean y que el botón esté entero. No manda nada ni sale a internet.
 //   npm run eval:emails
 //   npm run eval:emails -- --shots carpeta   (además guarda las capturas)
-//   npm run eval:emails -- --live            (en cambio, revisa que lo que cargan ya esté publicado)
-import { existsSync, mkdirSync } from 'node:fs'
+//   npm run eval:emails -- --live            (en cambio, revisa producción: que lo que cargan esté publicado y que
+//                                             las funciones no le hagan caso a cualquiera; no manda nada)
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { GAME } from './_shared/game_ui.ts'
@@ -37,6 +38,15 @@ if (args.includes('--live')) {
     const ok = response.ok && kb < 1024 && (url.endsWith('.woff2') ? response.headers.get('access-control-allow-origin') === '*' : type.startsWith('image/'))
     return { ok, line: `${url} (HTTP ${response.status}, ${type}, ${kb} KB)` }
   }))
+  // Con un pedido vacío: aunque una función esté abierta, contesta "Invalid payload" y no manda nada.
+  const env = process.env.VITE_SUPABASE_URL ? process.env
+    : Object.fromEntries([...readFileSync(join(import.meta.dirname, '../../.env.local'), 'utf8').matchAll(/^(\w+)=["']?([^"'\r\n]*)/gm)].map((m) => [m[1], m[2].trim()]))
+  for (const name of ['send-news-notification', 'send-ticket-notification']) {
+    for (const [who, headers] of [['sin clave', {}], ['con la clave pública', { authorization: `Bearer ${env.VITE_SUPABASE_ANON_KEY}` }]]) {
+      const { status } = await fetch(`${env.VITE_SUPABASE_URL}/functions/v1/${name}`, { method: 'POST', headers, body: '{}' })
+      results.push({ ok: status === 401, line: `${name}, ${who}: HTTP ${status}${status === 401 ? '' : ', la puede llamar cualquiera'}` })
+    }
+  }
   for (const { ok, line } of results) console.log(`${ok ? 'ok    ' : 'FALLA '} ${line}`)
   process.exit(results.every(({ ok }) => ok) ? 0 : 1)
 }

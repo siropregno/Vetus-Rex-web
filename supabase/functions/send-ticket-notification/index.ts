@@ -1,9 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serviceKey } from "../_shared/webhook.ts";
 import { buildEmailHtml } from "./email.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")!;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const FROM_EMAIL = "Vetus Rex <noreply@vetusrex.online>";
 const SUPPORT_EMAIL = "support@vetusrex.online";
@@ -14,8 +14,8 @@ Deno.serve(async (req) => {
   }
 
   // Verify request is from Supabase webhook
-  const authHeader = req.headers.get("Authorization");
-  if (authHeader !== `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) {
+  const key = serviceKey(req);
+  if (!key) {
     return new Response("Unauthorized", { status: 401 });
   }
 
@@ -29,14 +29,20 @@ Deno.serve(async (req) => {
       return new Response("Invalid payload", { status: 400 });
     }
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const supabase = createClient(SUPABASE_URL, key);
 
     // Fetch author username from profiles
-    const { data: profile } = await supabase
+    const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("username")
       .eq("id", record.user_id)
-      .single();
+      .maybeSingle();
+
+    // Si la base no acepta la clave, el pedido no vino del webhook.
+    if (profileError) {
+      console.error("Error fetching the author:", profileError);
+      return new Response(JSON.stringify({ error: "Database error" }), { status: 500 });
+    }
 
     const username = profile?.username || "Unknown";
 

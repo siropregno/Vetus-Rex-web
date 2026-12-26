@@ -1,0 +1,7 @@
+# Lo que lee "npx supabase functions deploy". Sin esto, cada despliegue decide solo si revisa la clave.
+# Supabase comprueba la firma antes de correr la función; quién llama lo mira _shared/webhook.ts.
+[functions.send-news-notification]
+verify_jwt = true
+
+[functions.send-ticket-notification]
+verify_jwt = true
