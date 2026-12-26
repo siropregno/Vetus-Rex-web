@@ -24,7 +24,7 @@ const NewsCard = ({ news }) => {
         )}
         {tag && (
           <span
-            className="news-card-tag"
+            className="tag news-card-tag"
             style={{ '--tag-color': tag.color }}
           >
             {t(tag.label)}
@@ -42,10 +42,10 @@ const NewsCard = ({ news }) => {
               <img
                 src={news.profiles.avatar_url}
                 alt=""
-                className="news-card-avatar"
+                className="medallion news-card-avatar"
               />
             ) : (
-              <span className="news-card-avatar-fallback">
+              <span className="medallion news-card-avatar-fallback">
                 {news.profiles?.username?.charAt(0)?.toUpperCase() || '?'}
               </span>
             )}

@@ -1,82 +1,28 @@
-@import url("https://use.typekit.net/mer2bye.css");
-@font-face {
-    font-family: 'Candara';
-    src: url('./assets/Candara.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
+/* La interfaz del juego: cuero, piedra ceniza y brasa (--g-*). La escribe scripts/game_ui.py */
+@import "./styles/game-ui.css";
 
-/* Estilo "dark fantasy": noche en negros cálidos, paneles casi negros, bronce del logo
-   y el naranja como única fuente de calor. Sin texturas ni brillos. Mismas fuentes de siempre. */
+/* Acá van las medidas de la web y las piezas compartidas, armadas con los tokens del juego.
+   Colores, letras y texturas salen de --g-*: no se escriben a mano (lo revisa src/styles/style.test.js). */
 :root {
-    --blk: #050403;
-    --accent: #ff7221;
-    --accent-secondary: #b91c1c;
-    --wht: #e3e3e3;
-    --dark-grey: #16130f;
-    --light-grey: #8c8170;
-    --danger: #b91c1c;
-    --text-secondary: #8c8170;
-    --border-color: #2e2a22;
-    --surface: #16130f;
-    --discord: #5865F2;
+    /* El fondo es casi negro y liso; el cuero queda para las ventanas y las barras, que van adelante */
+    --page: #050302;
+    --page-ember: 0.4; /* cuánto se ve la luz de la pantalla de carga arriba de todo */
+    --dark: 6, 4, 3;
+    --window-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+    --bar-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+    --bar-shade: linear-gradient(transparent, rgba(var(--dark), 0.45));
+    --overlay-bg: rgba(var(--dark), 0.82);
+    --line: 1px solid var(--g-separator);
 
-    /* Bronce del logo y tonos de apoyo */
-    --bronze: #c9a063;
-    --bronze-dk: #6d5030;
-    --bone: #e8dbbd;
-    --text: #d8d4cb;
-    --ember-hot: #ffb15c;
-    --panel: #16130f;
-    --panel-2: #1b1914;
-    --slot-bg: #0a0907;
-    --slot-ring: #2e2a22;
-    --medal-ring: #463f34;
-    --groove: linear-gradient(180deg, #050403 50%, rgba(255, 255, 255, 0.06) 50%);
-    --bronze-gradient: linear-gradient(180deg, #f6e0ab 0%, #d5ae6c 40%, #8a6332 56%, #c9a063 75%, #f0d395 100%);
+    /* Avisos: el color del juego, con el fondo apenas teñido */
+    --error-bg: color-mix(in srgb, var(--g-danger) 12%, transparent);
+    --error-border: color-mix(in srgb, var(--g-danger) 50%, transparent);
+    --success-bg: color-mix(in srgb, var(--g-good) 10%, transparent);
+    --success-border: color-mix(in srgb, var(--g-good) 40%, transparent);
 
-    --accent-5: rgba(255, 114, 33, 0.05);
-    --accent-6: rgba(255, 114, 33, 0.06);
-    --accent-8: rgba(255, 114, 33, 0.08);
-    --accent-10: rgba(255, 114, 33, 0.1);
-    --accent-15: rgba(255, 114, 33, 0.15);
-    --accent-25: rgba(255, 114, 33, 0.25);
-
-    --wht-3: rgba(255, 245, 225, 0.03);
-    --wht-6: rgba(255, 245, 225, 0.06);
-    --wht-8: rgba(255, 245, 225, 0.08);
-    --wht-10: rgba(255, 245, 225, 0.1);
-    --wht-12: rgba(255, 245, 225, 0.12);
-    --wht-30: rgba(255, 245, 225, 0.3);
-    --wht-50: rgba(255, 245, 225, 0.5);
-    --wht-60: rgba(255, 245, 225, 0.6);
-    --wht-70: rgba(255, 245, 225, 0.7);
-    --wht-80: rgba(255, 245, 225, 0.8);
-
-    --overlay-bg: rgba(5, 4, 3, 0.82);
-    --dropdown-bg: #0c0a08;
-
-    --medal-gold: #f59e0b;
-    --medal-silver: #94a3b8;
-    --medal-bronze: #b45309;
-
-    --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-
-    --input-bg: #0a0907;
-    --input-bg-focus: #0c0a08;
-    --input-border: #2e2a22;
-    --input-text: #d8d4cb;
-    --input-caret: var(--accent);
-    --input-placeholder: #6f6656;
-    --input-selection: rgba(255, 114, 33, 0.3);
-
-    --error-bg: rgba(185, 28, 28, 0.12);
-    --error-text: #ff9a85;
-    --error-border: rgba(185, 28, 28, 0.55);
-    --success-bg: rgba(63, 185, 80, 0.1);
-    --success-text: #6fd27f;
-    --success-border: rgba(63, 185, 80, 0.45);
+    --medal-gold: var(--g-gold-bright);
+    --medal-silver: var(--g-subtitle);
+    --medal-bronze: var(--g-bronze);
 
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
@@ -88,48 +34,11 @@
     --space-4xl: 5rem;
 
     --container-xs: 400px;
-    --container-sm: 500px;
     --container-md: 600px;
     --container-lg: 800px;
     --container-xl: min(90vw, 1400px);
 
-    /* Vieja escuela: esquinas casi rectas. Los círculos se mantienen. */
-    --radius-xs: 2px;
-    --radius-sm: 2px;
-    --radius-md: 2px;
-    --radius-lg: 3px;
-    --radius-xl: 4px;
-    --radius-full: 50px;
-    --radius-circle: 50%;
-
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.6);
-    --shadow-accent: 0 10px 24px rgba(0, 0, 0, 0.6);
-
-    /* Superficies talladas (bisel arriba, sombra abajo) */
-    --panel-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -2px 0 rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(0, 0, 0, 0.45);
-    --panel-bevel-lit: inset 0 1px 0 rgba(255, 190, 120, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(0, 0, 0, 0.35);
-    --slot-shadow: inset 0 2px 4px #000, 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-    --medal-shadow: 0 0 0 2px #090706, 0 0 0 4px var(--medal-ring), 0 0 0 5px #090706, inset 0 2px 0 rgba(255, 170, 100, 0.28), inset 0 -3px 6px rgba(0, 0, 0, 0.7);
-    --medal-shadow-lit: 0 0 0 2px #090706, 0 0 0 4px var(--bronze), 0 0 0 5px #090706, inset 0 2px 0 rgba(255, 200, 130, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.7);
-
-    /* Bordes astillados y forma de cinta */
-    --chipped: polygon(0 7px, 6px 0, 31% 0, 33% 3px, 36% 0, 100% 0, 100% calc(100% - 9px), calc(100% - 7px) 100%, 71% 100%, 68% calc(100% - 4px), 65% 100%, 0 100%, 0 64%, 3px 61%, 0 57%);
-    --ribbon: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%);
-    --ribbon-sm: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%);
-
-    /* Botones "cápsula de medallón": aro de bronce dorado, filete oscuro y cara con relieve */
-    --gold-ring: linear-gradient(180deg, #f1d58c 0%, #c9a063 35%, #8a6332 65%, #c9a063 100%);
-    --gold-ring-hover: linear-gradient(180deg, #fbe6ad 0%, #dcb57a 35%, #a07a42 65%, #dcb57a 100%);
-    --gold-lo: #6d5030;
-    --face-dark: radial-gradient(ellipse 120% 140% at 50% 0%, #3a3328 0%, #1c1914 55%, #0c0a08 100%);
-    --face-ember: radial-gradient(ellipse 120% 140% at 50% 0%, #ffa25a 0%, #e8601a 50%, #8f3209 100%);
-    --face-blood: radial-gradient(ellipse 120% 140% at 50% 0%, #d8503f 0%, #a51a1a 50%, #5c0b0b 100%);
-    --face-discord: radial-gradient(ellipse 120% 140% at 50% 0%, #8a93ff 0%, #5865f2 50%, #2f3aa6 100%);
-    --btn-rings: 0 0 0 2px #090706, 0 0 0 3px var(--gold-lo);
-    --btn-relief: inset 0 2px 0 rgba(255, 220, 170, 0.28), inset 0 -3px 6px rgba(0, 0, 0, 0.6);
-    --btn-shadow: var(--btn-rings), var(--btn-relief), 0 4px 10px rgba(0, 0, 0, 0.5);
-    --btn-shadow-pressed: var(--btn-rings), inset 0 3px 6px rgba(0, 0, 0, 0.65);
+    --nav-height: 80px;
 
     --transition-fast: 0.15s ease;
     --transition-base: 0.2s ease;
@@ -143,17 +52,8 @@
     --leading-relaxed: 1.6;
     --leading-loose: 1.8;
 
-    --font-body: 'Candara', system-ui;
-    --font-ui: "adorn-serif", sans-serif;
-
     color-scheme: dark;
 }
-
-.color-blk { color: var(--blk);}
-.color-wht { color: var(--wht);}
-.color-dark-grey { color: var(--dark-grey);}
-.color-light-grey { color: var(--light-grey);}
-.color-acc { color: var(--accent); -webkit-text-fill-color: var(--accent); }
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -164,27 +64,56 @@ h1, h2, h3, h4, h5, p, label, input, textarea, select, button, span, li, a {
     padding: 0;
 }
 
-h1 { font-family: var(--font-ui); font-size: clamp(1.5em, 4vw, 2.4em); font-weight: 400; }
-h2 { font-family: var(--font-ui); font-size: clamp(1.25em, 3vw, 1.6em); font-weight: 400; }
-h3 { font-family: var(--font-ui); font-size: 1em; font-weight: 400; }
-h4 { font-family: var(--font-body); font-size: 1.1em; font-weight: 700; }
-h5 { font-family: var(--font-ui); font-size: 0.9em; font-weight: 400; }
-p { font-family: var(--font-body); font-size: 0.9em; font-weight: 400; }
-label { font-family: var(--font-body); font-size: 0.9em; font-weight: 500; }
-input, textarea, select, li { font-family: var(--font-body); font-size: 0.9em; }
-a, button { font-family: var(--font-body); font-size: 0.9em; font-weight: 400; text-decoration: none; }
+/* Títulos: los de las ventanas del juego (WindowTitle) */
+h1, h2, h3, h5 {
+    color: var(--g-title-color);
+    font-family: var(--g-font-title);
+    font-weight: 700;
+    font-variant-numeric: lining-nums; /* si no, el cero de "0.4" parece una o */
+    line-height: 1.2;
+    text-shadow: var(--g-title-shadow);
+}
+
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
+h3 { font-size: var(--g-title-size); }
+h5 { font-size: var(--g-text-size); }
+h4 { font-size: var(--g-text-size); font-weight: 700; }
+input, textarea, select, button { font: inherit; }
+a { color: inherit; text-decoration: none; }
 
 html {
     scroll-behavior: smooth;
-    background-color: var(--blk);
+    background-color: var(--page);
+    scrollbar-color: var(--g-scroll-grabber) var(--g-scroll-track);
 }
 
 body {
-    background-color: var(--blk);
-    color: var(--wht);
-    font-family: var(--font-body);
+    color: var(--g-text);
+    font-family: var(--g-font);
+    font-size: var(--g-text-size);
+    line-height: var(--leading-normal);
     margin: 0;
     overflow-x: clip;
+    cursor: var(--g-cursor);
+}
+
+/* Arriba, la luz de la pantalla de carga, que se apaga hacia abajo */
+body::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: var(--nav-height) 0 auto;
+    height: 720px;
+    background: var(--g-backdrop) center / cover;
+    mix-blend-mode: screen;
+    opacity: var(--page-ember);
+    mask-image: linear-gradient(#000 30%, transparent);
+    pointer-events: none;
+}
+
+a, button, select, summary, label[for] {
+    cursor: var(--g-pointer);
 }
 
 body.modal-open {
@@ -192,54 +121,352 @@ body.modal-open {
 }
 
 ::selection {
-    background: var(--input-selection);
+    background: var(--g-selection);
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: var(--g-btn-focus);
+    outline-offset: var(--g-btn-focus-offset);
 }
 
-.input-field:focus-visible {
-    outline: none;
+/* ---------- Piezas del juego ---------- */
+
+/* Botones: cápsulas de piedra (button-b), brasa (button-a) y sangre (button-danger) */
+.button-a,
+.button-b,
+.button-danger {
+    --face: var(--g-btn-dark-normal);
+    --face-hover: var(--g-btn-dark-hover);
+    --face-pressed: var(--g-btn-dark-pressed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    height: var(--g-btn-height);
+    padding: 0 4px;
+    border: solid transparent;
+    border-width: 0 calc(var(--g-btn-height) / 2);
+    border-image: var(--face);
+    background: none;
+    color: var(--g-btn-color);
+    font-family: var(--g-font);
+    font-size: var(--g-btn-size);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: var(--g-pointer);
 }
 
-/* ---------- Piezas reutilizables del estilo ---------- */
-
-/* Panel tallado */
-.panel {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-    box-shadow: var(--panel-bevel);
+.button-a {
+    --face: var(--g-btn-ember-normal);
+    --face-hover: var(--g-btn-ember-hover);
+    --face-pressed: var(--g-btn-ember-pressed);
 }
 
-/* Bordes astillados */
-.chipped {
-    clip-path: var(--chipped);
+.button-danger {
+    --face: var(--g-btn-blood-normal);
+    --face-hover: var(--g-btn-blood-hover);
+    --face-pressed: var(--g-btn-blood-pressed);
 }
 
-/* Texto en bronce, como el logo */
-.bronze-text {
-    background: var(--bronze-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 0 #140d07);
+.button-a:focus-visible,
+.button-b:focus-visible,
+.button-danger:focus-visible {
+    border-radius: 999px;
 }
 
-/* Surco grabado */
-.groove {
-    height: 2px;
+.button-a:hover:not(:disabled),
+.button-b:hover:not(:disabled),
+.button-danger:hover:not(:disabled) {
+    border-image: var(--face-hover);
+    color: var(--g-btn-color-hover);
+}
+
+/* .active: el botón que quedó apretado (filtros). --tag-color es el color de su etiqueta */
+.button-a:active:not(:disabled),
+.button-b:active:not(:disabled),
+.button-b.active:not(:disabled),
+.button-danger:active:not(:disabled) {
+    border-image: var(--face-pressed);
+    color: var(--tag-color, var(--g-btn-color-pressed));
+    padding-top: 2px; /* el texto baja 1 px */
+}
+
+.button-a:disabled,
+.button-b:disabled,
+.button-danger:disabled {
+    opacity: var(--g-btn-disabled);
+    cursor: not-allowed;
+}
+
+/* Botones redondos de ícono */
+.icon-btn {
+    width: var(--size, 36px);
+    height: var(--size, 36px);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 0;
-    margin: 0;
-    background: var(--groove);
+    border-radius: 50%;
+    background: var(--g-round-normal);
+    color: var(--g-btn-color);
+    font-size: calc(var(--size, 36px) * 0.4);
+    cursor: var(--g-pointer);
+}
+
+.icon-btn:hover:not(:disabled) {
+    background: var(--g-round-hover);
+    color: var(--g-btn-color-hover);
+}
+
+.icon-btn:active:not(:disabled),
+.icon-btn.active:not(:disabled) {
+    background: var(--g-round-pressed);
+    color: var(--g-btn-color-pressed);
+}
+
+.icon-btn.danger:hover:not(:disabled) {
+    color: var(--g-danger);
+}
+
+.icon-btn:disabled {
+    opacity: var(--g-btn-disabled);
+    cursor: not-allowed;
+}
+
+/* Campos: el hundido de los interiores; con foco, un borde de brasa */
+.input-field {
+    width: 100%;
+    padding: 7px 11px;
+    background: var(--g-inset-bg);
+    border: var(--g-inset-border);
+    border-radius: var(--g-inset-radius);
+    border-image: var(--g-inset-frame);
+    color: var(--g-text);
+    caret-color: var(--g-text);
+    font-size: var(--g-field-size);
+    line-height: 1.5;
+}
+
+textarea.input-field {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.input-field:focus {
+    outline: var(--g-field-focus);
+    outline-offset: -1px;
+}
+
+.input-field:disabled {
+    opacity: var(--g-btn-disabled);
+    cursor: not-allowed;
+}
+
+.input-field::placeholder {
+    color: var(--g-placeholder);
+    opacity: 1;
+}
+
+/* Listas desplegables: la cápsula de piedra con su flecha */
+.select-field {
+    height: var(--g-select-height);
+    max-width: 320px;
+    padding: 0 12px 0 0;
+    border: solid transparent;
+    border-width: 0 calc(var(--g-select-height) / 2);
+    border-image: var(--g-btn-dark-normal);
+    border-image-slice: 0 18;
+    background: var(--g-select-arrow) right -5px center / var(--g-select-arrow-size) no-repeat, var(--g-select-normal);
+    color: var(--g-btn-color);
+    font-size: var(--g-select-size);
+    line-height: 1;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: var(--g-pointer);
+}
+
+.select-field:hover:not(:disabled) {
+    border-image: var(--g-btn-dark-hover);
+    border-image-slice: 0 18;
+    background: var(--g-select-arrow) right -5px center / var(--g-select-arrow-size) no-repeat, var(--g-select-hover);
+    color: var(--g-btn-color-hover);
+}
+
+.select-field:focus-visible {
+    border-radius: 999px;
+}
+
+.select-field:disabled {
+    opacity: var(--g-btn-disabled);
+    cursor: not-allowed;
+}
+
+.select-field option {
+    background: var(--g-thin-solid);
+    color: var(--g-btn-color);
+}
+
+/* Donde el navegador lo permite, también la lista abierta es la del juego */
+@supports (appearance: base-select) {
+    .select-field,
+    .select-field::picker(select) {
+        appearance: base-select;
+    }
+
+    .select-field {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .select-field::picker-icon {
+        display: none;
+    }
+
+    .select-field::picker(select) {
+        margin-block: 4px;
+        padding: var(--g-list-padding);
+        background: var(--g-thin-solid);
+        border: var(--g-thin-border);
+        border-radius: var(--g-thin-radius);
+        border-image: var(--g-thin-frame);
+    }
+
+    .select-field option {
+        gap: var(--space-sm);
+        min-height: 30px;
+        padding: 0 var(--space-md) 0 var(--space-sm);
+        background: none;
+        font-size: var(--g-select-size);
+    }
+
+    .select-field option:hover,
+    .select-field option:focus-visible {
+        background: var(--g-row-hover);
+        color: var(--g-btn-color-hover);
+        outline: 0;
+    }
+
+    .select-field option::checkmark {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background: var(--g-mark) center / 100% no-repeat;
+    }
+}
+
+/* Casillas: caja de hierro con un rombo dorado */
+input[type="checkbox"].check-field {
+    appearance: none;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background: var(--g-check-off) center / 100% no-repeat;
+    cursor: var(--g-pointer);
+}
+
+input[type="checkbox"].check-field:checked {
+    background-image: var(--g-check-on);
+}
+
+/* Retratos e íconos: el medallón del jugador */
+.medallion {
+    width: var(--size, 40px);
+    height: var(--size, 40px);
+    padding: calc(var(--size, 40px) * 0.09);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--g-medallion);
+    color: var(--tag-color, var(--g-gold));
+    font-family: var(--g-font-title);
+    font-weight: 700;
+    font-size: calc(var(--size, 40px) * 0.42);
+    line-height: 1;
+    object-fit: cover;
+}
+
+.medallion img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Un ícono de Font Awesome que es él mismo el medallón */
+svg.medallion {
+    box-sizing: border-box;
+    padding: calc(var(--size, 40px) * 0.32);
+}
+
+/* Etiquetas (noticias y foro): la placa de zona, con la letra en el color de la etiqueta */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    border: solid transparent;
+    border-width: 0 13px;
+    border-image: var(--g-plaque);
+    color: var(--tag-color, var(--g-text-soft));
+    font-family: var(--g-font-title);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+    text-shadow: var(--g-title-shadow);
+    white-space: nowrap;
+}
+
+.tag svg {
+    font-size: 0.8em;
+}
+
+/* Cuentas sin leer (CountBadge) */
+.count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border: 1px solid var(--g-iron-dark);
+    border-radius: 9px;
+    background: var(--g-badge);
+    color: var(--g-text);
+    font-family: var(--g-font);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* Enlaces sueltos (volver, ver todas), como los del launcher */
+.text-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--g-muted);
+    font-size: var(--g-field-size);
+    cursor: var(--g-pointer);
+}
+
+.text-link:hover:not(:disabled) {
+    color: var(--g-gold-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.text-link:disabled {
+    opacity: var(--g-btn-disabled);
+    cursor: not-allowed;
 }
 
 /* ---------- Layout de páginas ---------- */
 
 .content-zone {
     height: auto;
-    margin-top: 80px;
+    margin-top: var(--nav-height);
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -261,51 +488,29 @@ body.modal-open {
     flex-direction: column;
     align-items: center;
     gap: var(--space-sm);
-    padding-block: var(--space-4xl) var(--space-3xl);
+    padding: var(--space-4xl) var(--space-lg) var(--space-3xl);
 }
 
-/* Ornamento bajo el encabezado: surco, rombo de bronce, surco */
+/* Filete dorado bajo el encabezado: la regla de hierro del juego no se ve sobre el fondo negro */
 .content-header::after {
     content: "";
-    width: min(240px, 60%);
-    height: 10px;
-    margin-top: var(--space-sm);
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0 10 5 5 10 0 5z' fill='%236d5030'/%3E%3C/svg%3E") center / 10px 10px no-repeat,
-        linear-gradient(180deg, transparent 4px, #050403 4px 5px, rgba(255, 255, 255, 0.08) 5px 6px, transparent 6px) left / calc(50% - 12px) 100% no-repeat,
-        linear-gradient(180deg, transparent 4px, #050403 4px 5px, rgba(255, 255, 255, 0.08) 5px 6px, transparent 6px) right / calc(50% - 12px) 100% no-repeat;
-}
-
-.content-header a{
-    color: var(--accent);
+    width: min(280px, 70%);
+    height: 1px;
+    margin-top: var(--space-md);
+    background: linear-gradient(90deg, transparent, var(--g-gilt), transparent);
 }
 
 .content-header-title {
-    color: var(--bone);
     text-align: center;
-    background: var(--bronze-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 0 #140d07);
     font-size: clamp(2rem, 4.4vw, 2.9rem);
     line-height: 1.1;
     text-wrap: balance;
 }
 
-.content-header-title-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-lg);
-}
-
 .content-header-subtitle {
-    color: var(--light-grey);
-    margin: 0;
+    color: var(--g-muted);
     text-align: center;
     max-width: 440px;
-    font-size: 1rem;
 }
 
 .content-body {
@@ -316,191 +521,51 @@ body.modal-open {
     align-items: center;
     gap: var(--space-2xl);
     padding-bottom: var(--space-3xl);
-    overflow-x: hidden;
 }
 
-/* Pestañas talladas (perfil, filtros) */
-.bar-options {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--input-bg);
-    box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-    overflow: hidden;
-}
-
+/* Pestañas (perfil): la abierta de cuero, las otras de piedra */
 .bar-options ul {
     list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 0 var(--space-md);
     margin: 0;
-    width: 100%;
 }
 
 .bar-options ul li {
-    flex: 1;
-    color: var(--light-grey);
-    text-decoration: none;
-    font-family: var(--font-ui);
-    letter-spacing: 0.1em;
-    padding: 0.75rem 1.25rem;
-    transition: color var(--transition-base), background var(--transition-base);
-    position: relative;
-    cursor: pointer;
+    --tab: var(--g-tab-closed);
+    padding: 4px 10px;
+    background: var(--tab) center / 100% 100% no-repeat padding-box;
+    border: 5px solid transparent;
+    border-bottom-width: 0;
+    border-image: var(--g-tab-frame);
+    color: var(--g-muted);
+    font-family: var(--g-font-title);
+    font-weight: 700;
+    font-size: var(--g-plaque-size);
     text-align: center;
-}
-
-.bar-options ul li a {
-    color: inherit;
-    text-decoration: none;
+    text-shadow: var(--g-title-shadow);
+    cursor: var(--g-pointer);
 }
 
 .bar-options ul li:hover {
-    color: var(--bone);
+    --tab: var(--g-tab-closed-hover);
+    color: var(--g-text);
 }
 
 .bar-options ul li.active {
-    color: var(--ember-hot);
-    background: var(--panel-2);
+    --tab: var(--g-tab-open);
+    color: var(--g-gold);
 }
-
-.bar-options ul li + li {
-    box-shadow: inset 2px 0 0 #050403, inset 3px 0 0 rgba(255, 255, 255, 0.05);
-}
-
-/* Campos tallados */
-.input-field {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    background-color: var(--input-bg);
-    border: 0;
-    border-radius: var(--radius-xs);
-    box-shadow: var(--slot-shadow);
-    color: var(--input-text);
-    caret-color: var(--input-caret);
-    font-size: 0.95em;
-    transition: box-shadow var(--transition-base);
-}
-
-.input-field:focus {
-    outline: none;
-    background-color: var(--input-bg-focus);
-    box-shadow: inset 0 2px 4px #000, 0 0 0 1px #000, 0 0 0 2px var(--bronze);
-}
-
-.input-field:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    background-color: var(--input-bg);
-}
-
-.input-field::placeholder {
-    color: var(--input-placeholder);
-}
-
-.input-field::selection {
-    background-color: var(--input-selection);
-}
-
-/* ---------- Botones "cápsula de medallón" ----------
-   Mismo efecto que los medallones del sitio: aro de bronce dorado (borde con degradé),
-   filete oscuro y un segundo aro fino por fuera, y cara con relieve (luz arriba, sombra abajo).
-   El color de la cara sale de --face. */
-
-.button-a,
-.button-a-round,
-.button-b,
-.button-danger,
-.button-discord {
-    --face: var(--face-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    gap: var(--space-sm);
-    color: var(--bone);
-    min-height: 40px;
-    padding: var(--space-sm) calc(var(--space-lg) + 10px);
-    border: 2px solid transparent;
-    border-radius: 999px;
-    background: var(--face) padding-box, var(--gold-ring) border-box;
-    box-shadow: var(--btn-shadow);
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.75);
-    cursor: pointer;
-    transition: filter var(--transition-fast), transform 80ms;
-    text-decoration: none;
-    font-family: var(--font-ui);
-    letter-spacing: 0.1em;
-}
-
-.button-a:hover,
-.button-a-round:hover,
-.button-b:hover,
-.button-danger:hover,
-.button-discord:hover {
-    background: var(--face) padding-box, var(--gold-ring-hover) border-box;
-    filter: brightness(1.08);
-}
-
-.button-a:active,
-.button-a-round:active,
-.button-b:active,
-.button-danger:active,
-.button-discord:active {
-    transform: translateY(1px);
-    box-shadow: var(--btn-shadow-pressed);
-}
-
-.button-a:disabled,
-.button-a-round:disabled,
-.button-b:disabled,
-.button-danger:disabled,
-.button-discord:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    filter: none;
-    transform: none;
-    box-shadow: var(--btn-shadow);
-}
-
-.button-a { --face: var(--face-ember); color: #fff7ea; }
-
-/* Botón redondo de ícono: el medallón completo */
-.button-a-round {
-    --face: var(--face-ember);
-    color: #fff7ea;
-    padding: var(--space-lg);
-    min-height: 0;
-    border-radius: var(--radius-circle);
-}
-
-.button-b { --face: var(--face-dark); color: var(--bone); }
-
-.button-danger { --face: var(--face-blood); color: #ffeee9; }
-
-.button-discord { --face: var(--face-discord); color: #fff; }
 
 /* ---------- Footer ---------- */
 
 .footer {
-    font-family: var(--font-ui);
-    background-color: var(--blk);
-    color: var(--wht);
     position: relative;
-}
-
-.footer::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 1px;
-    background: var(--bronze-dk);
+    background: linear-gradient(rgba(var(--dark), 0.45), rgba(var(--dark), 0.7)), var(--g-leather);
+    border-top: 1px solid var(--g-gilt);
 }
 
 .footer-inner {
@@ -518,10 +583,7 @@ body.modal-open {
 }
 
 .footer-heading {
-    color: var(--bone);
     margin-bottom: var(--space-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
 }
 
 .footer-links {
@@ -530,16 +592,16 @@ body.modal-open {
     gap: var(--space-xs);
 }
 
-.footer-links a {
-    color: var(--light-grey);
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: color var(--transition-base);
+.footer-links a,
+.footer-copy a {
+    color: var(--g-muted);
 }
 
-.footer-links a:hover {
-    color: var(--accent);
+.footer-links a:hover,
+.footer-copy a:hover {
+    color: var(--g-gold-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .footer-contact {
@@ -549,94 +611,56 @@ body.modal-open {
 }
 
 .footer-contact p {
-    color: var(--light-grey);
-    font-size: 0.9rem;
+    color: var(--g-muted);
     display: flex;
     align-items: center;
     gap: var(--space-sm);
 }
 
 .footer-contact svg {
-    color: var(--bronze);
+    color: var(--g-gold);
     width: 14px;
 }
 
 .footer-socials {
     display: flex;
-    gap: var(--space-md);
+    gap: var(--space-sm);
 }
 
-/* Redes en medallones */
-.footer-socials a {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-circle);
-    color: var(--light-grey);
-    font-size: 1rem;
-    background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-    box-shadow: var(--medal-shadow);
-    transition: color var(--transition-base);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.footer-socials a:hover {
-    color: var(--accent);
+.footer-socials .icon-btn {
+    --size: 42px;
 }
 
 .footer-bottom {
     padding-block: var(--space-lg);
     text-align: center;
-    box-shadow: inset 0 2px 0 #050403, inset 0 3px 0 rgba(255, 255, 255, 0.04);
+    border-top: var(--line);
 }
 
 .footer-copy {
-    color: var(--input-placeholder);
-    font-size: 0.8rem;
-}
-
-.footer-copy a {
-    color: var(--light-grey);
-    text-decoration: none;
-    transition: color var(--transition-base);
-}
-
-.footer-copy a:hover {
-    color: var(--accent);
+    color: var(--g-dim);
+    font-size: 13px;
 }
 
 /* ---------- Etiquetas de rol ---------- */
 
-.gm-tag {
-    font-family: var(--font-ui);
-    color: var(--accent);
-    letter-spacing: 0.04em;
+.gm-tag,
+.mod-tag {
+    font-family: var(--g-font);
+    font-weight: 700;
 }
 
-.mod-tag {
-    font-family: var(--font-ui);
-    color: #60a5fa;
-    letter-spacing: 0.04em;
-}
+.gm-tag { color: var(--g-gm); }
+.mod-tag { color: var(--g-info); }
 
 /* ---------- Estados ---------- */
 
 .spinner {
     width: 24px;
     height: 24px;
-    border: 2px solid var(--medal-ring);
-    border-top: 2px solid var(--accent);
-    border-radius: var(--radius-circle);
-    animation: spin 1s linear infinite;
-}
-
-.spinner-sm {
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--medal-ring);
-    border-top: 2px solid var(--accent);
-    border-radius: var(--radius-circle);
+    border: 2px solid var(--g-iron);
+    border-top-color: var(--g-gold);
+    border-radius: 50%;
     animation: spin 1s linear infinite;
 }
 
@@ -647,51 +671,16 @@ body.modal-open {
 /* Error de un formulario: solo texto */
 .error-message {
     width: 100%;
-    color: var(--error-text);
-    font-size: 0.95rem;
+    color: var(--g-danger);
 }
 
 /* Aviso de Amigos y del chat: solo texto, con el color según cómo salió */
-.message {
-    font-size: 0.95rem;
-}
-
 .message.error {
-    color: var(--error-text);
+    color: var(--g-danger);
 }
 
 .message.success {
-    color: var(--success-text);
-}
-
-.page-container {
-    width: 100%;
-    max-width: var(--container-xl);
-    margin: 0 auto;
-    padding: var(--space-2xl) var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xl);
-}
-
-.page-container--md {
-    max-width: var(--container-lg);
-    gap: var(--space-xl);
-}
-
-.state-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-3xl);
-    color: var(--light-grey);
-    gap: var(--space-lg);
-}
-
-.state-container--tall {
-    min-height: 40vh;
-    padding: 4rem;
+    color: var(--g-good);
 }
 
 .form-group {
@@ -701,53 +690,8 @@ body.modal-open {
 }
 
 .form-group label {
-    font-family: var(--font-ui);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    color: var(--light-grey);
-}
-
-.form-actions {
-    display: flex;
-    gap: var(--space-lg);
-    justify-content: flex-end;
-    margin-top: var(--space-2xl);
-}
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: var(--space-xl);
-}
-
-.icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-xs);
-  border: none;
-  background: transparent;
-  color: var(--light-grey);
-  cursor: pointer;
-  font-size: 0.85rem;
-  transition: color var(--transition-base), background var(--transition-base);
-}
-
-.icon-btn:hover {
-  background: var(--panel-2);
-  color: var(--bone);
-}
-
-.icon-btn.danger:hover {
-  background: var(--panel-2);
-  color: var(--error-text);
-}
-
-.icon-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+    color: var(--g-text-soft);
+    font-size: var(--g-field-size);
 }
 
 /* Global empty / loading state */
@@ -758,20 +702,21 @@ body.modal-open {
   justify-content: center;
   text-align: center;
   padding: var(--space-3xl);
-  color: var(--light-grey);
+  color: var(--g-muted);
   gap: var(--space-lg);
 }
 
-/* Toast: como una línea del chat del juego */
+/* Toast: la caja del chat del juego */
 .toast {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background: var(--dropdown-bg);
-  color: var(--text);
-  border-radius: var(--radius-xs);
+  background: var(--g-thin-bg);
+  border: var(--g-thin-border);
+  border-radius: var(--g-chat-radius);
+  border-image: var(--g-chat-frame);
+  color: var(--g-text-soft);
   padding: var(--space-md) var(--space-lg);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring), var(--shadow-md);
   z-index: var(--z-sticky);
   transform: translateX(100%);
   opacity: 0;
@@ -792,23 +737,16 @@ body.modal-open {
 }
 
 .toast-icon {
-  color: var(--success-text);
-  font-weight: bold;
+  color: var(--g-good);
+  font-weight: 700;
 }
-
-.toast-message {
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
 
 .suspended-banner {
   background-color: var(--error-bg);
-  box-shadow: inset 0 0 0 1px var(--error-border);
-  border-radius: var(--radius-xs);
+  border: 1px solid var(--error-border);
   height: 300px;
   padding: var(--space-md) var(--space-lg);
-  color: var(--error-text);
+  color: var(--g-danger);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -817,28 +755,19 @@ body.modal-open {
 }
 
 .suspended-banner-title {
-  font-family: var(--font-ui);
-  letter-spacing: 0.08em;
-  font-size: 1.05rem;
+  font-family: var(--g-font-title);
+  font-weight: 700;
+  font-size: var(--g-title-size);
+}
+
+/* La barra se achica al mismo ancho en que pasa al menú del celular (Navbar.css) */
+@media (max-width: 1200px) {
+    :root {
+        --nav-height: 56px;
+    }
 }
 
 @media (max-width: 1280px) {
-    .content-zone {
-        margin-top: 56px;
-    }
-
-    .page-container {
-        padding: var(--space-lg) var(--space-sm);
-    }
-
-    .card-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
     .content-header {
         width: 100%;
         height: auto;
@@ -847,12 +776,7 @@ body.modal-open {
 
     .content-body {
         width: 100%;
-        padding: 0 var(--space-lg);
-    }
-
-    .bar-options ul li {
-        padding: var(--space-sm) var(--space-md);
-        font-size: 0.85rem;
+        padding: 0 var(--space-lg) var(--space-3xl);
     }
 
     .footer-inner {
@@ -878,13 +802,13 @@ body.modal-open {
 }
 
 @media (max-width: 480px) {
-    .card-grid {
-        grid-template-columns: 1fr;
+    .bar-options ul {
+        padding: 0;
     }
 
-    .bar-options ul {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    .bar-options ul li {
+        padding-inline: 2px;
+        font-size: 14px;
     }
 
     .toast {

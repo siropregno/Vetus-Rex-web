@@ -55,7 +55,7 @@ const Home = () => {
               <Link to={langPath('/downloads')} className="button-a">
                 {t('home.bannerCta')}
               </Link>
-              <a href={DISCORD_URL} className="button-discord" target="_blank" rel="noopener noreferrer">
+              <a href={DISCORD_URL} className="button-b" target="_blank" rel="noopener noreferrer">
                 <FontAwesomeIcon icon={faDiscord} /> Discord
               </a>
             </div>
@@ -72,7 +72,7 @@ const Home = () => {
       <section className="home-news">
         <div className="home-news-header">
           <h2 className="home-news-title">{t('home.latestNews')}</h2>
-          <button className="home-news-viewall" onClick={() => { navigate(langPath('/news')) }}>
+          <button className="text-link" onClick={() => { navigate(langPath('/news')) }}>
             {t('home.viewAll')}
           </button>
         </div>

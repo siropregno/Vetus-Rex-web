@@ -44,7 +44,7 @@ const AgreementGate = () => {
         <h3 id="agreement-gate-title" className="modal-title">{t('agreement.title')}</h3>
         <div className="modal-body">
           <p className="modal-message">{t('agreement.gate')}</p>
-          <a className="agreement-gate-link" href={langPath('/terms')} target="_blank" rel="noopener noreferrer">{t('agreement.read')}</a>
+          <a className="text-link agreement-gate-link" href={langPath('/terms')} target="_blank" rel="noopener noreferrer">{t('agreement.read')}</a>
           {failed && <p className="agreement-gate-error" role="alert">{t('agreement.failed')}</p>}
         </div>
         <div className="modal-actions">

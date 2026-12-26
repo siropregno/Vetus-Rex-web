@@ -7,7 +7,7 @@ const Separator = ({ items }) => {
       <div className="separator-inner">
         {items.map((item, index) => (
           <div className="separator-item" key={index}>
-            <FontAwesomeIcon icon={item.icon} className="separator-icon" />
+            <FontAwesomeIcon icon={item.icon} className="medallion separator-icon" />
             <h3 className="separator-label">{item.label}</h3>
             <p className="separator-desc">{item.desc}</p>
           </div>

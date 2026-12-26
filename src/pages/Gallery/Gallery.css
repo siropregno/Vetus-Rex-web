@@ -1,4 +1,3 @@
-
 .gallery-loading,
 .gallery-error,
 .gallery-empty {
@@ -7,17 +6,17 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-3xl);
-  color: var(--light-grey);
+  color: var(--g-muted);
   gap: var(--space-lg);
   flex: 1;
 }
 
 .gallery-error p {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 .gallery-empty-hint {
-  color: var(--light-grey);
+  color: var(--g-muted);
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -27,18 +26,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: repeating-linear-gradient(45deg, #0a0907 0 10px, #0c0a08 10px 20px);
-  border: 0;
-  box-shadow: inset 0 2px 6px #000, 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: var(--g-inset-bg);
+  border: var(--g-inset-border);
+  border-radius: var(--g-inset-radius);
+  border-image: var(--g-inset-frame);
+  cursor: var(--g-pointer);
   aspect-ratio: 16 / 10;
 }
 
 .gallery-create-card:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 0 2px 6px #000, 0 0 0 1px #000, 0 0 0 2px var(--bronze);
+  border-image: var(--g-thin-frame);
 }
 
 .gallery-create-card-content {
@@ -49,32 +46,16 @@
 }
 
 .gallery-create-card-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-  box-shadow: var(--medal-shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: var(--accent);
-  transition: box-shadow var(--transition-base);
-}
-
-.gallery-create-card:hover .gallery-create-card-icon {
-  box-shadow: var(--medal-shadow-lit);
+  --size: 64px;
 }
 
 .gallery-create-card-label {
-  color: var(--light-grey);
-  font-family: var(--font-ui);
-  letter-spacing: 0.08em;
+  color: var(--g-muted);
   transition: color var(--transition-base);
 }
 
 .gallery-create-card:hover .gallery-create-card-label {
-  color: var(--accent);
+  color: var(--g-gold-bright);
 }
 
 .gallery-grid {
@@ -90,21 +71,19 @@
   min-width: 280px;
 }
 
-/* Obra enmarcada: doble filo oscuro, bronce al pasar el mouse */
+/* Obra enmarcada: la línea de bronce del chat, dorada al pasar el mouse */
 .gallery-item {
   position: relative;
-  border-radius: var(--radius-xs);
   overflow: hidden;
-  cursor: pointer;
+  cursor: var(--g-pointer);
   aspect-ratio: 16 / 10;
-  background: var(--slot-bg);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  background: var(--g-thin-solid);
+  border: var(--g-thin-border);
+  border-image: var(--g-chat-frame);
 }
 
 .gallery-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--bronze), var(--shadow-md);
+  border-image: var(--g-thin-frame);
 }
 
 .gallery-item img {
@@ -125,16 +104,15 @@
   left: 0;
   right: 0;
   padding: var(--space-md) var(--space-lg);
-  background: linear-gradient(transparent, rgba(5, 4, 3, 0.92));
+  background: linear-gradient(transparent, rgba(var(--dark), 0.92));
   opacity: 1;
   transition: opacity var(--transition-base);
 }
 
 .gallery-item-title {
-  color: var(--bone);
-  font-family: var(--font-ui);
+  font-family: var(--g-font-title);
+  font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: 0.06em;
 }
 
 .gallery-load-more {
@@ -175,8 +153,8 @@
   max-width: 100%;
   max-height: 75vh;
   object-fit: contain;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--bronze-dk);
+  border: var(--g-thin-border);
+  border-image: var(--g-thin-frame);
 }
 
 .gallery-lightbox-close {
@@ -185,30 +163,31 @@
   right: -1rem;
   background: none;
   border: none;
-  color: var(--wht);
+  color: var(--g-text);
   font-size: 1.5rem;
-  cursor: pointer;
+  cursor: var(--g-pointer);
   padding: var(--space-sm);
   transition: color var(--transition-base);
   z-index: 1;
 }
 
 .gallery-lightbox-close:hover {
-  color: var(--accent);
+  color: var(--g-gold-bright);
 }
 
 .gallery-lightbox-info {
   text-align: center;
-  color: var(--bone);
+  color: var(--g-text-soft);
 }
 
 .gallery-lightbox-info h3 {
-  font-family: var(--font-ui);
+  font-family: var(--g-font-title);
+  font-weight: 700;
   margin: 0 0 var(--space-xs);
 }
 
 .gallery-lightbox-info p {
-  color: var(--wht-70);
+  color: var(--g-muted);
   margin: 0;
   font-size: 0.9rem;
 }
@@ -219,10 +198,10 @@
 
 /* Upload modal */
 .gallery-upload-modal {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  border: 0;
-  box-shadow: var(--panel-bevel), 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
-  border-radius: var(--radius-xs);
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   padding: var(--space-xl);
   width: min(500px, 90vw);
   max-height: 90vh;
@@ -230,8 +209,8 @@
 }
 
 .gallery-upload-modal h2 {
-  font-family: var(--font-ui);
-  color: var(--bone);
+  font-family: var(--g-font-title);
+  font-weight: 700;
   margin: 0 0 var(--space-lg);
 }
 
@@ -241,15 +220,13 @@
 
 .gallery-upload-field label {
   display: block;
-  color: var(--light-grey);
-  font-family: var(--font-ui);
+  color: var(--g-muted);
   font-size: 0.85rem;
   margin-bottom: var(--space-xs);
-  letter-spacing: 0.1em;
 }
 
 .gallery-upload-field input[type="file"] {
-  color: var(--wht-70);
+  color: var(--g-muted);
   font-size: 0.9rem;
 }
 
@@ -262,8 +239,7 @@
   max-width: 100%;
   max-height: 200px;
   object-fit: contain;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
+  border: 1px solid var(--g-separator);
 }
 
 .gallery-upload-actions {

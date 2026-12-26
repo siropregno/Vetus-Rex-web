@@ -28,14 +28,14 @@ const ForumRules = () => {
       </div>
 
       <div className="content-body">
-        <Link to={langPath('/forum')} className="forum-rules-back">
+        <Link to={langPath('/forum')} className="text-link">
           {t('forumRules.backToForum')}
         </Link>
 
         <div className="forum-rules-list">
           {RULES.map(({ key, icon }) => (
             <div key={key} className="forum-rule-card">
-              <span className="forum-rule-icon"><FontAwesomeIcon icon={icon} /></span>
+              <span className="medallion forum-rule-icon"><FontAwesomeIcon icon={icon} /></span>
               <div>
                 <h3 className="forum-rule-title">{t(`forumRules.${key}Title`)}</h3>
                 <p className="forum-rule-desc">{t(`forumRules.${key}Desc`)}</p>

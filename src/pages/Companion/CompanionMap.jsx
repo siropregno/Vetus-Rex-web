@@ -241,7 +241,7 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone, live = null, o
           )}
           {canMark && marker && !sent && (
             <div className="cmp-actions cmp-actions--left">
-              <button type="button" className="cmp-btn cmp-btn--ghost" onClick={() => { if (onMarker(markerClear())) setSent('clear') }}>
+              <button type="button" className="button-b" onClick={() => { if (onMarker(markerClear())) setSent('clear') }}>
                 <FontAwesomeIcon icon={faXmark} /> {t('companion.live.clearMarker')}
               </button>
             </div>
@@ -373,15 +373,15 @@ const CompanionMap = ({ game, character, ago, focus, onFocusDone, live = null, o
           </div>
         )}
         <div className="cmp-map-tools">
-          <button type="button" onClick={() => zoomAt(box.w / 2, box.h / 2, 1.5)} aria-label={t('companion.map.zoomIn')}><FontAwesomeIcon icon={faPlus} /></button>
-          <button type="button" onClick={() => zoomAt(box.w / 2, box.h / 2, 1 / 1.5)} aria-label={t('companion.map.zoomOut')}><FontAwesomeIcon icon={faMinus} /></button>
+          <button type="button" className="icon-btn" onClick={() => zoomAt(box.w / 2, box.h / 2, 1.5)} aria-label={t('companion.map.zoomIn')}><FontAwesomeIcon icon={faPlus} /></button>
+          <button type="button" className="icon-btn" onClick={() => zoomAt(box.w / 2, box.h / 2, 1 / 1.5)} aria-label={t('companion.map.zoomOut')}><FontAwesomeIcon icon={faMinus} /></button>
           {meOnMap && (
-            <button type="button" className={following ? 'is-on' : ''} onClick={() => { centerOn(me.x, me.z, Math.max(k, START_K)); setFollow(true); setSel(null) }} aria-label={t('companion.map.centerMe')}>
+            <button type="button" className={`icon-btn${following ? ' active' : ''}`} onClick={() => { centerOn(me.x, me.z, Math.max(k, START_K)); setFollow(true); setSel(null) }} aria-label={t('companion.map.centerMe')}>
               <FontAwesomeIcon icon={faLocationCrosshairs} />
             </button>
           )}
           {canMark && (
-            <button type="button" className={placing ? 'is-on' : ''} onClick={() => { setPlacing((v) => !v); setSel(null) }}
+            <button type="button" className={`icon-btn${placing ? ' active' : ''}`} onClick={() => { setPlacing((v) => !v); setSel(null) }}
               aria-pressed={placing} aria-label={t(placing ? 'companion.live.cancel' : 'companion.live.placeMarker')}>
               <FontAwesomeIcon icon={placing ? faXmark : faMapPin} />
             </button>

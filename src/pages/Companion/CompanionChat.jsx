@@ -108,12 +108,13 @@ const CompanionChat = ({ game, status, gameOn, chat, say, onOpenItem }) => {
       <form className="cmp-chat-form" onSubmit={send}>
         {problem && <p className="cmp-warn" role="status">{t(`companion.chat.why.${problem}`)}</p>}
         <div className="cmp-chat-row">
-          <select value={to} onChange={(e) => setTo(e.target.value)} aria-label={t('companion.chat.toLabel')} disabled={!gameOn}>
+          <select className="select-field" value={to} onChange={(e) => setTo(e.target.value)} aria-label={t('companion.chat.toLabel')} disabled={!gameOn}>
             <option value={GENERAL}>{t('companion.chat.general')}</option>
             {partners.map((p) => <option key={p} value={p}>{t('companion.chat.whisperTo', { name: p })}</option>)}
           </select>
           <input
             ref={inputRef}
+            className="input-field"
             type="text"
             value={draft}
             maxLength={MAX_SAY}
@@ -124,7 +125,7 @@ const CompanionChat = ({ game, status, gameOn, chat, say, onOpenItem }) => {
             autoComplete="off"
             enterKeyHint="send"
           />
-          <button type="submit" className="cmp-icon-btn" disabled={!gameOn || sending || !draft.trim()} aria-label={t('companion.chat.send')}>
+          <button type="submit" className="icon-btn cmp-icon-btn" disabled={!gameOn || sending || !draft.trim()} aria-label={t('companion.chat.send')}>
             <FontAwesomeIcon icon={faPaperPlane} />
           </button>
         </div>

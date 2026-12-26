@@ -61,7 +61,7 @@ const ForumAuthor = ({ profile, messageCount, t }) => {
   const isGm = getRankKey(profile) === 'gm'
   return (
     <div className="forum-post-author">
-      <span className={`forum-author-avatar${isGm ? ' is-staff' : ''}`}>
+      <span className={`medallion forum-author-avatar${isGm ? ' is-staff' : ''}`}>
         {profile?.avatar_url
           ? <img src={profile.avatar_url} alt="" />
           : (profile?.username?.charAt(0)?.toUpperCase() || '?')}
@@ -288,7 +288,7 @@ const ForumDetail = () => {
     return (
       <div className="forum-detail-page">
         <div className="notfound">
-          <FontAwesomeIcon icon={faSpider} className="notfound-icon" />
+          <FontAwesomeIcon icon={faSpider} className="medallion notfound-icon" />
           <p className="notfound-message" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(t('forum.postNotFoundDesc')) }} />
           <a href={langPath('/forum')} className="button-a notfound-home">{t('forum.backToForum')}</a>
         </div>
@@ -307,14 +307,14 @@ const ForumDetail = () => {
         <textarea
           value={editText}
           onChange={(e) => setEditText(e.target.value)}
-          className="forum-comment-textarea"
+          className="input-field"
           maxLength={10000}
         />
         <div className="forum-comment-edit-actions">
-          <button className="button-a btn-sm" onClick={() => handleEditComment(comment.id)}>
+          <button className="button-a" onClick={() => handleEditComment(comment.id)}>
             {t('forum.saveEdit')}
           </button>
-          <button className="button-b btn-sm" onClick={() => setEditingComment(null)}>
+          <button className="button-b" onClick={() => setEditingComment(null)}>
             {t('forum.cancelEdit')}
           </button>
         </div>
@@ -346,22 +346,22 @@ const ForumDetail = () => {
     return (
       <div className="forum-post-actions">
         {canComment && (
-          <button className="forum-action" onClick={() => focusReply(comment)}>
+          <button className="text-link forum-action" onClick={() => focusReply(comment)}>
             <FontAwesomeIcon icon={faReply} />{t('forum.reply')}
           </button>
         )}
         {isCommentAuthor && (
           <>
-            <button className="forum-action" onClick={() => { setEditingComment(comment.id); setEditText(comment.content) }}>
+            <button className="text-link forum-action" onClick={() => { setEditingComment(comment.id); setEditText(comment.content) }}>
               <FontAwesomeIcon icon={faPen} />{t('forum.editComment')}
             </button>
-            <button className="forum-action danger" onClick={() => handleDeleteComment(comment.id)}>
+            <button className="text-link forum-action danger" onClick={() => handleDeleteComment(comment.id)}>
               <FontAwesomeIcon icon={faTrash} />{t('forum.deleteComment')}
             </button>
           </>
         )}
         {isAdmin && !isCommentAuthor && (
-          <button className="forum-action danger" onClick={() => setModerateTarget(comment)}>
+          <button className="text-link forum-action danger" onClick={() => setModerateTarget(comment)}>
             <FontAwesomeIcon icon={faGavel} />{t('forum.moderate')}
           </button>
         )}
@@ -374,7 +374,7 @@ const ForumDetail = () => {
     const rank = getRankKey(comment.profiles)
     return (
       <div key={comment.id} id={`post-${number}`} className={`forum-reply${rank === 'gm' ? ' is-staff' : ''}`}>
-        <span className={`forum-reply-avatar${rank === 'gm' ? ' is-staff' : ''}`}>
+        <span className={`medallion forum-reply-avatar${rank === 'gm' ? ' is-staff' : ''}`}>
           {comment.profiles?.avatar_url
             ? <img src={comment.profiles.avatar_url} alt="" />
             : (comment.profiles?.username?.charAt(0)?.toUpperCase() || '?')}
@@ -414,7 +414,7 @@ const ForumDetail = () => {
           <div className="forum-replies">
             <button
               type="button"
-              className="forum-replies-toggle"
+              className="text-link forum-replies-toggle"
               aria-expanded={!isCollapsed}
               onClick={() => setCollapsed(prev => ({ ...prev, [comment.id]: !isCollapsed }))}
             >
@@ -442,7 +442,7 @@ const ForumDetail = () => {
 
       <header className="forum-detail-header">
         {category && (
-          <span className="forum-detail-category" style={{ '--tag-color': category.color }}>
+          <span className="tag forum-detail-category" style={{ '--tag-color': category.color }}>
             <FontAwesomeIcon icon={category.icon} /> {t(`forumCategories.${post.category}`)}
           </span>
         )}
@@ -462,16 +462,16 @@ const ForumDetail = () => {
             <div className="forum-post-body forum-detail-content" dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
             <div className="forum-post-actions">
               {canComment && (
-                <button className="forum-action" onClick={() => focusReply(null)}>
+                <button className="text-link forum-action" onClick={() => focusReply(null)}>
                   <FontAwesomeIcon icon={faReply} />{t('forum.reply')}
                 </button>
               )}
               {canModify && (
                 <>
-                  <button className="forum-action" onClick={() => navigate(langPath(`/forum/edit/${post.id}`))}>
+                  <button className="text-link forum-action" onClick={() => navigate(langPath(`/forum/edit/${post.id}`))}>
                     <FontAwesomeIcon icon={faPen} />{t('forum.edit')}
                   </button>
-                  <button className="forum-action danger" onClick={handleDeletePost}>
+                  <button className="text-link forum-action danger" onClick={handleDeletePost}>
                     <FontAwesomeIcon icon={faTrash} />{t('forum.delete')}
                   </button>
                 </>
@@ -511,7 +511,7 @@ const ForumDetail = () => {
                 </div>
               )}
               <textarea
-                className="forum-comment-textarea"
+                className="input-field"
                 placeholder={t('forum.writeComment')}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
@@ -541,13 +541,13 @@ const ForumDetail = () => {
               <button className="button-b moderate-btn" onClick={handleModerateDelete}>
                 {t('forum.moderateDelete')}
               </button>
-              <button className="button-b moderate-btn danger" onClick={() => handleModerateBan(1)}>
+              <button className="button-danger moderate-btn" onClick={() => handleModerateBan(1)}>
                 {t('forum.ban1Day')}
               </button>
-              <button className="button-b moderate-btn danger" onClick={() => handleModerateBan(7)}>
+              <button className="button-danger moderate-btn" onClick={() => handleModerateBan(7)}>
                 {t('forum.ban7Days')}
               </button>
-              <button className="button-b moderate-btn danger" onClick={() => handleModerateBan(30)}>
+              <button className="button-danger moderate-btn" onClick={() => handleModerateBan(30)}>
                 {t('forum.ban30Days')}
               </button>
             </div>

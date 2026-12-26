@@ -12,9 +12,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   padding: var(--space-xl);
 }
 
@@ -25,25 +26,23 @@
   flex-wrap: wrap;
   gap: var(--space-xs) var(--space-lg);
   padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--g-separator);
 }
 
 .patch-release-version {
-  color: var(--bronze);
+  color: var(--g-gold);
   font-size: 1.2rem;
-  letter-spacing: 0.05em;
 }
 
 .patch-release-date {
-  color: var(--light-grey);
-  font-family: var(--font-body);
+  color: var(--g-muted);
   font-size: 0.85rem;
 }
 
 /* El nombre de la sección es como el texto, en negrita (Siro, 2026-12-17) */
 .patch-section-title {
-  color: var(--text);
-  font-family: var(--font-body);
+  color: var(--g-text);
+  font-family: var(--g-font);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.5;
@@ -59,14 +58,14 @@
 }
 
 .patch-section li {
-  color: var(--text);
+  color: var(--g-text);
   font-size: 0.95rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .patch-section li::marker {
-  color: var(--light-grey);
+  color: var(--g-muted);
 }
 
 .patch-notes-more {
@@ -82,7 +81,7 @@
 }
 
 .patch-notes-error p {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 @media (max-width: 768px) {

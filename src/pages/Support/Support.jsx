@@ -58,7 +58,7 @@ const Support = () => {
             <div className="support-toolbar">
               <div className="support-toolbar-left">
                 <select
-                  className="support-filter-select"
+                  className="select-field"
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
                 >
@@ -68,7 +68,7 @@ const Support = () => {
                   ))}
                 </select>
                 <select
-                  className="support-filter-select"
+                  className="select-field"
                   value={filterTag}
                   onChange={(e) => setFilterTag(e.target.value)}
                 >
@@ -80,7 +80,7 @@ const Support = () => {
               </div>
               <div className="support-toolbar-right">
                 <button
-                  className="support-new-btn"
+                  className="button-a"
                   onClick={() => navigate(langPath('/support/create'))}
                 >
                   <FontAwesomeIcon icon={faPlus} />
@@ -127,7 +127,7 @@ const Support = () => {
                         {tag && (
                           <span
                             className="support-badge"
-                            style={{ background: `${tag.color}20`, color: tag.color }}
+                            style={{ '--tag-color': tag.color }}
                           >
                             <FontAwesomeIcon icon={tag.icon} />
                             {t(tag.label)}
@@ -136,7 +136,7 @@ const Support = () => {
                         {status && (
                           <span
                             className="support-badge"
-                            style={{ background: `${status.color}20`, color: status.color }}
+                            style={{ '--tag-color': status.color }}
                           >
                             {t(status.label)}
                           </span>

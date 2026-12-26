@@ -18,7 +18,7 @@ const ForumCard = ({ post }) => {
         <div className="forum-card-header">
           {category && (
             <span
-              className="forum-card-category"
+              className="tag forum-card-category"
               style={{ '--tag-color': category.color }}
             >
               <FontAwesomeIcon icon={category.icon} /> {t(`forumCategories.${post.category}`)}
@@ -36,10 +36,10 @@ const ForumCard = ({ post }) => {
               <img
                 src={post.profiles.avatar_url}
                 alt=""
-                className="forum-card-avatar"
+                className="medallion forum-card-avatar"
               />
             ) : (
-              <span className="forum-card-avatar-fallback">
+              <span className="medallion forum-card-avatar-fallback">
                 {post.profiles?.username?.charAt(0)?.toUpperCase() || '?'}
               </span>
             )}

@@ -1,4 +1,4 @@
-/* Amigos: mismos paneles tallados que Opciones y Personajes */
+/* Amigos: las mismas ventanas que Opciones y Personajes */
 
 .friends-container {
   display: flex;
@@ -15,7 +15,7 @@
   align-items: center;
   gap: var(--space-lg);
   padding: var(--space-2xl);
-  color: var(--text-secondary);
+  color: var(--g-muted);
   text-align: center;
 }
 
@@ -24,21 +24,20 @@
 }
 
 .friends-notice.info {
-  color: var(--bone);
+  color: var(--g-text-soft);
 }
 
 .friends-section {
   padding: var(--space-xl) var(--space-2xl);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  background: var(--g-window-low-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
 }
 
 .friends-section h3 {
   margin: 0;
-  color: var(--bone);
   font-size: 1.1rem;
-  letter-spacing: 0.08em;
   padding-bottom: 0.5rem;
 }
 
@@ -50,7 +49,7 @@
 }
 
 .friends-count {
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.9rem;
 }
 
@@ -72,18 +71,18 @@
 
 .friends-me {
   margin: var(--space-md) 0 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
 }
 
 .friends-me strong {
-  color: var(--ember-hot);
+  color: var(--g-gold-bright);
   font-weight: 600;
   user-select: all;
 }
 
 .friends-empty {
   margin: var(--space-sm) 0 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
 }
 
 .friends-list {
@@ -106,8 +105,8 @@
   left: 0;
   right: 0;
   top: -1px;
-  height: 2px;
-  background: var(--groove);
+  height: 1px;
+  background: var(--g-separator);
 }
 
 .friends-who {
@@ -118,76 +117,42 @@
 }
 
 .friends-name {
-  color: var(--text);
+  color: var(--g-text);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
 .friends-status {
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.9rem;
 }
 
 .friends-row.offline .friends-name {
-  color: var(--light-grey);
+  color: var(--g-muted);
 }
 
-/* Punto de estado: apagado, en línea (verde) o jugando (brasa) */
+/* Punto de estado: apagado, en línea (verde) o jugando (oro) */
 .friends-dot {
   width: 10px;
   height: 10px;
   flex-shrink: 0;
-  border-radius: var(--radius-circle);
-  background: var(--slot-bg);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
+  border-radius: 50%;
+  background: var(--g-iron);
+  box-shadow: 0 0 0 1px var(--g-iron-dark);
 }
 
 .friends-dot.online {
-  background: var(--success-text);
-  box-shadow: 0 0 0 1px #000, 0 0 6px rgba(111, 210, 127, 0.55);
+  background: var(--g-good);
 }
 
 .friends-dot.playing {
-  background: var(--ember-hot);
-  box-shadow: 0 0 0 1px #000, 0 0 6px rgba(255, 177, 92, 0.6);
+  background: var(--g-gold-bright);
 }
 
 .friends-actions {
   display: flex;
   gap: var(--space-sm);
   flex-shrink: 0;
-}
-
-.button-a.friends-btn,
-.button-b.friends-btn {
-  min-height: 32px;
-  padding: var(--space-xs) var(--space-lg);
-  font-size: 0.85rem;
-}
-
-.friends-icon-btn {
-  background: none;
-  border: 0;
-  border-radius: var(--radius-xs);
-  padding: var(--space-sm);
-  color: var(--light-grey);
-  cursor: pointer;
-  transition: all var(--transition-base);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 36px;
-}
-
-.friends-icon-btn:hover:not(:disabled) {
-  background: var(--danger);
-  color: var(--wht);
-}
-
-.friends-icon-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .friends-footnote {
@@ -197,24 +162,14 @@
   justify-content: center;
   gap: var(--space-md);
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.85rem;
 }
 
 .friends-refresh {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--bronze);
-  font: inherit;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-}
-
-.friends-refresh:hover {
-  color: var(--ember-hot);
 }
 
 /* Mensajes (0008): la lista y la conversación lado a lado si hay lugar; si no, la conversación
@@ -261,16 +216,15 @@
   font: inherit;
   color: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--g-pointer);
 }
 
 .friends-open:hover .friends-name,
 .friends-row.active .friends-name {
-  color: var(--ember-hot);
+  color: var(--g-gold-bright);
 }
 
 .friends-open:focus-visible {
-  outline: 2px solid var(--ember-hot);
   outline-offset: 4px;
 }
 
@@ -281,22 +235,11 @@
   top: 8px;
   bottom: 8px;
   width: 3px;
-  background: var(--ember-hot);
+  background: var(--g-badge);
 }
 
 .friends-unread {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
   margin-left: var(--space-sm);
-  padding: 0 6px;
-  border-radius: 10px;
-  background: var(--ember-hot);
-  color: #1a0f05;
-  font-size: 0.75rem;
-  font-weight: 700;
   vertical-align: 1px;
 }
 
@@ -315,9 +258,10 @@
   gap: var(--space-md);
   min-width: 0;
   padding: var(--space-lg) var(--space-xl);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   position: sticky;
   top: var(--friends-top, 96px);
   scroll-margin-top: var(--friends-top, 96px);
@@ -337,19 +281,19 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 2px;
-  background: var(--groove);
+  height: 1px;
+  background: var(--g-separator);
 }
 
 .friends-chat-back:hover:not(:disabled) {
-  background: var(--wht-3);
-  color: var(--bone);
+  background: var(--g-row-hover);
+  color: var(--g-text-soft);
 }
 
 .friends-chat-state {
   margin: 0;
   padding: var(--space-xl) 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -377,7 +321,7 @@
 
 .friends-chat-empty {
   margin: auto 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   text-align: center;
 }
 
@@ -393,7 +337,7 @@
 .friends-chat-day {
   align-self: center;
   margin: var(--space-sm) 0 2px;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.8rem;
 }
 
@@ -408,17 +352,16 @@
   flex-direction: column;
   gap: 2px;
   padding: 6px 12px;
-  border-radius: 10px 10px 10px 2px;
-  background: var(--wht-3);
-  box-shadow: inset 0 0 0 1px var(--border-color);
-  color: var(--text);
+  background: var(--g-chat-bg);
+  border: var(--g-thin-border);
+  border-radius: var(--g-chat-radius);
+  border-image: var(--g-chat-frame);
+  color: var(--g-text-soft);
 }
 
 .friends-msg.mine {
   align-self: flex-end;
-  border-radius: 10px 10px 2px 10px;
-  background: rgba(255, 177, 92, 0.13);
-  box-shadow: inset 0 0 0 1px rgba(255, 177, 92, 0.28);
+  border-image: var(--g-thin-frame);
 }
 
 .friends-msg.pending {
@@ -432,7 +375,7 @@
 
 .friends-msg time {
   align-self: flex-end;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.72rem;
 }
 
@@ -453,13 +396,13 @@
 
 .friends-chat-count {
   flex-shrink: 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
 .friends-chat-count.full {
-  color: var(--ember-hot);
+  color: var(--g-gold-bright);
 }
 
 .button-a.friends-chat-send {
@@ -471,7 +414,7 @@
 
 .friends-chat-readonly {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--g-muted);
   text-align: center;
 }
 
@@ -499,6 +442,10 @@
     align-items: stretch;
   }
 
+  .friends-add .button-a {
+    align-self: flex-start;
+  }
+
   .friends-row {
     flex-wrap: wrap;
   }
@@ -520,12 +467,11 @@
   align-items: flex-start;
   gap: var(--space-sm, 8px);
   margin-top: var(--space-sm, 8px);
-  cursor: pointer;
+  cursor: var(--g-pointer);
 }
 
 .friends-hide input {
-  margin-top: 3px;
-  accent-color: var(--accent);
+  margin-top: 1px;
 }
 
 .friends-hide span {
@@ -535,9 +481,9 @@
 
 .friends-hide b {
   font-weight: 400;
-  color: var(--text);
+  color: var(--g-text);
 }
 
 .friends-hide small {
-  color: var(--text-secondary);
+  color: var(--g-muted);
 }

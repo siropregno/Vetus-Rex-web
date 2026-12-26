@@ -1,21 +1,13 @@
-/* Franja de características: panel tallado con cada ícono en un medallón */
+/* Características: una ventana del juego, con cada ícono en un medallón */
 .separator {
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3xl) var(--space-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  border-top: 1px solid var(--bronze-dk);
-  border-bottom: 1px solid var(--bronze-dk);
-  margin-bottom: var(--space-3xl);
+  padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
 }
 
 .separator-inner {
-  width: 100%;
-  max-width: var(--container-xl);
   display: flex;
   align-items: flex-start;
   justify-content: space-evenly;
@@ -26,37 +18,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   text-align: center;
 }
 
-/* El ícono es un SVG: se le da forma de medallón directamente */
 .separator-icon {
-  box-sizing: content-box;
-  width: 1.4rem;
-  height: 1.4rem;
-  padding: 1.1rem;
+  --size: 72px;
   margin-bottom: var(--space-xs);
-  border-radius: var(--radius-circle);
-  color: var(--accent);
-  background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-  box-shadow: var(--medal-shadow);
-}
-
-.separator-label {
-  color: var(--bone);
-  margin: 0;
-  font-size: 1.1rem;
-  letter-spacing: 0.06em;
 }
 
 .separator-desc {
-  color: var(--light-grey);
-  margin: 0;
+  color: var(--g-text-soft);
   max-width: 240px;
-  font-size: 0.95rem;
 }
-
 
 @media (max-width: 768px) {
   .separator {

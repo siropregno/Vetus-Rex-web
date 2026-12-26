@@ -106,8 +106,8 @@ const AdminDashboard = () => {
                 </div>
               </div>
             ))}
-            <div style={{ marginTop: 16, textAlign: 'center' }}>
-              <a href={langPath('/admin/log')} className="admin-btn">
+            <div className="admin-see-all">
+              <a href={langPath('/admin/log')} className="button-b">
                 {t('admin.viewAllActions')}
               </a>
             </div>

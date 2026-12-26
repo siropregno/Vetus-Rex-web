@@ -91,7 +91,7 @@ const ForumCategory = () => {
     <>
       <div className="content-header">
         <h1 className="content-header-title">
-          <span className="fc-header-icon" style={{ '--tag-color': category.color }}><FontAwesomeIcon icon={category.icon} /></span>
+          <span className="medallion fc-header-icon" style={{ '--tag-color': category.color }}><FontAwesomeIcon icon={category.icon} /></span>
           {t(`forumCategories.${categoryKey}`)}
         </h1>
         <p className="content-header-subtitle">{t(`forumCategories.${categoryKey}Desc`)}</p>
@@ -106,7 +106,7 @@ const ForumCategory = () => {
           <div className="fc-toolbar-right">
             <input
               type="text"
-              className="fc-search"
+              className="input-field fc-search"
               placeholder={t('forum.searchPlaceholder')}
               value={search}
               onChange={handleSearchChange}

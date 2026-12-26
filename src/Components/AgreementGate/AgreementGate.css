@@ -1,10 +1,9 @@
 .agreement-gate-link {
   display: inline-block;
   margin-top: var(--space-md);
-  color: var(--accent);
 }
 
 .agreement-gate-error {
   margin: var(--space-md) 0 0;
-  color: var(--error-text);
+  color: var(--g-danger);
 }

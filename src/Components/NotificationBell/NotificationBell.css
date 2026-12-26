@@ -2,37 +2,10 @@
   position: relative;
 }
 
-.notification-bell-btn {
-  background: none;
-  border: none;
-  color: var(--bone);
-  cursor: pointer;
-  font-size: 1.1rem;
-  padding: var(--space-sm);
-  position: relative;
-  transition: color var(--transition-base);
-}
-
-.notification-bell-btn:hover {
-  color: var(--accent);
-}
-
 .notification-badge {
   position: absolute;
-  top: 0;
-  right: -2px;
-  background: var(--accent);
-  color: #1a0d05;
-  font-size: 0.6rem;
-  font-weight: 700;
-  min-width: 16px;
-  height: 16px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 3px;
-  font-family: var(--font-ui);
+  top: -5px;
+  right: -5px;
 }
 
 .notification-dropdown {
@@ -41,11 +14,11 @@
   right: 0;
   width: 340px;
   max-height: 420px;
-  background: var(--dropdown-bg);
-  border: 0;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring), 0 16px 30px rgba(0, 0, 0, 0.7);
-  z-index: 1000;
+  background: var(--g-thin-solid);
+  border: var(--g-thin-border);
+  border-radius: var(--g-thin-radius);
+  border-image: var(--g-thin-frame);
+  z-index: var(--z-sticky);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -56,26 +29,18 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md) var(--space-lg);
-  border-bottom: 0;
-  box-shadow: inset 0 -2px 0 #050403, inset 0 -3px 0 rgba(255, 255, 255, 0.05);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  color: var(--bone);
+  border-bottom: var(--line);
+  color: var(--g-title-color);
+  font-family: var(--g-font-title);
+  font-weight: 700;
+  font-size: var(--g-title-size);
+  text-shadow: var(--g-title-shadow);
 }
 
 .notification-mark-all {
-  background: none;
-  border: none;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-family: var(--font-ui);
-  transition: opacity var(--transition-base);
-}
-
-.notification-mark-all:hover {
-  color: var(--bone);
+  font-family: var(--g-font);
+  font-weight: 400;
+  text-shadow: none;
 }
 
 .notification-dropdown-list {
@@ -86,8 +51,7 @@
 .notification-empty {
   padding: var(--space-2xl);
   text-align: center;
-  color: var(--light-grey);
-  font-size: 0.85rem;
+  color: var(--g-muted);
 }
 
 .notification-item {
@@ -98,44 +62,26 @@
   width: 100%;
   background: none;
   border: none;
-  border-bottom: 1px solid var(--wht-3);
-  cursor: pointer;
+  border-bottom: var(--line);
+  color: var(--g-muted);
+  cursor: var(--g-pointer);
   text-align: left;
-  transition: background var(--transition-base);
+}
+
+.notification-item:last-child {
+  border-bottom: 0;
 }
 
 .notification-item:hover {
-  background: var(--panel-2);
+  background: var(--g-row-hover);
 }
 
 .notification-item.unread {
-  background: var(--accent-5);
-}
-
-.notification-item.unread:hover {
-  background: var(--accent-10, rgba(255, 140, 33, 0.1));
+  color: var(--g-text);
 }
 
 .notification-item-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-circle);
-  overflow: hidden;
-  flex-shrink: 0;
-  background: radial-gradient(circle at 50% 30%, #2c271f, #13110e 62%, #070605);
-  box-shadow: 0 0 0 2px #090706, 0 0 0 3px var(--medal-ring);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--bronze);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-}
-
-.notification-item-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  --size: 38px;
 }
 
 .notification-item-content {
@@ -144,9 +90,7 @@
 }
 
 .notification-item-text {
-  margin: 0;
-  color: var(--text);
-  font-size: 0.85rem;
+  font-size: var(--g-field-size);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -155,37 +99,35 @@
 }
 
 .notification-item-time {
-  color: var(--light-grey);
-  font-size: 0.75rem;
-  font-family: var(--font-body);
+  color: var(--g-dim);
+  font-size: 13px;
 }
 
+/* Sin leer: el rombo dorado de las listas del juego */
 .notification-item-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+  width: 12px;
+  height: 12px;
+  background: var(--g-mark) center / 100% no-repeat;
   flex-shrink: 0;
 }
 
 .notification-item-delete {
   background: none;
   border: none;
-  color: var(--light-grey);
-  cursor: pointer;
-  font-size: 0.85rem;
+  color: var(--g-muted);
+  cursor: var(--g-pointer);
   padding: 4px;
   flex-shrink: 0;
   opacity: 0;
-  transition: all var(--transition-base);
 }
 
-.notification-item:hover .notification-item-delete {
+.notification-item:hover .notification-item-delete,
+.notification-item-delete:focus-visible {
   opacity: 1;
 }
 
 .notification-item-delete:hover {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 @media (max-width: 768px) {

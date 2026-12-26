@@ -129,11 +129,11 @@ const Login = () => {
 
         <div className="login-footer">
           <p className="toggle-text">
-            <a href={langPath('/reset-password')} className="toggle-btn">{t('login.forgot')}</a>
+            <a href={langPath('/reset-password')} className="text-link">{t('login.forgot')}</a>
           </p>
           <p className="toggle-text">
             {t('login.noAccount')}
-            <a href={withNext(langPath('/register'), nextParam)} className="toggle-btn">
+            <a href={withNext(langPath('/register'), nextParam)} className="text-link">
               {t('login.createAccount')}
             </a>
           </p>
@@ -144,7 +144,7 @@ const Login = () => {
           <button
             type="button"
             onClick={() => { navigate(langPath('/')) }}
-            className="back-btn"
+            className="text-link"
             disabled={loading}
           >
             {t('login.backHome')}

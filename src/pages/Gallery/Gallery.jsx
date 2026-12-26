@@ -178,7 +178,7 @@ const Gallery = () => {
             <p className="gallery-empty-hint">{t('gallery.noImagesHint')}</p>
             {isAdmin && (
               <button className="gallery-create-card" onClick={() => setShowUpload(true)}>
-                <span className="gallery-create-card-icon">+</span>
+                <span className="medallion gallery-create-card-icon">+</span>
                 <span className="gallery-create-card-label">{t('gallery.upload')}</span>
               </button>
             )}
@@ -189,7 +189,7 @@ const Gallery = () => {
               {isAdmin && (
                 <button className="gallery-create-card" onClick={() => setShowUpload(true)}>
                   <div className="gallery-create-card-content">
-                    <span className="gallery-create-card-icon">+</span>
+                    <span className="medallion gallery-create-card-icon">+</span>
                     <span className="gallery-create-card-label">{t('gallery.upload')}</span>
                   </div>
                 </button>

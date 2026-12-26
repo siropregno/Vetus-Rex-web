@@ -85,7 +85,7 @@ const AdminLog = () => {
 
       <div className="admin-search-bar">
         <select
-          className="admin-filter-select"
+          className="select-field"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -151,12 +151,12 @@ const AdminLog = () => {
 
           <div className="admin-pagination">
             {page > 0 && (
-              <button className="admin-btn" onClick={() => setPage(page - 1)}>
+              <button className="button-b" onClick={() => setPage(page - 1)}>
                 ← {t('admin.prev')}
               </button>
             )}
             {hasMore && (
-              <button className="admin-btn" onClick={() => setPage(page + 1)}>
+              <button className="button-b" onClick={() => setPage(page + 1)}>
                 {t('admin.next')} →
               </button>
             )}

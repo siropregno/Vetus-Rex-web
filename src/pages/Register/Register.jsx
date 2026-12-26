@@ -148,7 +148,8 @@ const Register = () => {
           </div>
 
           <label className="register-agreement">
-            <input type="checkbox" name="agreement" required disabled={loading} />
+            <input type="checkbox"
+              className="check-field" name="agreement" required disabled={loading} />
             <span>
               <Trans i18nKey="agreement.checkbox" components={{ doc: <a href={langPath('/terms')} target="_blank" rel="noopener noreferrer" /> }} />
             </span>
@@ -176,7 +177,7 @@ const Register = () => {
         <div className="register-footer">
           <p className="toggle-text">
             {t('register.hasAccount')}
-            <a href={withNext(langPath('/login'), nextParam)} className="toggle-btn">
+            <a href={withNext(langPath('/login'), nextParam)} className="text-link">
               {t('register.signIn')}
             </a>
           </p>
@@ -187,7 +188,7 @@ const Register = () => {
           <button
             type="button"
             onClick={() => { navigate(langPath('/')) }}
-            className="back-btn"
+            className="text-link"
             disabled={loading}
           >
             {t('register.backHome')}

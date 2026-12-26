@@ -18,10 +18,10 @@
 }
 
 .modal-container {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  border: 0;
-  box-shadow: var(--panel-bevel), 0 0 0 1px #000, 0 0 0 2px var(--slot-ring), var(--shadow-md);
-  border-radius: var(--radius-xs);
+  background: var(--g-window-low-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   padding: var(--space-2xl);
   max-width: 420px;
   width: 90%;
@@ -34,13 +34,11 @@
 }
 
 .modal-title {
-  color: var(--bone);
-  letter-spacing: 0.06em;
   margin: 0 0 var(--space-lg) 0;
 }
 
 .modal-title-danger {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 .modal-body {
@@ -48,7 +46,7 @@
 }
 
 .modal-message {
-  color: var(--light-grey);
+  color: var(--g-muted);
   font-size: 1rem;
   line-height: var(--leading-relaxed);
   margin: 0;

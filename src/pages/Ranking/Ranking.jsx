@@ -67,7 +67,7 @@ const Ranking = () => {
           {Object.entries(RANKING_TAGS).map(([key, tag]) => (
             <button
               key={key}
-              className={`tag-filter-btn ${activeTag === key ? 'active' : ''}`}
+              className={`button-b ${activeTag === key ? 'active' : ''}`}
               style={{ '--tag-color': tag.color }}
               onClick={() => setActiveTag(key)}
             >

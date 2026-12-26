@@ -74,7 +74,7 @@ const SupportDetail = () => {
   if (!ticket) {
     return (
       <div className="support-detail-page">
-        <Link to={langPath('/support')} className="back-link">{t('support.backToSupport')}</Link>
+        <Link to={langPath('/support')} className="text-link">{t('support.backToSupport')}</Link>
         <div className="empty-state"><p>Ticket not found.</p></div>
       </div>
     )
@@ -87,7 +87,7 @@ const SupportDetail = () => {
 
   return (
     <div className="support-detail-page">
-      <Link to={langPath('/support')} className="back-link">
+      <Link to={langPath('/support')} className="text-link">
         {t('support.backToSupport')}
       </Link>
 
@@ -95,17 +95,17 @@ const SupportDetail = () => {
         <h2>{ticket.subject}</h2>
         <div className="support-detail-meta">
           {tag && (
-            <span className="support-badge" style={{ background: `${tag.color}20`, color: tag.color }}>
+            <span className="support-badge" style={{ '--tag-color': tag.color }}>
               <FontAwesomeIcon icon={tag.icon} /> {t(tag.label)}
             </span>
           )}
           {status && (
-            <span className="support-badge" style={{ background: `${status.color}20`, color: status.color }}>
+            <span className="support-badge" style={{ '--tag-color': status.color }}>
               {t(status.label)}
             </span>
           )}
           {priorityDef && (
-            <span className="support-badge" style={{ background: `${priorityDef.color}20`, color: priorityDef.color }}>
+            <span className="support-badge" style={{ '--tag-color': priorityDef.color }}>
               {t(priorityDef.label)}
             </span>
           )}
@@ -124,7 +124,7 @@ const SupportDetail = () => {
           const initial = isStaffMsg ? 'V' : (authorProfile?.username?.charAt(0)?.toUpperCase() || '?')
           return (
             <div key={msg.id} className={`support-message${isStaffMsg ? ' staff-message' : ''}`}>
-              <div className="support-message-avatar">
+              <div className="medallion support-message-avatar">
                 {displayAvatar ? (
                   <img src={displayAvatar} alt={displayName} />
                 ) : (
@@ -156,6 +156,7 @@ const SupportDetail = () => {
       ) : isAuthenticated ? (
         <div className="support-reply-form">
           <textarea
+            className="input-field support-content-textarea"
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder={t('support.replyPlaceholder')}
@@ -163,7 +164,7 @@ const SupportDetail = () => {
           />
           <div className="support-reply-actions">
             <button
-              className="support-reply-btn"
+              className="button-a"
               onClick={handleReply}
               disabled={sending || !reply.trim()}
             >

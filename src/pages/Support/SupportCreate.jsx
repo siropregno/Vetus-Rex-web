@@ -62,7 +62,7 @@ const SupportCreate = () => {
     const permanent = isBanPermanent(profile)
     return (
       <div className="support-create-page">
-        <Link to={langPath('/support')} className="back-link">
+        <Link to={langPath('/support')} className="text-link">
           {t('support.backToSupport')}
         </Link>
         <div className="suspended-banner">
@@ -81,7 +81,7 @@ const SupportCreate = () => {
 
   return (
     <div className="support-create-page">
-      <Link to={langPath('/support')} className="back-link">
+      <Link to={langPath('/support')} className="text-link">
         {t('support.backToSupport')}
       </Link>
 
@@ -91,7 +91,7 @@ const SupportCreate = () => {
         <div className="support-form-group">
           <label>{t('support.subject')}</label>
           <input
-            className="support-filter-select support-subject-input"
+            className="input-field"
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
@@ -107,7 +107,7 @@ const SupportCreate = () => {
               <button
                 key={key}
                 type="button"
-                className={`support-tag-btn${tag === key ? ' active' : ''}`}
+                className={`button-b${tag === key ? ' active' : ''}`}
                 onClick={() => setTag(key)}
               >
                 <FontAwesomeIcon icon={tagDef.icon} />
@@ -124,8 +124,8 @@ const SupportCreate = () => {
               <button
                 key={key}
                 type="button"
-                className={`support-priority-btn${priority === key ? ' active' : ''}`}
-                style={priority === key ? { borderColor: p.color, color: p.color, background: `${p.color}15` } : {}}
+                className={`button-b${priority === key ? ' active' : ''}`}
+                style={{ '--tag-color': p.color }}
                 onClick={() => setPriority(key)}
               >
                 {t(p.label)}
@@ -137,7 +137,7 @@ const SupportCreate = () => {
         <div className="support-form-group">
           <label>{t('support.content')}</label>
           <textarea
-            className="support-content-textarea"
+            className="input-field support-content-textarea"
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t('support.subjectPlaceholder')}
@@ -150,14 +150,14 @@ const SupportCreate = () => {
         <div className="support-form-actions">
           <button
             type="button"
-            className="cancel-btn"
+            className="button-b"
             onClick={() => navigate(langPath('/support'))}
           >
             {t('support.cancel')}
           </button>
           <button
             type="submit"
-            className="submit-btn"
+            className="button-a"
             disabled={submitting}
           >
             {submitting ? t('support.submitting') : t('support.submit')}

@@ -135,7 +135,7 @@ const ForumCreate = () => {
     const permanent = isBanPermanent(profile)
     return (
       <div className="forum-create-page">
-        <button className="forum-detail-back" onClick={() => navigate(langPath('/forum'))}>
+        <button className="text-link forum-create-back" onClick={() => navigate(langPath('/forum'))}>
           {t('forumCreate.backToForum')}
         </button>
         <div className="suspended-banner">
@@ -155,7 +155,7 @@ const ForumCreate = () => {
   return (
     <div className="forum-create-page">
       <button
-        className="forum-detail-back"
+        className="text-link forum-create-back"
         onClick={() => navigate(isEditMode ? langPath(`/forum/${id}`) : langPath('/forum'))}
       >
         {t(isEditMode ? 'forumCreate.backToPost' : 'forumCreate.backToForum')}
@@ -188,7 +188,7 @@ const ForumCreate = () => {
               <button
                 key={key}
                 type="button"
-                className={`tag-filter-btn ${category === key ? 'active' : ''}`}
+                className={`button-b ${category === key ? 'active' : ''}`}
                 style={{ '--tag-color': cat.color }}
                 onClick={() => setCategory(key)}
               >

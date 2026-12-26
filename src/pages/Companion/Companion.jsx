@@ -276,17 +276,17 @@ const Companion = () => {
   } else if (!user) {
     body = message(t('companion.signIn.title'), t('companion.signIn.text'), (
       <div className="cmp-actions">
-        <Link className="cmp-btn" to={withNext(langPath('/login'), here)}>{t('companion.signIn.login')}</Link>
-        <Link className="cmp-btn cmp-btn--ghost" to={withNext(langPath('/register'), here)}>{t('companion.signIn.register')}</Link>
+        <Link className="button-a" to={withNext(langPath('/login'), here)}>{t('companion.signIn.login')}</Link>
+        <Link className="button-b" to={withNext(langPath('/register'), here)}>{t('companion.signIn.register')}</Link>
       </div>
     ))
   } else if (loadError && !rows) {
     body = message(t('companion.error.title'), t('companion.error.characters'), (
-      <button type="button" className="cmp-btn" onClick={refresh}>{t('companion.retry')}</button>
+      <button type="button" className="button-a" onClick={refresh}>{t('companion.retry')}</button>
     ))
   } else if (gameError) {
     body = message(t('companion.error.title'), t('companion.error.data'), (
-      <button type="button" className="cmp-btn" onClick={() => { setGameError(false); loadGame(lang).then(setGame).catch(() => setGameError(true)) }}>{t('companion.retry')}</button>
+      <button type="button" className="button-a" onClick={() => { setGameError(false); loadGame(lang).then(setGame).catch(() => setGameError(true)) }}>{t('companion.retry')}</button>
     ))
   } else if (rows.length === 0) {
     body = message(t('companion.noCharacters.title'), t('companion.noCharacters.text'))
@@ -321,13 +321,13 @@ const Companion = () => {
   return (
     <div className={`cmp-app${character ? ' has-nav' : ''}`} data-tab={tab}>
       <header className="cmp-appbar">
-        <Link className="cmp-icon-btn" to={langPath('/')} aria-label={t('companion.backToSite')}>
+        <Link className="icon-btn cmp-icon-btn" to={langPath('/')} aria-label={t('companion.backToSite')}>
           <FontAwesomeIcon icon={faArrowLeft} />
         </Link>
         <div className="cmp-who">
           {character ? (
             rows.length > 1 ? (
-              <select value={row.id} onChange={(e) => choose(e.target.value)} aria-label={t('companion.pickCharacter')}>
+              <select className="select-field" value={row.id} onChange={(e) => choose(e.target.value)} aria-label={t('companion.pickCharacter')}>
                 {rows.map((r) => <option key={r.id} value={r.id}>{r.player_name} · {t('companion.char.level', { level: r.level })}</option>)}
               </select>
             ) : (
@@ -349,7 +349,7 @@ const Companion = () => {
           )}
         </div>
         {user && (
-          <button type="button" className={`cmp-icon-btn${refreshing ? ' is-busy' : ''}`} onClick={refresh} disabled={refreshing} aria-label={t('companion.refresh')}>
+          <button type="button" className={`icon-btn cmp-icon-btn${refreshing ? ' is-busy' : ''}`} onClick={refresh} disabled={refreshing} aria-label={t('companion.refresh')}>
             <FontAwesomeIcon icon={faRotateRight} />
           </button>
         )}
@@ -364,10 +364,10 @@ const Companion = () => {
               <FontAwesomeIcon icon={x.icon} />
               <span>{t(`companion.tab.${x.id}`)}</span>
               {x.id === 'friends' && news > 0 && tab !== 'friends' && (
-                <b className="cmp-badge" aria-label={t('companion.friendNews', { count: news })}>{news}</b>
+                <b className="count-badge cmp-badge" aria-label={t('companion.friendNews', { count: news })}>{news}</b>
               )}
               {x.id === 'chat' && chatNews > 0 && (
-                <b className="cmp-badge" aria-label={t('companion.chatNews', { count: chatNews })}>{chatNews > 99 ? '99+' : chatNews}</b>
+                <b className="count-badge cmp-badge" aria-label={t('companion.chatNews', { count: chatNews })}>{chatNews > 99 ? '99+' : chatNews}</b>
               )}
             </button>
           ))}

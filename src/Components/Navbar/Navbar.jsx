@@ -144,7 +144,7 @@ const Navbar = () => {
                   <button className="user-button">
                     <span className="user-avatar-wrap">
                       {friendsNews > 0 && <span className="nav-news-dot" aria-hidden="true" />}
-                      <span className="user-avatar">
+                      <span className="medallion user-avatar">
                         {profile?.avatar_url ? (
                           <img 
                             src={profile.avatar_url} 
@@ -183,7 +183,7 @@ const Navbar = () => {
                     <button onClick={() => { navigate(langPath('/profile?tab=friends')); setIsMenuOpen(false); }} className="dropdown-item">
                       {t('nav.friends')}
                       {friendsNews > 0 && (
-                        <span className="nav-news" title={t('nav.friendsNews', { count: friendsNews })}>
+                        <span className="count-badge nav-news" title={t('nav.friendsNews', { count: friendsNews })}>
                           <span aria-hidden="true">{friendsNews}</span>
                           <span className="nav-news-sr">{t('nav.friendsNews', { count: friendsNews })}</span>
                         </span>

@@ -1,13 +1,13 @@
+/* Una ventana del juego con una fila por personaje */
 .ranking-list {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-lg);
-  border-radius: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  padding: var(--space-md) 0;
+  background: var(--g-window-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
 }
 
 .ranking-item {
@@ -15,31 +15,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: var(--space-md) var(--space-xl);
-  background: var(--wht-3);
-  border: 1px solid var(--slot-ring);
-  border-radius: var(--radius-xs);
-  transition: background var(--transition-base), border-color var(--transition-base);
+  margin-inline: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.ranking-item + .ranking-item {
+  border-top: var(--line);
 }
 
 .ranking-item:hover {
-  background: var(--wht-6);
-  border-color: var(--medal-ring);
-}
-
-.ranking-item.top-1 {
-  border-color: var(--medal-gold);
-  background: rgba(245, 158, 11, 0.08);
-}
-
-.ranking-item.top-2 {
-  border-color: var(--medal-silver);
-  background: rgba(148, 163, 184, 0.06);
-}
-
-.ranking-item.top-3 {
-  border-color: var(--medal-bronze);
-  background: rgba(180, 83, 9, 0.06);
+  background: var(--g-row-hover);
 }
 
 .ranking-left {
@@ -49,8 +34,9 @@
 }
 
 .ranking-position {
-  color: var(--wht-60);
   min-width: 36px;
+  color: var(--g-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .top-1 .ranking-position { font-weight: 700; color: var(--medal-gold); }
@@ -63,22 +49,19 @@
   gap: var(--space-md);
 }
 
-.ranking-name {
-  color: var(--bone);
-}
-
 .ranking-level {
-  color: var(--wht-40);
+  color: var(--g-muted);
+  font-size: 13px;
 }
 
 .ranking-right {
   display: flex;
   align-items: baseline;
-  gap: 6px;
 }
 
 .ranking-value {
-  color: var(--wht);
+  color: var(--g-gold-bright);
+  font-variant-numeric: tabular-nums;
 }
 
 .ranking-value,
@@ -87,12 +70,7 @@
 }
 
 .ranking-note {
-  color: var(--wht-60);
-}
-
-.ranking-value-label {
-  color: var(--wht-40);
-  text-transform: uppercase;
+  color: var(--g-muted);
 }
 
 .ranking-error {
@@ -101,30 +79,21 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-3xl);
-  color: var(--light-grey);
   gap: var(--space-lg);
 }
 
 .ranking-error p {
-  color: var(--error-text);
+  color: var(--g-danger);
 }
 
 @media (max-width: 600px) {
   .ranking-item {
-    padding: 10px 14px;
+    margin-inline: var(--space-sm);
+    padding: 10px var(--space-sm);
   }
 
   .ranking-position {
     min-width: 28px;
-    font-size: 0.8rem;
-  }
-
-  .ranking-name {
-    font-size: 0.85rem;
-  }
-
-  .ranking-value {
-    font-size: 0.9rem;
   }
 }
 
@@ -134,25 +103,18 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-md);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--slot-ring);
 }
 
 .my-chars-title {
-  font-family: var(--font-ui);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--wht-80);
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 1.3rem;
 }
 
 .my-chars-list {
-    padding: var(--space-lg);
-    border-radius: var(--radius-xs);
-    background-color: var(--panel);
-    box-shadow: var(--panel-bevel);
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--g-window-low-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
   max-width: 100%;
   display: grid;
   grid-template-columns: repeat(3, auto);
@@ -167,6 +129,7 @@
 
 .my-chars-row p {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .my-chars-row .my-chars-name {
@@ -174,28 +137,6 @@
   overflow-wrap: anywhere;
 }
 
-.my-chars-level {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  color: var(--wht-60);
-}
-
-.my-chars-value {
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--wht);
-}
-
-.my-chars-pos {
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--wht-80);
-}
-
-.my-chars-pos.not-listed {
-  color: var(--wht-30);
-  font-style: italic;
-  font-weight: 400;
+.my-chars-row .not-listed {
+  color: var(--g-dim);
 }

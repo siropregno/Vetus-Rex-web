@@ -6,21 +6,21 @@
   max-width: 760px;
 }
 
-/* Un panel tallado por sistema: ícono, nombre y tipo de archivo, botón */
+/* Una ventana por sistema: ícono, nombre y tipo de archivo, botón */
 .download-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    "icon name button"
+  grid-template-areas: "icon name button"
     "icon desc button"
     "needs needs needs";
   align-items: center;
   column-gap: var(--space-xl);
   row-gap: var(--space-xs);
   padding: var(--space-xl) var(--space-2xl);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)), var(--panel);
-  box-shadow: var(--panel-bevel);
-  clip-path: var(--chipped);
+  background: var(--g-window-low-bg);
+  border: var(--g-window-border);
+  border-image: var(--g-window-frame);
+  box-shadow: var(--window-shadow);
 }
 
 .download-icon {
@@ -32,14 +32,12 @@
 .download-name {
   grid-area: name;
   align-self: end;
-  color: var(--bone);
-  letter-spacing: 0.05em;
 }
 
 .download-desc {
   grid-area: desc;
   align-self: start;
-  color: var(--light-grey);
+  color: var(--g-muted);
   font-size: 0.95rem;
 }
 
@@ -55,7 +53,7 @@
   gap: var(--space-md);
   margin-top: var(--space-lg);
   padding-top: var(--space-lg);
-  box-shadow: inset 0 1px 0 #050403, inset 0 2px 0 rgba(255, 255, 255, 0.05);
+  border-top: var(--line);
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -68,18 +66,18 @@
 }
 
 .download-needs dt {
-  color: var(--bronze);
+  color: var(--g-gold);
 }
 
 .download-needs dd {
   margin: 0;
-  color: var(--bone);
+  color: var(--g-text-soft);
 }
 
 .download-needs p,
 .downloads-general {
   margin: 0;
-  color: var(--light-grey);
+  color: var(--g-muted);
 }
 
 .downloads-general {
@@ -92,15 +90,14 @@
 }
 
 .downloads-general li::marker {
-  color: var(--bronze);
+  color: var(--g-gold);
 }
 
-/* En el celular el botón baja y ocupa todo el ancho */
+/* En el celular el botón baja, con su tamaño de siempre */
 @media (max-width: 600px) {
   .download-card {
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "icon name"
+    grid-template-areas: "icon name"
       "icon desc"
       "button button"
       "needs needs";
@@ -114,6 +111,7 @@
   }
 
   .download-button {
+    justify-self: start;
     margin-top: var(--space-lg);
   }
 

@@ -53,7 +53,7 @@ export const Sheet = ({ onClose, title, children }) => {
   return (
     <div className="cmp-shade" onClick={onClose}>
       <div className="cmp-sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="cmp-sheet-close" onClick={onClose} aria-label={t('companion.close')}>
+        <button type="button" className="icon-btn cmp-sheet-close" onClick={onClose} aria-label={t('companion.close')}>
           <FontAwesomeIcon icon={faXmark} />
         </button>
         {children}

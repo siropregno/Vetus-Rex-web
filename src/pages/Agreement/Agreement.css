@@ -2,16 +2,16 @@
 .agreement {
   width: min(720px, 100% - 2rem);
   padding-block: var(--space-4xl);
-  color: var(--text);
+  color: var(--g-text);
   text-align: left;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .agreement h1,
 .agreement h2 {
-  font-family: var(--font-body);
+  font-family: var(--g-font);
   font-weight: 700;
-  color: var(--text);
+  color: var(--g-text);
 }
 
 .agreement h1 {
@@ -30,7 +30,7 @@
 
 .agreement .agreement-date {
   margin-bottom: var(--space-xl);
-  color: var(--light-grey);
+  color: var(--g-muted);
 }
 
 .agreement-clause {

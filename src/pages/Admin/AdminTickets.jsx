@@ -54,24 +54,24 @@ const AdminTickets = () => {
       <div className="admin-search-bar">
         <input
           type="text"
-          className="admin-search-input"
+          className="input-field admin-search-input"
           placeholder={t('admin.searchPlaceholder')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <select className="admin-filter-select" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+        <select className="select-field" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
           <option value="">{t('support.allStatuses')}</option>
           {Object.entries(TICKET_STATUSES).map(([key, s]) => (
             <option key={key} value={key}>{t(s.label)}</option>
           ))}
         </select>
-        <select className="admin-filter-select" value={filterTag} onChange={(e) => setFilterTag(e.target.value)}>
+        <select className="select-field" value={filterTag} onChange={(e) => setFilterTag(e.target.value)}>
           <option value="">{t('support.allTags')}</option>
           {Object.entries(TICKET_TAGS).map(([key, tag]) => (
             <option key={key} value={key}>{t(tag.label)}</option>
           ))}
         </select>
-        <select className="admin-filter-select" value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)}>
+        <select className="select-field" value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)}>
           <option value="">{t('adminTickets.allPriorities')}</option>
           {Object.entries(TICKET_PRIORITIES).map(([key, p]) => (
             <option key={key} value={key}>{t(p.label)}</option>
@@ -107,7 +107,7 @@ const AdminTickets = () => {
                   const msgCount = ticket.ticket_messages?.[0]?.count || 0
                   return (
                     <tr key={ticket.id}>
-                      <td style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--a-text-muted)' }}>
+                      <td style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--g-muted)' }}>
                         {ticket.id.substring(0, 8)}
                       </td>
                       <td>
@@ -118,27 +118,27 @@ const AdminTickets = () => {
                       <td>{ticket.profiles?.username || t('common.unknown')}</td>
                       <td>
                         {tag && (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: tag.color, fontSize: '0.8rem' }}>
+                          <span className="admin-status-badge" style={{ '--tag-color': tag.color }}>
                             <FontAwesomeIcon icon={tag.icon} /> {t(tag.label)}
                           </span>
                         )}
                       </td>
                       <td>
                         {priority && (
-                          <span className="admin-status-badge" style={{ background: `${priority.color}18`, color: priority.color }}>
+                          <span className="admin-status-badge" style={{ '--tag-color': priority.color }}>
                             {t(priority.label)}
                           </span>
                         )}
                       </td>
                       <td>
                         {status && (
-                          <span className="admin-status-badge" style={{ background: `${status.color}18`, color: status.color }}>
+                          <span className="admin-status-badge" style={{ '--tag-color': status.color }}>
                             {t(status.label)}
                           </span>
                         )}
                       </td>
                       <td style={{ fontVariantNumeric: 'tabular-nums' }}>{msgCount}</td>
-                      <td style={{ whiteSpace: 'nowrap', color: 'var(--a-text-muted)', fontSize: '0.8rem' }}>
+                      <td style={{ whiteSpace: 'nowrap', color: 'var(--g-muted)', fontSize: '0.8rem' }}>
                         {formatDate(ticket.updated_at)}
                       </td>
                     </tr>
@@ -151,15 +151,15 @@ const AdminTickets = () => {
           {totalPages > 1 && (
             <div className="admin-pagination">
               {page > 1 && (
-                <button className="admin-btn" onClick={() => setPage(page - 1)}>
+                <button className="button-b" onClick={() => setPage(page - 1)}>
                   ← {t('admin.prev')}
                 </button>
               )}
-              <span style={{ padding: '8px 12px', color: 'var(--a-text-muted)', fontSize: '0.85rem' }}>
+              <span style={{ padding: '8px 12px', color: 'var(--g-muted)', fontSize: '0.85rem' }}>
                 {page} / {totalPages}
               </span>
               {page < totalPages && (
-                <button className="admin-btn" onClick={() => setPage(page + 1)}>
+                <button className="button-b" onClick={() => setPage(page + 1)}>
                   {t('admin.next')} →
                 </button>
               )}

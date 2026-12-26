@@ -1,21 +1,18 @@
-/* Editor tallado: barra de herramientas sobre una ranura oscura */
+/* Editor: un campo del juego con la barra de herramientas arriba */
 .news-editor {
-  border: 0;
-  border-radius: var(--radius-xs);
   overflow: hidden;
-  background: var(--input-bg);
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--slot-ring);
+  background: var(--g-inset-bg);
+  border: var(--g-inset-border);
+  border-radius: var(--g-inset-radius);
+  border-image: var(--g-inset-frame);
 }
-
 
 .editor-toolbar {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 6px 8px;
-  background: #12100c;
-  border-bottom: 0;
-  box-shadow: inset 0 -2px 0 #050403;
+  border-bottom: var(--line);
   flex-wrap: wrap;
 }
 
@@ -27,37 +24,34 @@
 .toolbar-separator {
   width: 1px;
   height: 24px;
-  background: var(--slot-ring);
+  background: var(--g-separator);
   margin: 0 4px;
 }
 
 .toolbar-btn {
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
-  color: var(--light-grey);
+  color: var(--g-muted);
   padding: 4px 8px;
-  cursor: pointer;
+  cursor: var(--g-pointer);
   font-size: 0.85rem;
-  font-family: var(--font-ui);
   transition: all var(--transition-fast);
   min-width: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 0;
+  border-radius: 4px;
 }
 
 .toolbar-btn:hover {
-  background: var(--panel-2);
-  color: var(--bone);
+  background: var(--g-row-hover);
+  color: var(--g-btn-color-hover);
 }
 
 .toolbar-btn.active {
-  background: var(--panel-2);
-  color: var(--accent);
-  border-color: var(--bronze-dk);
+  background: var(--g-row-hover);
+  color: var(--g-gold-bright);
 }
-
 
 .editor-content {
   min-height: 300px;
@@ -68,9 +62,8 @@
 .editor-content .tiptap {
   padding: 16px;
   min-height: 300px;
-  color: var(--input-text);
-  caret-color: var(--input-caret);
-  font-family: var(--font-body);
+  color: var(--g-text);
+  caret-color: var(--g-text);
   font-size: 0.95rem;
   line-height: 1.7;
   outline: none;
@@ -78,31 +71,26 @@
 
 .editor-content .tiptap:focus {
   outline: none;
-  background-color: var(--input-bg-focus);
 }
 
 .editor-content .tiptap ::selection {
-  background-color: var(--input-selection);
+  background-color: var(--g-selection);
 }
-
 
 .editor-content .tiptap p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
-  color: var(--input-placeholder);
+  color: var(--g-placeholder);
   pointer-events: none;
   height: 0;
 }
 
-
 .editor-content .tiptap h2 {
   margin: 1.5rem 0 0.75rem;
-  color: var(--bone);
 }
 
 .editor-content .tiptap h3 {
   margin: 1.25rem 0 0.5rem;
-  color: var(--bone);
 }
 
 .editor-content .tiptap p {
@@ -122,21 +110,21 @@
 .editor-content .tiptap blockquote {
   padding: var(--space-md) var(--space-lg);
   margin: var(--space-lg) 0;
-  color: var(--light-grey);
+  color: var(--g-muted);
   font-style: italic;
-  background: #0c0a08;
-  box-shadow: inset 0 0 0 1px var(--slot-ring);
+  background: var(--g-chat-bg);
+  border: 1px solid var(--g-separator);
 }
 
 .editor-content .tiptap hr {
   border: none;
-  height: 2px;
-  background: var(--groove);
+  height: 1px;
+  background: var(--g-separator);
   margin: var(--space-xl) 0;
 }
 
 .editor-content .tiptap a {
-  color: var(--accent);
+  color: var(--g-gold-bright);
   text-decoration: underline;
 }
 
@@ -144,7 +132,6 @@
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-md);
   margin: var(--space-lg) auto;
 }
 
@@ -162,7 +149,6 @@
   width: 100%;
   padding-bottom: 56.25%;
   margin: var(--space-lg) 0;
-  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -174,7 +160,6 @@
   height: 100%;
   border: 0;
 }
-
 
 @media (max-width: 768px) {
   .editor-toolbar {

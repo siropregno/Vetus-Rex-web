@@ -94,32 +94,32 @@ const AdminTicketDetail = () => {
             <h2 style={{ margin: '0 0 8px', fontSize: '1.2rem' }}>{ticket.subject}</h2>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               {tag && (
-                <span className="admin-status-badge" style={{ background: `${tag.color}18`, color: tag.color }}>
+                <span className="admin-status-badge" style={{ '--tag-color': tag.color }}>
                   <FontAwesomeIcon icon={tag.icon} /> {t(tag.label)}
                 </span>
               )}
               {status && (
-                <span className="admin-status-badge" style={{ background: `${status.color}18`, color: status.color }}>
+                <span className="admin-status-badge" style={{ '--tag-color': status.color }}>
                   {t(status.label)}
                 </span>
               )}
               {priority && (
-                <span className="admin-status-badge" style={{ background: `${priority.color}18`, color: priority.color }}>
+                <span className="admin-status-badge" style={{ '--tag-color': priority.color }}>
                   {t(priority.label)}
                 </span>
               )}
-              <span style={{ color: 'var(--a-text-muted)', fontSize: '0.8rem' }}>
+              <span className="admin-ticket-msg-muted">
                 {t('adminTickets.ticketBy')} {ticket.profiles?.username || t('common.unknown')} · {formatDate(ticket.created_at)}
               </span>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <select className="admin-filter-select" value={newStatus} onChange={(e) => setNewStatus(e.target.value)}>
+            <select className="select-field" value={newStatus} onChange={(e) => setNewStatus(e.target.value)}>
               {Object.entries(TICKET_STATUSES).map(([key, s]) => (
                 <option key={key} value={key}>{t(s.label)}</option>
               ))}
             </select>
-            <button className="admin-btn admin-btn-primary" onClick={handleStatusChange} disabled={newStatus === ticket.status}>
+            <button className="button-a" onClick={handleStatusChange} disabled={newStatus === ticket.status}>
               {t('adminTickets.updateStatus')}
             </button>
           </div>
@@ -142,7 +142,7 @@ const AdminTicketDetail = () => {
               className={`admin-activity-item admin-ticket-msg${isStaffMsg ? ' staff-reply' : ''}`}
             >
               <div className="admin-ticket-msg-header">
-                <div className="admin-ticket-msg-avatar">
+                <div className="medallion admin-ticket-msg-avatar">
                   {displayAvatar ? (
                     <img src={displayAvatar} alt={displayName} />
                   ) : initial}
@@ -152,7 +152,7 @@ const AdminTicketDetail = () => {
                   <span className="admin-ticket-msg-muted">({author?.username})</span>
                 )}
                 {isStaffMsg && (
-                  <span className="admin-role-badge role-moderator" style={{ fontSize: '0.6rem' }}>
+                  <span className="admin-role-badge role-moderator">
                     {t('support.staffReply')}
                   </span>
                 )}
@@ -171,7 +171,7 @@ const AdminTicketDetail = () => {
       <div className="admin-section">
         <h3 className="admin-section-title">{t('adminTickets.replyAsStaff')}</h3>
         <textarea
-          className="admin-inline-input admin-reply-textarea"
+          className="input-field admin-inline-input admin-reply-textarea"
           value={reply}
           onChange={(e) => setReply(e.target.value)}
           placeholder={t('support.replyPlaceholder')}
@@ -179,7 +179,7 @@ const AdminTicketDetail = () => {
         />
         <div className="admin-reply-actions">
           <button
-            className="admin-btn admin-btn-primary"
+            className="button-a"
             onClick={handleReply}
             disabled={sending || !reply.trim()}
           >
