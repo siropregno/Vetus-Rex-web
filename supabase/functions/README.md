@@ -11,11 +11,18 @@ from the game, so don't edit them by hand.
   `npm run eval:emails -- --live`, then deploy both functions and paste the reset password email again
   (`supabase/templates/README.md`).
 
+Only the database webhooks can call the functions. `supabase/config.toml` turns on `verify_jwt` (Supabase checks
+the signature of the key) and `_shared/webhook.ts` takes service keys only. Never deploy with `--no-verify-jwt`:
+anyone could email every subscriber. `npm run eval:emails -- --live` checks it without sending anything. To see
+what the last webhooks got back: `select status_code, content, created from net._http_response order by id desc`.
+
 ## send-news-notification
 
 Triggered by a Database Webhook on `INSERT` into the `news` table.
 
-Sends a styled email notification to all users who have `email_notifications = true` in their profile.
+Sends a styled email notification to all users who have `email_notifications = true` in their profile, in their
+language. Resend rejects a whole batch over one bad address, so `send.ts` leaves out test domains (`example.com`)
+and splits a rejected batch until the bad address is alone. The answer counts them: `{ sent, skipped, failed }`.
 
 ### Setup
 

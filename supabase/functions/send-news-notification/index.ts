@@ -1,12 +1,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serviceKey } from "../_shared/webhook.ts";
 import { buildEmailHtml, type NewsLang } from "./email.ts";
+import { sendAll } from "./send.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")!;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const FROM_EMAIL = "Vetus Rex <noreply@vetusrex.online>";
-const BATCH_SIZE = 50;
 
 const NEWS_LANGS: NewsLang[] = ["en", "es", "de"];
 
@@ -31,8 +31,8 @@ function normalizeLang(value: string | null | undefined): NewsLang {
   return (NEWS_LANGS as string[]).includes(code) ? (code as NewsLang) : "en";
 }
 
-async function sendBatch(emails: string[], subject: string, html: string) {
-  const response = await fetch("https://api.resend.com/emails/batch", {
+const postBatch = (emails: string[], subject: string, html: string): Promise<Response> =>
+  fetch("https://api.resend.com/emails/batch", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
@@ -48,14 +48,6 @@ async function sendBatch(emails: string[], subject: string, html: string) {
     ),
   });
 
-  if (!response.ok) {
-    const errorBody = await response.text();
-    throw new Error(`Resend API error ${response.status}: ${errorBody}`);
-  }
-
-  return response.json();
-}
-
 Deno.serve(async (req) => {
   // Webhook sends POST
   if (req.method !== "POST") {
@@ -63,8 +55,8 @@ Deno.serve(async (req) => {
   }
 
   // Verify request is from Supabase webhook
-  const authHeader = req.headers.get("Authorization");
-  if (authHeader !== `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`) {
+  const key = serviceKey(req);
+  if (!key) {
     return new Response("Unauthorized", { status: 401 });
   }
 
@@ -90,7 +82,7 @@ Deno.serve(async (req) => {
     };
 
     // Create admin client to query all profiles
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const supabase = createClient(SUPABASE_URL, key);
 
     // Get all users with email notifications enabled, plus their language.
     const { data: subscribers, error: dbError } = await supabase
@@ -121,8 +113,10 @@ Deno.serve(async (req) => {
       byLang.set(lang, list);
     }
 
-    // Send in batches, per language.
+    // Send per language: if one fails, the others still go out.
     let totalSent = 0;
+    let totalSkipped = 0;
+    const failed: string[] = [];
     for (const [lang, emails] of byLang) {
       const article = {
         ...base,
@@ -132,17 +126,20 @@ Deno.serve(async (req) => {
       const subject = `Vetus Rex — ${article.title}`;
       const html = buildEmailHtml(article, lang);
 
-      for (let i = 0; i < emails.length; i += BATCH_SIZE) {
-        const batch = emails.slice(i, i + BATCH_SIZE);
-        await sendBatch(batch, subject, html);
-        totalSent += batch.length;
+      try {
+        const { sent, skipped } = await sendAll(emails, (batch) => postBatch(batch, subject, html));
+        totalSent += sent;
+        totalSkipped += skipped;
+      } catch (error) {
+        console.error(`Error sending the ${lang} emails:`, error);
+        failed.push(lang);
       }
     }
 
-    console.log(`Sent ${totalSent} notification emails for article: ${pickLang(titleI18n, "en", record.title)}`);
+    console.log(`Sent ${totalSent} notification emails (${totalSkipped} addresses skipped) for article: ${pickLang(titleI18n, "en", record.title)}`);
 
-    return new Response(JSON.stringify({ sent: totalSent }), {
-      status: 200,
+    return new Response(JSON.stringify({ sent: totalSent, skipped: totalSkipped, failed }), {
+      status: failed.length ? 500 : 200,
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
