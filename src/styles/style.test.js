@@ -104,6 +104,18 @@ describe('lo que se decidió sobre el aspecto', () => {
     expect(rule('Components/NewsCard/NewsCard.css', '.news-card-image')).not.toMatch(/border|margin/)
   })
 
+  it('la portada: la imagen va sin marco, de borde a borde, y la ventana de cuero se le mete encima', () => {
+    const banner = rule('pages/Home/Home.css', '.home-banner')
+    expect(banner).not.toMatch(/border|box-shadow|max-width/)
+    expect(rule('pages/Home/Home.css', '.home-container')).toContain('margin: calc(-1 * var(--overlap)) auto 0')
+    expect(rule('pages/Home/Home.css', '.home-banner-inner')).toContain('var(--overlap)') // para no tapar los botones
+    expect(rule('Components/Separator/Separator.css', '.separator')).toContain('border-image: var(--g-window-frame)')
+  })
+
+  it('la portada: las noticias llenan la fila también en pantallas anchas, sin un lugar vacío', () => {
+    expect(rule('pages/Home/Home.css', '.home-news-grid')).toContain('repeat(auto-fit,')
+  })
+
   it('el texto de una noticia va sin fondo ni marco', () => {
     expect(rule('pages/News/NewsDetail.css', '.news-detail-content')).not.toMatch(/background|border-image/)
   })

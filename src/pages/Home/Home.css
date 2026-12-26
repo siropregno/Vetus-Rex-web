@@ -1,35 +1,42 @@
+.home {
+  --overlap: 96px; /* cuánto se mete la ventana sobre la imagen */
+  width: 100%;
+}
+
 .home-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--container-xl);
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  margin: calc(-1 * var(--overlap)) auto 0;
+  padding: 0 var(--space-lg) var(--space-3xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
 }
 
-/* El cuadro de la entrada, con el marco de las ventanas */
+/* La escena de la entrada: de borde a borde y sin marco. Se apaga abajo, detrás de la ventana */
 .home-banner {
   position: relative;
-  min-height: 460px;
+  min-height: 580px;
   display: flex;
   align-items: center;
-  border: var(--g-window-border);
-  border-image: var(--g-window-frame);
-  box-shadow: var(--window-shadow);
+}
+
+.home-banner-bg,
+.home-banner-overlay {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#000 70%, transparent);
 }
 
 .home-banner-bg {
-  position: absolute;
-  inset: 0;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .home-banner-overlay {
-  position: absolute;
-  inset: 0;
   background: linear-gradient(90deg, rgba(var(--dark), 0.92) 0%, rgba(var(--dark), 0.7) 25%, rgba(var(--dark), 0.15) 50%);
 }
 
@@ -37,7 +44,9 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 0 clamp(var(--space-lg), 4vw, var(--space-4xl));
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--overlap);
 }
 
 .home-banner-content {
@@ -89,7 +98,7 @@
 
 .home-news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--space-xl);
 }
 
@@ -103,8 +112,20 @@
 }
 
 @media (max-width: 768px) {
+  .home {
+    --overlap: 64px;
+  }
+
   .home-container {
-    padding: var(--space-md) var(--space-md) var(--space-xl);
+    padding: 0 var(--space-md) var(--space-xl);
+  }
+
+  .home-banner {
+    min-height: 0;
+  }
+
+  .home-banner-inner {
+    padding-inline: var(--space-md);
   }
 
   .home-banner-overlay {

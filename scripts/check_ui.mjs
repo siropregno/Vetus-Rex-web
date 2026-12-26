@@ -75,6 +75,26 @@ async function check(context, path, width, logged) {
     const times = luminance(window) / Math.max(1, luminance(back))
     if (times < DEPTH) problems.push(`la ventana ${window} casi no se despega del fondo ${back} (${times.toFixed(1)}x)`)
   }
+  if (path === '') problems.push(...await page.evaluate(() => {
+    // La portada: la imagen de lado a lado y la ventana metida abajo, sin tapar los botones
+    const box = (s) => document.querySelector(s).getBoundingClientRect()
+    const banner = box('.home-banner'), panel = box('.separator'), actions = box('.home-banner-actions'), bar = box('.navbar'), out = []
+    if (banner.left > 0 || banner.right < document.documentElement.clientWidth) out.push('la imagen de la portada no llega a los bordes')
+    if (Math.abs(banner.top - bar.bottom) > 1) out.push(`entre la barra y la imagen quedan ${banner.top - bar.bottom}px`)
+    if (banner.bottom - panel.top < 40) out.push('la ventana no se mete sobre la imagen')
+    if (panel.top - actions.bottom < 16) out.push('la ventana tapa los botones de la portada')
+    return out
+  }))
+  if (path === '' && width === 1440) {
+    await page.setViewportSize({ width: 1920, height: 900 })
+    const gap = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.home-news-grid .news-card')].map((c) => c.getBoundingClientRect())
+      const row = cards.filter((c) => c.top === cards[0].top)
+      return row.length < 3 ? NaN : document.querySelector('.home-news').getBoundingClientRect().right - row.at(-1).right
+    })
+    if (!(Math.abs(gap) <= 1)) problems.push(`en 1920 a la fila de noticias le sobran ${gap}px`)
+    await page.setViewportSize({ width, height: 900 })
+  }
   const label = `${logged ? 'con' : 'sin'} sesión ${width} /${path}`
   if (shots) await page.screenshot({ path: join(shots, `${logged ? 'in' : 'out'}_${path.replace(/[^\w]+/g, '_') || 'home'}_${width}.png`), fullPage: true, animations: 'disabled' })
   await page.close()

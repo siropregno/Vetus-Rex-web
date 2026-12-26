@@ -25,6 +25,8 @@ npm run eval:emails    # dibuja los emails como los muestran Apple Mail, Gmail y
   `.select-field`, `.medallion`, `.tag`). Las perillas del fondo son `--page` y `--page-ember`.
 - Una ventana es `background: var(--g-window-bg)` (o `--g-window-low-bg` si mide menos de 260 px de alto) +
   `border: var(--g-window-border)` + `border-image: var(--g-window-frame)` + `box-shadow: var(--window-shadow)`.
+- La portada es la excepción: la imagen va de borde a borde y sin marco, y la ventana se le mete encima
+  (`--overlap` en `Home.css`; en la wiki, `--home-overlap`).
 - El fondo es casi negro para que las ventanas se despeguen. El texto largo (noticias) va sin ventana, y las
   imágenes (noticias, galería) llevan el borde fino `--g-chat-frame`.
 - Los emails usan las mismas piezas: `supabase/functions/README.md`.

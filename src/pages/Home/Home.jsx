@@ -40,8 +40,7 @@ const Home = () => {
   }, [])
 
   return (
-    <div className="home-container">
-
+    <div className="home">
       <section className="home-banner">
         <div className="home-banner-bg" style={{ backgroundImage: `url(${bannerImage})` }} />
         <div className="home-banner-overlay" />
@@ -63,36 +62,38 @@ const Home = () => {
         </div>
       </section>
 
-      <Separator items={[
-        { icon: faCrosshairs, label: t('home.epicCombat'), desc: t('home.epicCombatDesc') },
-        { icon: faEarthAmericas, label: t('home.vastWorld'), desc: t('home.vastWorldDesc') },
-        { icon: faGift, label: t('home.amazingRewards'), desc: t('home.amazingRewardsDesc') },
-      ]} />
+      <div className="home-container">
+        <Separator items={[
+          { icon: faCrosshairs, label: t('home.epicCombat'), desc: t('home.epicCombatDesc') },
+          { icon: faEarthAmericas, label: t('home.vastWorld'), desc: t('home.vastWorldDesc') },
+          { icon: faGift, label: t('home.amazingRewards'), desc: t('home.amazingRewardsDesc') },
+        ]} />
 
-      <section className="home-news">
-        <div className="home-news-header">
-          <h2 className="home-news-title">{t('home.latestNews')}</h2>
-          <button className="text-link" onClick={() => { navigate(langPath('/news')) }}>
-            {t('home.viewAll')}
-          </button>
-        </div>
+        <section className="home-news">
+          <div className="home-news-header">
+            <h2 className="home-news-title">{t('home.latestNews')}</h2>
+            <button className="text-link" onClick={() => { navigate(langPath('/news')) }}>
+              {t('home.viewAll')}
+            </button>
+          </div>
 
-        {newsLoading ? (
-          <div className="home-news-loading">
-            <p>{t('home.loadingNews')}</p>
-          </div>
-        ) : latestNews.length === 0 ? (
-          <div className="home-news-empty">
-            <p>{t('home.noNews')}</p>
-          </div>
-        ) : (
-          <div className="home-news-grid">
-            {latestNews.map(article => (
-              <NewsCard key={article.id} news={article} />
-            ))}
-          </div>
-        )}
-      </section>
+          {newsLoading ? (
+            <div className="home-news-loading">
+              <p>{t('home.loadingNews')}</p>
+            </div>
+          ) : latestNews.length === 0 ? (
+            <div className="home-news-empty">
+              <p>{t('home.noNews')}</p>
+            </div>
+          ) : (
+            <div className="home-news-grid">
+              {latestNews.map(article => (
+                <NewsCard key={article.id} news={article} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
