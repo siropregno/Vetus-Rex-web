@@ -11,7 +11,7 @@ import { faCrosshairs, faEarthAmericas, faGift } from '@fortawesome/free-solid-s
 import { langPath } from '../../utils/helpers'
 import { DISCORD_URL } from '../../lib/discord'
 import logger from '../../utils/logger'
-import bannerImage from '../../assets/banner1.png'
+import bannerImage from '../../assets/portada.webp'
 import './Home.css'
 
 const Home = () => {

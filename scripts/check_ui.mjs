@@ -19,6 +19,7 @@ const PRIVATE = ['', 'profile', 'profile?tab=chars', 'profile?tab=friends', 'pro
 const SEAM = 12 // salto de brillo entre píxeles vecinos (suma de R, G y B); con la unión a la vista daba 52
 const WIDTHS = [1440, 390]
 const BUTTON = 36 // --g-btn-height
+const CONTRAST = 4.5 // WCAG AA para texto normal
 const DEPTH = 3 // cuántas veces más clara que el fondo tiene que ser una ventana (con el fondo de cuero daba 2)
 
 // La web de prueba apunta a un Supabase que no existe: un pedido que se escape no llega a ningún lado.
@@ -85,6 +86,24 @@ async function check(context, path, width, logged) {
     if (panel.top - actions.bottom < 16) out.push('la ventana tapa los botones de la portada')
     return out
   }))
+  if (path === '') {
+    // El texto de la portada contra el punto más claro de la imagen que tiene detrás
+    const text = page.locator('.home-banner-text'), clip = await text.boundingBox()
+    const color = await text.evaluate((el) => getComputedStyle(el).color.match(/[\d.]+/g).slice(0, 3).map(Number))
+    await page.addStyleTag({ content: '.home-banner-content { visibility: hidden }' }).then((tag) => tag.evaluate((el) => { el.id = 'sin-texto' }))
+    const png = (await page.screenshot({ clip })).toString('base64')
+    await page.evaluate(() => document.getElementById('sin-texto').remove())
+    const contrast = await page.evaluate(async ([data, ink]) => {
+      const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode()
+      const c = new OffscreenCanvas(image.width, image.height).getContext('2d'); c.drawImage(image, 0, 0)
+      const px = c.getImageData(0, 0, image.width, image.height).data
+      const light = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+      let back = 0
+      for (let i = 0; i < px.length; i += 4) back = Math.max(back, light([px[i], px[i + 1], px[i + 2]]))
+      return (light(ink) + 0.05) / (back + 0.05)
+    }, [png, color])
+    if (contrast < CONTRAST) problems.push(`el texto de la portada no se lee sobre la imagen (${contrast.toFixed(1)}:1)`)
+  }
   if (path === '' && width === 1440) {
     await page.setViewportSize({ width: 1920, height: 900 })
     const gap = await page.evaluate(() => {
