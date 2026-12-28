@@ -321,11 +321,20 @@ describe('logros (fase 4)', () => {
 })
 
 describe('eventos (fase 4)', () => {
-  const santa = () => game.events.find((e) => e.id === 'santa')
+  // Con las fechas de Papá Noel, que cruzan el año. No sale de los datos: el juego lo sacó el
+  // 2026-12-27 y la lista de eventos puede venir vacía.
+  const santa = () => ({ id: 'santa', n: 'Papá Noel', from: [12, 1], to: [1, 6], every: [8, 12] })
 
-  it('Papá Noel: del 1 de diciembre al 6 de enero', () => {
-    expect(santa()).toMatchObject({ from: [12, 1], to: [1, 6], every: [8, 12] })
-    expect(santa().n).toBe('Papá Noel')
+  it('los del juego, si hay, traen nombre y fechas', () => {
+    expect(Array.isArray(game.events)).toBe(true)
+    for (const ev of game.events) {
+      expect(ev.n).toBeTruthy()
+      expect(ev.from).toHaveLength(2)
+      expect(ev.to).toHaveLength(2)
+    }
+  })
+
+  it('en fecha: del 1 de diciembre al 6 de enero', () => {
     expect(inSeason(santa(), new Date(2026, 11, 1))).toBe(true)
     expect(inSeason(santa(), new Date(2027, 0, 6))).toBe(true)
     expect(inSeason(santa(), new Date(2027, 0, 7))).toBe(false)
